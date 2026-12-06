@@ -184,3 +184,6 @@ data/raw/**/*.parquet
 /Lib/
 /Include/
 /pyvenv.cfg
+
+# Webinar reference material
+/references/
