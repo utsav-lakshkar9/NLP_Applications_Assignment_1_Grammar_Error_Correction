@@ -1,0 +1,71 @@
+test_id,original_sentence,expected_correction,predicted_correction,error_category,has_error,changed,exact_match,status,failure_type,latency_seconds
+1,She go to college every day.,She goes to college every day.,"Sentence:
+She goes to college every day.",Subject-verb agreement,True,True,False,FAIL,Non-exact correction,0.7659
+2,He have completed the assignment.,He has completed the assignment.,"Sentence:
+He has completed the assignment.",Subject-verb agreement,True,True,False,FAIL,Non-exact correction,0.1382
+3,They was playing cricket.,They were playing cricket.,"Sentence:
+They were playing cricket.",Subject-verb agreement,True,True,False,FAIL,Non-exact correction,0.1367
+4,I am interested on NLP.,I am interested in NLP.,"Sentencia:
+Estoy interesado en NLP.",Preposition,True,True,False,FAIL,Non-exact correction,0.1631
+5,Each student have submitted the report.,Each student has submitted the report.,"Pelaştam az alábbi szöveget:
+
+Helyezze el az alábbi szöveget:
+
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:
+- Alapértelmezett szöveggel:
+- Korrektúra:
+- Korrektúra:",Subject-verb agreement,True,True,False,FAIL,Non-exact correction,3.9454
+6,The results of the experiment is significant.,The results of the experiment are significant.,"Sentencia:
+Los resultados de la experimentación son significativos.",Subject-verb agreement,True,True,False,FAIL,Non-exact correction,0.1611
+7,She discussed about the research proposal.,She discussed the research proposal.,"Sentence:
+She discussed the research proposal.",Preposition,True,True,False,FAIL,Non-exact correction,0.1207
+8,He bought an university book.,He bought a university book.,"Sentence:
+He boughed an university book.",Article,True,True,False,FAIL,Non-exact correction,0.1361
+9,I have seen him yesterday.,I saw him yesterday.,"Sentence:
+I have seen him yesterday.",Verb tense,True,True,False,FAIL,Non-exact correction,0.1346
+10,The students completed their assignments.,The students completed their assignments.,"Sentencia:
+Los estudiantes completaron sus tareas.",Correct control,False,True,False,FAIL,Overcorrection,0.1581

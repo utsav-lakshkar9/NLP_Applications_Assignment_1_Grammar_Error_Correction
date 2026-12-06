@@ -1,0 +1,11 @@
+test_id,original_sentence,expected_correction,predicted_correction,error_category,has_error,changed,exact_match,status,failure_type,latency_seconds
+1,She go to college every day.,She goes to college every day.,She goes to college every day.,Subject-verb agreement,True,True,True,PASS,,1.6597
+2,He have completed the assignment.,He has completed the assignment.,He has completed the assignment.,Subject-verb agreement,True,True,True,PASS,,0.3568
+3,They was playing cricket.,They were playing cricket.,They were playing cricket.,Subject-verb agreement,True,True,True,PASS,,0.1691
+4,I am interested on NLP.,I am interested in NLP.,I am interested in NLP.,Preposition,True,True,True,PASS,,0.2133
+5,Each student have submitted the report.,Each student has submitted the report.,Each student has submitted the report.,Subject-verb agreement,True,True,True,PASS,,0.2119
+6,The results of the experiment is significant.,The results of the experiment are significant.,The results of the experiment are significant.,Subject-verb agreement,True,True,True,PASS,,0.2647
+7,She discussed about the research proposal.,She discussed the research proposal.,She discussed the research proposal.,Preposition,True,True,True,PASS,,0.1997
+8,He bought an university book.,He bought a university book.,He bought an university book. Corrected sentence: He bought an university book.,Article,True,True,False,FAIL,Non-exact correction,0.4036
+9,I have seen him yesterday.,I saw him yesterday.,I have seen him yesterday.,Verb tense,True,False,False,FAIL,Missed correction,0.1929
+10,The students completed their assignments.,The students completed their assignments.,The students completed their assignments.,Correct control,False,False,True,PASS,,0.191
