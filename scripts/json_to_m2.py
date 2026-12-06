@@ -13,7 +13,7 @@ def main():
     args = parse_args()
     print("Loading resources...")
     # Load Tokenizer and other resources
-    nlp = spacy.load("en")
+    nlp = spacy.load("en_core_web_sm")
     # Load Errant
     annotator = errant.load("en", nlp)
     # Punctuation normalisation dictionary
@@ -236,7 +236,7 @@ def get_paras(text, edits, norm_dict):
 # Output 2: The same as Input 2, except character edit spans have been updated.
 def clean_para(para, edits):
     # Replace all types of whitespace with a space
-    para = re.sub("\s", " ", para)
+    para = re.sub(r"\s", " ", para)
     # Find any sequence of 2 adjacent whitespace characters
     # NOTE: Matching 2 at a time lets us preserve edits between multiple whitespace.
     match = re.search("  ", para)
