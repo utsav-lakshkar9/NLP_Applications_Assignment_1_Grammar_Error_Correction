@@ -180,9 +180,7 @@ data/raw/**/*.parquet
 /lib64/
 /include/
 /share/
-/Scripts/
 /Lib/
-/Include/
 /pyvenv.cfg
 
 # Webinar reference material
