@@ -6,9 +6,21 @@ import requests
 from .preprocessing import preprocess_text
 
 
-DEFAULT_MODEL = "tinyllama"
+DEFAULT_MODEL = "qwen2.5:3b"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 
+ALLOWED_MODELS = frozenset({
+    DEFAULT_MODEL,
+})
+
+
+def validate_model(model: str) -> None:
+    """Reject unapproved models before initiating inference."""
+    if model not in ALLOWED_MODELS:
+        raise ValueError(
+            f"Model '{model}' is not approved for inference. "
+            f"Allowed models: {', '.join(sorted(ALLOWED_MODELS))}"
+        )
 
 def check_spelling_grammar(
     sentence: str,
@@ -29,6 +41,7 @@ def check_spelling_grammar(
     - Deterministic generation settings.
     - Request timeout and structured exception handling.
     """
+    validate_model(model)
     sentence = preprocess_text(sentence)
 
     if not sentence:
@@ -116,9 +129,11 @@ class LLMCorrector:
         ollama_url: str = DEFAULT_OLLAMA_URL,
         timeout: int = 60,
     ):
+        validate_model(model_name)
+
         self.model_name = model_name
         self.ollama_url = ollama_url
-        self.timeout = timeout
+        self.timeout = timeout        
 
     def correct_sentence(self, sentence: str) -> str:
         """Return the corrected sentence."""

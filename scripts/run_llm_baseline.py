@@ -11,7 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.nlp.llm_corrector import LLMCorrector
+from src.nlp.llm_corrector import (
+    LLMCorrector,
+    DEFAULT_MODEL,
+    ALLOWED_MODELS,
+)
 
 from scripts.run_t5_baseline import (
     run_baseline,
@@ -27,8 +31,9 @@ def main():
 
     parser.add_argument(
         "--model",
-        default="tinyllama",
-        help="Ollama model name",
+        default=DEFAULT_MODEL,
+        choices=sorted(ALLOWED_MODELS),
+        help="Approved Ollama model name",
     )
 
     parser.add_argument(
@@ -44,11 +49,17 @@ def main():
 
     parser.add_argument(
         "--output-prefix",
-        default="llm_baseline",
+        default="qwen2_5_3b_baseline",
     )
 
     args = parser.parse_args()
-
+    # Protect historical experiment results.
+    if args.output_prefix == "llm_baseline":
+        parser.error(
+            "The llm_baseline prefix is reserved for "
+            "historical TinyLlama results."
+        )
+        
     def create_engine():
         return LLMCorrector(
             model_name=args.model,
