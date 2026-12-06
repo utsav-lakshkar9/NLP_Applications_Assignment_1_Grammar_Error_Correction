@@ -150,7 +150,7 @@ node_modules/
 # ==========================================
 # Generated Dataset Artifacts
 # ==========================================
-data/processed/
+data/processed/*
 !data/processed/README.md
 
 # ==========================================
@@ -171,3 +171,16 @@ data/raw/**/*.parquet
 !**/LICENSE*
 !**/license*
 !**/licence*
+
+# ==========================================
+# Root-Level Virtual Environment
+# ==========================================
+/bin/
+/lib/
+/lib64/
+/include/
+/share/
+/Scripts/
+/Lib/
+/Include/
+/pyvenv.cfg
