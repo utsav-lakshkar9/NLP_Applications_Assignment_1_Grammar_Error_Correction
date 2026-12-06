@@ -1,0 +1,101 @@
+
+"""Run and record webinar-based LLM grammar correction experiments."""
+
+import argparse
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.nlp.llm_corrector import LLMCorrector
+
+from scripts.run_t5_baseline import (
+    run_baseline,
+    generate_summary,
+    save_results,
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Evaluate Ollama-based grammar correction."
+    )
+
+    parser.add_argument(
+        "--model",
+        default="tinyllama",
+        help="Ollama model name",
+    )
+
+    parser.add_argument(
+        "--ollama-url",
+        default="http://localhost:11434",
+    )
+
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=120,
+    )
+
+    parser.add_argument(
+        "--output-prefix",
+        default="llm_baseline",
+    )
+
+    args = parser.parse_args()
+
+    def create_engine():
+        return LLMCorrector(
+            model_name=args.model,
+            ollama_url=args.ollama_url,
+            timeout=args.timeout,
+        )
+
+    engine, loading_time, results = run_baseline(
+        engine_factory=create_engine
+    )
+
+    summary = generate_summary(
+        engine=engine,
+        loading_time=loading_time,
+        results=results,
+        experiment="LLM baseline",
+        configuration=(
+            "Webinar-based Ollama grammar correction "
+            "without external correction safeguards"
+        ),
+        model_config={
+            "backend": "Ollama",
+            "temperature": 0,
+            "seed": 42,
+            "num_predict": 512,
+            "timeout_seconds": args.timeout,
+            "prompt_based_safeguards": True,
+        },
+    )
+
+    # Ollama loads model weights during the first request,
+    # not when the Python wrapper is initialized.
+    summary["model"]["initialization_time_seconds"] = (
+        summary["model"].pop("loading_time_seconds")
+    )
+
+    summary["model"]["initialization_note"] = (
+        "Python wrapper initialization only. "
+        "First inference may include Ollama model loading."
+    )
+
+    save_results(
+        results=results,
+        summary=summary,
+        output_prefix=args.output_prefix,
+    )
+
+
+if __name__ == "__main__":
+    main()

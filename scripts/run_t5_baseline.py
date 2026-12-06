@@ -79,25 +79,25 @@ TEST_CASES = [
 ]
 
 
-def run_baseline():
+def run_baseline(engine_factory=GrammarCorrectionEngine):
     """Execute baseline inference and save experimental results."""
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     start = perf_counter()
 
-    engine = GrammarCorrectionEngine()
+    engine = engine_factory()
 
     loading_time = perf_counter() - start
 
     print("=== Model Information ===")
     print("Model:", engine.model_name)
-    print("Device:", engine.device)
+    print("Device:", getattr(engine, "device", "Not reported"))
     print(f"Loading time: {loading_time:.3f}s")
 
     results = []
 
-    print("\n=== Baseline Grammar Correction ===")
+    print(f"\n=== {engine.model_name} Grammar Correction ===")
 
     for test_id, (original, expected, category) in enumerate(
         TEST_CASES, start=1
@@ -148,7 +148,8 @@ def run_baseline():
     return engine, loading_time, results
 
 
-def generate_summary(engine, loading_time, results):
+def generate_summary(engine,loading_time,results,experiment="T5 baseline",configuration="Pretrained T5 without safeguards",
+    model_config=None,):
     """Calculate baseline performance and latency statistics."""
 
     total = len(results)
@@ -181,8 +182,8 @@ def generate_summary(engine, loading_time, results):
     ]
 
     return {
-        "experiment": "T5 baseline",
-        "configuration": "Pretrained T5 without safeguards",
+        "experiment": experiment,
+        "configuration": configuration,
         "evaluation_type": "Illustrative development smoke test",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
@@ -194,12 +195,16 @@ def generate_summary(engine, loading_time, results):
         },
         "model": {
             "name": engine.model_name,
-            "device": engine.device,
+            "device": getattr(engine, "device", "Not reported"),
             "loading_time_seconds": round(loading_time, 4),
-            "num_beams": 4,
-            "do_sample": False,
-            "max_input_tokens": 512,
-            "max_new_tokens": 512,
+            **(
+                model_config if model_config is not None else {
+                    "num_beams": 4,
+                    "do_sample": False,
+                    "max_input_tokens": 512,
+                    "max_new_tokens": 512,
+                }
+            ),
         },
         "performance": {
             "total_test_cases": total,
@@ -232,12 +237,12 @@ def generate_summary(engine, loading_time, results):
     }
 
 
-def save_results(results, summary):
+def save_results(results,summary,output_prefix="t5_baseline",):
     """Save detailed CSV results and JSON summary."""
 
-    csv_path = OUTPUT_DIR / "t5_baseline_results.csv"
+    csv_path = OUTPUT_DIR / f"{output_prefix}_results.csv"
 
-    json_path = OUTPUT_DIR / "t5_baseline_summary.json"
+    json_path = OUTPUT_DIR / f"{output_prefix}_summary.json"
 
     with csv_path.open(
         "w", encoding="utf-8", newline=""
