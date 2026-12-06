@@ -1,2 +1,173 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-*
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.python-version
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+.venv*/
+venv/
+venv*/
+env/
+ENV/
+.conda/
+
+# ==========================================
+# Python Packaging and Build Artifacts
+# ==========================================
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# ==========================================
+# macOS
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+
+# ==========================================
+# Windows
+# ==========================================
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# IDEs and Editors
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.iml
+
+# ==========================================
+# Jupyter Notebooks
+# ==========================================
+.ipynb_checkpoints/
+.profile_default/
+ipython_config.py
+
+# ==========================================
+# Testing and Code Quality
+# ==========================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.hypothesis/
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# ==========================================
+# Logs and Temporary Files
+# ==========================================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.old
+
+# ==========================================
+# NLP and Hugging Face Model Artifacts
+# ==========================================
+.cache/
+.cache_huggingface/
+huggingface_cache/
+model_cache/
+checkpoints/
+checkpoint-*/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+pytorch_model*.bin
+
+# ==========================================
+# Training Artifacts
+# ==========================================
+wandb/
+runs/
+lightning_logs/
+tensorboard_logs/
+
+# ==========================================
+# Flask
+# ==========================================
+instance/
+.webassets-cache/
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Frontend Dependencies
+# ==========================================
+node_modules/
+.npm/
+.parcel-cache/
+
+# ==========================================
+# Dataset Archives
+# ==========================================
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+
+# ==========================================
+# Generated Dataset Artifacts
+# ==========================================
+data/processed/
+!data/processed/README.md
+
+# ==========================================
+# Raw Dataset Files (Licensing Protection)
+# ==========================================
+data/raw/**/*.json
+data/raw/**/*.jsonl
+data/raw/**/*.m2
+data/raw/**/*.orig
+data/raw/**/*.csv
+data/raw/**/*.parquet
+
+# ==========================================
+# Preserve Documentation and Attribution
+# ==========================================
+!**/README.md
+!**/readme.txt
+!**/LICENSE*
+!**/license*
+!**/licence*
