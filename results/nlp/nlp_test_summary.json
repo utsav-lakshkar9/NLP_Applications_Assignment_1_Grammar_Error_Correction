@@ -1,0 +1,138 @@
+{
+    "experiment": "NLP automated regression testing",
+    "phase": "14F",
+    "timestamp_utc": "2026-12-10T16:46:59.948783+00:00",
+    "environment": {
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python_version": "3.11.18"
+    },
+    "configuration": {
+        "model_inference": "Mock correction engine",
+        "actual_errant_classifier": true,
+        "actual_correction_guard": true,
+        "spelling_dictionary": "Synthetic fixture"
+    },
+    "execution": {
+        "exit_code": 0,
+        "duration_seconds": 5.2247,
+        "successful": true
+    },
+    "test_results": {
+        "total_test_cases": 163,
+        "passed": 161,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 2,
+        "unexpected_passes": 0,
+        "failure_details": [],
+        "expected_failure_details": [
+            {
+                "test": "test_preserve_ambiguous_noun_number",
+                "class": "tests.test_nlp_engine.TestCorrectionGuard",
+                "reason": "Known limitation: noun-number correction may alter intended quantity."
+            },
+            {
+                "test": "test_preserve_negation_scope",
+                "class": "tests.test_nlp_engine.TestCorrectionGuard",
+                "reason": "Negation counts do not guarantee preservation of negation scope."
+            }
+        ]
+    },
+    "pytest_terminal_summary": "================== 160 passed, 2 xfailed, 1 xpassed in 4.13s ===================",
+    "coverage": {
+        "overall": {
+            "covered_lines": 302,
+            "num_statements": 369,
+            "percent_covered": 81.84281842818429,
+            "percent_covered_display": "82",
+            "missing_lines": 67,
+            "excluded_lines": 0,
+            "percent_statements_covered": 81.84281842818429,
+            "percent_statements_covered_display": "82"
+        },
+        "modules": {
+            "src/nlp/__init__.py": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "src/nlp/correction_engine.py": {
+                "covered_lines": 10,
+                "num_statements": 32,
+                "percent_covered": 31.25,
+                "percent_covered_display": "31",
+                "missing_lines": 22,
+                "excluded_lines": 0,
+                "percent_statements_covered": 31.25,
+                "percent_statements_covered_display": "31"
+            },
+            "src/nlp/correction_guard.py": {
+                "covered_lines": 91,
+                "num_statements": 91,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "src/nlp/error_classifier.py": {
+                "covered_lines": 47,
+                "num_statements": 51,
+                "percent_covered": 92.15686274509804,
+                "percent_covered_display": "92",
+                "missing_lines": 4,
+                "excluded_lines": 0,
+                "percent_statements_covered": 92.15686274509804,
+                "percent_statements_covered_display": "92"
+            },
+            "src/nlp/grammar_pipeline.py": {
+                "covered_lines": 69,
+                "num_statements": 71,
+                "percent_covered": 97.1830985915493,
+                "percent_covered_display": "97",
+                "missing_lines": 2,
+                "excluded_lines": 0,
+                "percent_statements_covered": 97.1830985915493,
+                "percent_statements_covered_display": "97"
+            },
+            "src/nlp/llm_corrector.py": {
+                "covered_lines": 0,
+                "num_statements": 39,
+                "percent_covered": 0.0,
+                "percent_covered_display": "0",
+                "missing_lines": 39,
+                "excluded_lines": 0,
+                "percent_statements_covered": 0.0,
+                "percent_statements_covered_display": "0"
+            },
+            "src/nlp/preprocessing.py": {
+                "covered_lines": 13,
+                "num_statements": 13,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "src/nlp/spell_checker.py": {
+                "covered_lines": 68,
+                "num_statements": 68,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            }
+        }
+    }
+}
