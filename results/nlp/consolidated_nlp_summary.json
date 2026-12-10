@@ -1,0 +1,427 @@
+{
+    "experiment": "Consolidated NLP development results",
+    "phase": "14G",
+    "group_id": 160,
+    "timestamp_utc": "2026-12-10T17:05:33.426102+00:00",
+    "provenance": {
+        "generated_from_existing_results": true,
+        "additional_model_inference": false,
+        "formal_unseen_evaluation": false,
+        "source_files": [
+            "t5_baseline_summary.json",
+            "llm_baseline_summary.json",
+            "qwen2_5_3b_baseline_summary.json",
+            "error_classification_summary.json",
+            "spelling_evaluation_summary.json",
+            "guard_v1_evaluation_summary.json",
+            "guard_evaluation_summary.json",
+            "pipeline_smoke_test_summary.json",
+            "integrated_evaluation_summary.json",
+            "nlp_test_summary.json"
+        ]
+    },
+    "model_comparison": [
+        {
+            "model": "T5 Base",
+            "model_identifier": "vennify/t5-base-grammar-correction",
+            "total_cases": 10,
+            "exact_matches": 8,
+            "exact_match_accuracy": 0.8,
+            "correction_success_rate": 0.7778,
+            "overcorrection_rate": 0.0,
+            "mean_latency_seconds": 0.2314,
+            "median_latency_seconds": 0.2103,
+            "warm_mean_latency_seconds": 0.2005,
+            "first_inference_seconds": 0.5089,
+            "deployment_decision": "Primary",
+            "source": "t5_baseline_summary.json"
+        },
+        {
+            "model": "Qwen 2.5 3B",
+            "model_identifier": "qwen2.5:3b",
+            "total_cases": 10,
+            "exact_matches": 8,
+            "exact_match_accuracy": 0.8,
+            "correction_success_rate": 0.7778,
+            "overcorrection_rate": 0.0,
+            "mean_latency_seconds": 0.3863,
+            "median_latency_seconds": 0.2126,
+            "warm_mean_latency_seconds": 0.2448,
+            "first_inference_seconds": 1.6597,
+            "deployment_decision": "Alternative",
+            "source": "qwen2_5_3b_baseline_summary.json"
+        },
+        {
+            "model": "TinyLlama",
+            "model_identifier": "tinyllama",
+            "total_cases": 10,
+            "exact_matches": 0,
+            "exact_match_accuracy": 0.0,
+            "correction_success_rate": 0.0,
+            "overcorrection_rate": 1.0,
+            "mean_latency_seconds": 0.586,
+            "median_latency_seconds": 0.1482,
+            "warm_mean_latency_seconds": 0.566,
+            "first_inference_seconds": 0.7659,
+            "deployment_decision": "Rejected",
+            "source": "llm_baseline_summary.json"
+        }
+    ],
+    "experiment_comparison": [
+        {
+            "experiment": "ERRANT classification",
+            "evaluation_type": "Gold-pair development test",
+            "metric": "Category agreement",
+            "passed": 7,
+            "total": 8,
+            "rate": 0.875,
+            "source": "error_classification_summary.json",
+            "notes": "One category-label disagreement."
+        },
+        {
+            "experiment": "Spelling safeguards",
+            "evaluation_type": "Controlled dictionary test",
+            "metric": "Test pass rate",
+            "passed": 16,
+            "total": 16,
+            "rate": 1.0,
+            "source": "spelling_evaluation_summary.json",
+            "notes": "Synthetic dictionary; suggestions only."
+        },
+        {
+            "experiment": "Correction guard V1",
+            "evaluation_type": "Controlled candidate-pair test",
+            "metric": "Decision agreement",
+            "passed": 22,
+            "total": 24,
+            "rate": 0.916667,
+            "source": "guard_v1_evaluation_summary.json",
+            "notes": "Historical guard configuration."
+        },
+        {
+            "experiment": "Correction guard V2",
+            "evaluation_type": "Controlled candidate-pair test",
+            "metric": "Decision agreement",
+            "passed": 24,
+            "total": 24,
+            "rate": 1.0,
+            "source": "guard_evaluation_summary.json",
+            "notes": "Final guard configuration."
+        },
+        {
+            "experiment": "Integrated pipeline",
+            "evaluation_type": "Controlled model-output test",
+            "metric": "Test pass rate",
+            "passed": 16,
+            "total": 16,
+            "rate": 1.0,
+            "source": "pipeline_smoke_test_summary.json",
+            "notes": "Mock model; actual NLP components."
+        },
+        {
+            "experiment": "Basic T5",
+            "evaluation_type": "Actual model inference",
+            "metric": "Exact-match accuracy",
+            "passed": 18,
+            "total": 24,
+            "rate": 0.75,
+            "source": "integrated_evaluation_summary.json",
+            "notes": "Shared candidates; development evaluation."
+        },
+        {
+            "experiment": "Guarded T5",
+            "evaluation_type": "Actual model inference",
+            "metric": "Exact-match accuracy",
+            "passed": 18,
+            "total": 24,
+            "rate": 0.75,
+            "source": "integrated_evaluation_summary.json",
+            "notes": "Shared candidates; development evaluation."
+        },
+        {
+            "experiment": "Context-dependent correction",
+            "evaluation_type": "Actual model inference",
+            "metric": "Exact-match accuracy",
+            "passed": 3,
+            "total": 4,
+            "rate": 0.75,
+            "source": "integrated_evaluation_summary.json",
+            "notes": "Sentence-level context."
+        },
+        {
+            "experiment": "Unsafe candidate rejection",
+            "evaluation_type": "Controlled candidate-pair test",
+            "metric": "Rejection rate",
+            "passed": 13,
+            "total": 13,
+            "rate": 1.0,
+            "source": "guard_evaluation_summary.json",
+            "notes": "Does not establish general semantic safety."
+        },
+        {
+            "experiment": "Automated regression testing",
+            "evaluation_type": "Unit and integration tests",
+            "metric": "Ordinary test pass rate",
+            "passed": 161,
+            "total": 161,
+            "rate": 1.0,
+            "source": "nlp_test_summary.json",
+            "notes": "2 documented expected failures excluded from denominator."
+        }
+    ],
+    "selected_configuration": {
+        "model": "vennify/t5-base-grammar-correction",
+        "guard_enabled": true,
+        "guard_max_edit_ratio": 0.45,
+        "num_beams": 4,
+        "do_sample": false,
+        "max_input_tokens": 512,
+        "max_new_tokens": 512,
+        "error_classifier": "ERRANT",
+        "spelling_enabled_by_default": false,
+        "spelling_automatic_correction": false,
+        "public_interface": "src.nlp.correct_text",
+        "device_priority": [
+            "cuda",
+            "mps",
+            "cpu"
+        ]
+    },
+    "integrated_evaluation": {
+        "basic_t5": {
+            "total_test_cases": 24,
+            "passed": 18,
+            "failed": 6,
+            "exact_match_accuracy": 0.75,
+            "incorrect_sentences": 17,
+            "correct_control_sentences": 7,
+            "successfully_corrected": 11,
+            "missed_corrections": 5,
+            "non_exact_corrections": 1,
+            "overcorrected": 0,
+            "correction_success_rate": 0.6471,
+            "overcorrection_rate": 0.0,
+            "all_responses_valid": true,
+            "latency": {
+                "mean_processing_seconds": 0.002459,
+                "median_processing_seconds": 0.002184,
+                "mean_estimated_total_seconds": 0.203386,
+                "median_estimated_total_seconds": 0.154137,
+                "mean_estimated_warm_seconds": 0.187305
+            }
+        },
+        "guarded_t5": {
+            "total_test_cases": 24,
+            "passed": 18,
+            "failed": 6,
+            "exact_match_accuracy": 0.75,
+            "incorrect_sentences": 17,
+            "correct_control_sentences": 7,
+            "successfully_corrected": 11,
+            "missed_corrections": 5,
+            "non_exact_corrections": 1,
+            "overcorrected": 0,
+            "correction_success_rate": 0.6471,
+            "overcorrection_rate": 0.0,
+            "all_responses_valid": true,
+            "latency": {
+                "mean_processing_seconds": 0.003106,
+                "median_processing_seconds": 0.002901,
+                "mean_estimated_total_seconds": 0.204033,
+                "median_estimated_total_seconds": 0.156193,
+                "mean_estimated_warm_seconds": 0.188037
+            }
+        },
+        "guard_analysis": {
+            "total_candidates": 24,
+            "accepted": 24,
+            "rejected": 0,
+            "rejection_rate": 0.0,
+            "reference_correct_candidates": 18,
+            "reference_correct_candidates_rejected": 0,
+            "reference_based_false_rejection_rate": 0.0,
+            "non_exact_candidates_rejected": 0,
+            "improved_cases": 0,
+            "degraded_cases": 0,
+            "impact_distribution": {
+                "Unchanged": 24
+            },
+            "decision_distribution": {
+                "grammatical_inflection": 10,
+                "passed_safeguards": 2,
+                "unchanged": 12
+            },
+            "exact_match_change_percentage_points": 0.0,
+            "overcorrections_prevented": 0
+        },
+        "group_performance": {
+            "Baseline": {
+                "total_cases": 10,
+                "basic_passed": 8,
+                "guarded_passed": 8,
+                "basic_exact_match_accuracy": 0.8,
+                "guarded_exact_match_accuracy": 0.8
+            },
+            "Context-dependent": {
+                "total_cases": 4,
+                "basic_passed": 3,
+                "guarded_passed": 3,
+                "basic_exact_match_accuracy": 0.75,
+                "guarded_exact_match_accuracy": 0.75
+            },
+            "Additional grammar": {
+                "total_cases": 4,
+                "basic_passed": 1,
+                "guarded_passed": 1,
+                "basic_exact_match_accuracy": 0.25,
+                "guarded_exact_match_accuracy": 0.25
+            },
+            "Meaning preservation": {
+                "total_cases": 6,
+                "basic_passed": 6,
+                "guarded_passed": 6,
+                "basic_exact_match_accuracy": 1.0,
+                "guarded_exact_match_accuracy": 1.0
+            }
+        },
+        "guard_processing_overhead_ms": 0.647,
+        "estimated_total_latency_increase_percentage": 0.3181
+    },
+    "automated_testing": {
+        "results": {
+            "total_test_cases": 163,
+            "passed": 161,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "expected_failures": 2,
+            "unexpected_passes": 0,
+            "failure_details": [],
+            "expected_failure_details": [
+                {
+                    "test": "test_preserve_ambiguous_noun_number",
+                    "class": "tests.test_nlp_engine.TestCorrectionGuard",
+                    "reason": "Known limitation: noun-number correction may alter intended quantity."
+                },
+                {
+                    "test": "test_preserve_negation_scope",
+                    "class": "tests.test_nlp_engine.TestCorrectionGuard",
+                    "reason": "Negation counts do not guarantee preservation of negation scope."
+                }
+            ]
+        },
+        "terminal_summary": "======================== 161 passed, 2 xfailed in 3.67s ========================",
+        "overall_coverage": {
+            "covered_lines": 302,
+            "num_statements": 369,
+            "percent_covered": 81.84281842818429,
+            "percent_covered_display": "82",
+            "missing_lines": 67,
+            "excluded_lines": 0,
+            "percent_statements_covered": 81.84281842818429,
+            "percent_statements_covered_display": "82"
+        },
+        "targeted_application_coverage": {
+            "covered_lines": 292,
+            "num_statements": 298,
+            "percent_covered": 97.9866,
+            "excluded_modules": [
+                "src/nlp/correction_engine.py",
+                "src/nlp/llm_corrector.py"
+            ]
+        },
+        "module_coverage": {
+            "src/nlp/__init__.py": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "src/nlp/correction_engine.py": {
+                "covered_lines": 10,
+                "num_statements": 32,
+                "percent_covered": 31.25,
+                "percent_covered_display": "31",
+                "missing_lines": 22,
+                "excluded_lines": 0,
+                "percent_statements_covered": 31.25,
+                "percent_statements_covered_display": "31"
+            },
+            "src/nlp/correction_guard.py": {
+                "covered_lines": 91,
+                "num_statements": 91,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "src/nlp/error_classifier.py": {
+                "covered_lines": 47,
+                "num_statements": 51,
+                "percent_covered": 92.15686274509804,
+                "percent_covered_display": "92",
+                "missing_lines": 4,
+                "excluded_lines": 0,
+                "percent_statements_covered": 92.15686274509804,
+                "percent_statements_covered_display": "92"
+            },
+            "src/nlp/grammar_pipeline.py": {
+                "covered_lines": 69,
+                "num_statements": 71,
+                "percent_covered": 97.1830985915493,
+                "percent_covered_display": "97",
+                "missing_lines": 2,
+                "excluded_lines": 0,
+                "percent_statements_covered": 97.1830985915493,
+                "percent_statements_covered_display": "97"
+            },
+            "src/nlp/llm_corrector.py": {
+                "covered_lines": 0,
+                "num_statements": 39,
+                "percent_covered": 0.0,
+                "percent_covered_display": "0",
+                "missing_lines": 39,
+                "excluded_lines": 0,
+                "percent_statements_covered": 0.0,
+                "percent_statements_covered_display": "0"
+            },
+            "src/nlp/preprocessing.py": {
+                "covered_lines": 13,
+                "num_statements": 13,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            },
+            "src/nlp/spell_checker.py": {
+                "covered_lines": 68,
+                "num_statements": 68,
+                "percent_covered": 100.0,
+                "percent_covered_display": "100",
+                "missing_lines": 0,
+                "excluded_lines": 0,
+                "percent_statements_covered": 100.0,
+                "percent_statements_covered_display": "100"
+            }
+        }
+    },
+    "known_limitations": [
+        "Development datasets are small and overlapping.",
+        "Exact match uses a single reference correction.",
+        "ERRANT category ambiguity may affect agreement.",
+        "Guard accepted all actual T5 candidates in the integrated development evaluation.",
+        "Ambiguous noun-number changes may alter meaning.",
+        "Negation counts do not guarantee scope preservation.",
+        "Spelling evaluation uses a synthetic dictionary.",
+        "Mock-based regression tests do not exercise actual model generation.",
+        "Formal unseen evaluation remains a separate task."
+    ]
+}

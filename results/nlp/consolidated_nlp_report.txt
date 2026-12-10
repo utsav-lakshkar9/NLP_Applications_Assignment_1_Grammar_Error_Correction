@@ -1,0 +1,45 @@
+=== Phase 14G: Consolidated NLP Results ===
+
+Model comparison:
+T5 Base: 80.00% | 231.40 ms | Primary
+Qwen 2.5 3B: 80.00% | 386.30 ms | Alternative
+TinyLlama: 0.00% | 586.00 ms | Rejected
+
+Experimental results:
+ERRANT classification: 7/8 (87.50%)
+Spelling safeguards: 16/16 (100.00%)
+Correction guard V1: 22/24 (91.67%)
+Correction guard V2: 24/24 (100.00%)
+Integrated pipeline: 16/16 (100.00%)
+Basic T5: 18/24 (75.00%)
+Guarded T5: 18/24 (75.00%)
+Context-dependent correction: 3/4 (75.00%)
+Unsafe candidate rejection: 13/13 (100.00%)
+Automated regression testing: 161/161 (100.00%)
+
+Selected configuration:
+{
+    "model": "vennify/t5-base-grammar-correction",
+    "guard_enabled": true,
+    "guard_max_edit_ratio": 0.45,
+    "num_beams": 4,
+    "do_sample": false,
+    "max_input_tokens": 512,
+    "max_new_tokens": 512,
+    "error_classifier": "ERRANT",
+    "spelling_enabled_by_default": false,
+    "spelling_automatic_correction": false,
+    "public_interface": "src.nlp.correct_text",
+    "device_priority": [
+        "cuda",
+        "mps",
+        "cpu"
+    ]
+}
+
+Generated artifacts:
+/Users/utsavlakshkar/Documents/GitHub/NLP_Applications_Assignment_1_Grammar_Error_Correction/results/nlp/consolidated_model_comparison.csv
+/Users/utsavlakshkar/Documents/GitHub/NLP_Applications_Assignment_1_Grammar_Error_Correction/results/nlp/consolidated_experiment_results.csv
+/Users/utsavlakshkar/Documents/GitHub/NLP_Applications_Assignment_1_Grammar_Error_Correction/results/nlp/consolidated_nlp_summary.json
+
+No additional model inference performed.

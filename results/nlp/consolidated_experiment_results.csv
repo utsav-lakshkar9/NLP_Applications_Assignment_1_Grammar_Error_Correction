@@ -1,0 +1,11 @@
+experiment,evaluation_type,metric,passed,total,rate,source,notes
+ERRANT classification,Gold-pair development test,Category agreement,7,8,0.875,error_classification_summary.json,One category-label disagreement.
+Spelling safeguards,Controlled dictionary test,Test pass rate,16,16,1.0,spelling_evaluation_summary.json,Synthetic dictionary; suggestions only.
+Correction guard V1,Controlled candidate-pair test,Decision agreement,22,24,0.916667,guard_v1_evaluation_summary.json,Historical guard configuration.
+Correction guard V2,Controlled candidate-pair test,Decision agreement,24,24,1.0,guard_evaluation_summary.json,Final guard configuration.
+Integrated pipeline,Controlled model-output test,Test pass rate,16,16,1.0,pipeline_smoke_test_summary.json,Mock model; actual NLP components.
+Basic T5,Actual model inference,Exact-match accuracy,18,24,0.75,integrated_evaluation_summary.json,Shared candidates; development evaluation.
+Guarded T5,Actual model inference,Exact-match accuracy,18,24,0.75,integrated_evaluation_summary.json,Shared candidates; development evaluation.
+Context-dependent correction,Actual model inference,Exact-match accuracy,3,4,0.75,integrated_evaluation_summary.json,Sentence-level context.
+Unsafe candidate rejection,Controlled candidate-pair test,Rejection rate,13,13,1.0,guard_evaluation_summary.json,Does not establish general semantic safety.
+Automated regression testing,Unit and integration tests,Ordinary test pass rate,161,161,1.0,nlp_test_summary.json,2 documented expected failures excluded from denominator.
