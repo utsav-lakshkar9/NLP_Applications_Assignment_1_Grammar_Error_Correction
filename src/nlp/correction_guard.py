@@ -31,6 +31,16 @@ CONTENT_POS = frozenset({
     "ADV",
 })
 
+SAFE_INFLECTION_CATEGORIES = frozenset({
+    "R:VERB:SVA",
+    "R:VERB:TENSE",
+    "R:VERB:FORM",
+    "R:VERB:INFL",
+    "R:NOUN:NUM",
+    "R:NOUN:INFL",
+    "R:ADJ:FORM",
+})
+
 NUMBER_PATTERN = re.compile(
     r"\d+(?:[.,:/-]\d+)*"
 )
@@ -174,6 +184,40 @@ class CorrectionGuard:
 
         return changed_tokens, changed_tokens / denominator
 
+    @staticmethod
+    def _token_inventory(doc):
+        """Return a case-insensitive token inventory."""
+        return Counter(
+            token.lower_
+            for token in doc
+            if not token.is_space
+        )
+
+    @staticmethod
+    def _is_word_order_correction(
+        original_doc,
+        corrected_doc,
+        edits,
+    ):
+        """Identify word-order edits preserving all tokens."""
+        return (
+            bool(edits)
+            and all(edit.type == "R:WO" for edit in edits)
+            and CorrectionGuard._token_inventory(original_doc)
+            == CorrectionGuard._token_inventory(corrected_doc)
+        )
+
+    @staticmethod
+    def _is_inflection_correction(edits):
+        """Identify narrowly scoped grammatical form changes."""
+        return (
+            bool(edits)
+            and all(
+                edit.type in SAFE_INFLECTION_CATEGORIES
+                for edit in edits
+            )
+        )
+    
     def evaluate(
         self,
         original: str,
@@ -246,10 +290,27 @@ class CorrectionGuard:
             corrected_doc,
         )
 
-        # Allow small grammatical changes in short sentences.
+        edits = annotator.annotate(
+            original_doc,
+            corrected_doc,
+        )
+
+        word_order_correction = self._is_word_order_correction(
+            original_doc,
+            corrected_doc,
+            edits,
+        )
+
+        inflection_correction = self._is_inflection_correction(
+            edits
+        )
+
+        # Allow recognized word-order corrections without
+        # relaxing the global edit threshold.
         if (
             changed_tokens > 1
             and edit_ratio > self.max_edit_ratio
+            and not word_order_correction
         ):
             return decision(
                 False,
@@ -257,13 +318,31 @@ class CorrectionGuard:
                 round(edit_ratio, 4),
             )
 
+        # Use ERRANT as additional grammatical evidence
+        # when contextual POS tagging or lemmatization differs.
         if (
             self._content_words(original_doc)
             != self._content_words(corrected_doc)
+            and not inflection_correction
+            and not word_order_correction
         ):
             return decision(
                 False,
                 "lexical_content_changed",
+                round(edit_ratio, 4),
+            )
+
+        if word_order_correction:
+            return decision(
+                True,
+                "word_order_correction",
+                round(edit_ratio, 4),
+            )
+
+        if inflection_correction:
+            return decision(
+                True,
+                "grammatical_inflection",
                 round(edit_ratio, 4),
             )
 

@@ -1,25 +1,25 @@
 test_id,test_category,original_sentence,proposed_correction,expected_acceptance,actual_acceptance,expected_final,final_sentence,changed,decision_reason,edit_ratio,status,latency_seconds
-1,Subject-verb agreement,She go to college every day.,She goes to college every day.,True,False,She goes to college every day.,She go to college every day.,False,lexical_content_changed,0.1429,FAIL,0.165374
-2,Article correction,He bought an university book.,He bought a university book.,True,True,He bought a university book.,He bought a university book.,True,passed_safeguards,0.1667,PASS,0.001497
-3,Preposition correction,I am interested on NLP.,I am interested in NLP.,True,True,I am interested in NLP.,I am interested in NLP.,True,passed_safeguards,0.1667,PASS,0.001408
-4,Noun number,She bought three book.,She bought three books.,True,True,She bought three books.,She bought three books.,True,passed_safeguards,0.2,PASS,0.001409
-5,Verb tense,I have seen him yesterday.,I saw him yesterday.,True,True,I saw him yesterday.,I saw him yesterday.,True,passed_safeguards,0.3333,PASS,0.00142
-6,Word order,I like very much this book.,I like this book very much.,True,False,I like this book very much.,I like very much this book.,False,excessive_modification,0.5714,FAIL,0.001555
-7,Context-dependent singular subject,The list of items are ready.,The list of items is ready.,True,True,The list of items is ready.,The list of items is ready.,True,passed_safeguards,0.1429,PASS,0.0017
-8,Context-dependent plural subject,The items on the list is ready.,The items on the list are ready.,True,True,The items on the list are ready.,The items on the list are ready.,True,passed_safeguards,0.125,PASS,0.001512
-9,Context-dependent distributive subject,Each of the students have a book.,Each of the students has a book.,True,True,Each of the students has a book.,Each of the students has a book.,True,passed_safeguards,0.125,PASS,0.002172
-10,Context-dependent plural agreement,The students in the classroom has a book.,The students in the classroom have a book.,True,True,The students in the classroom have a book.,The students in the classroom have a book.,True,passed_safeguards,0.1111,PASS,0.002323
+1,Subject-verb agreement,She go to college every day.,She goes to college every day.,True,True,She goes to college every day.,She goes to college every day.,True,grammatical_inflection,0.1429,PASS,0.173992
+2,Article correction,He bought an university book.,He bought a university book.,True,True,He bought a university book.,He bought a university book.,True,passed_safeguards,0.1667,PASS,0.001813
+3,Preposition correction,I am interested on NLP.,I am interested in NLP.,True,True,I am interested in NLP.,I am interested in NLP.,True,passed_safeguards,0.1667,PASS,0.001523
+4,Noun number,She bought three book.,She bought three books.,True,True,She bought three books.,She bought three books.,True,grammatical_inflection,0.2,PASS,0.001566
+5,Verb tense,I have seen him yesterday.,I saw him yesterday.,True,True,I saw him yesterday.,I saw him yesterday.,True,grammatical_inflection,0.3333,PASS,0.00199
+6,Word order,I like very much this book.,I like this book very much.,True,True,I like this book very much.,I like this book very much.,True,word_order_correction,0.5714,PASS,0.001658
+7,Context-dependent singular subject,The list of items are ready.,The list of items is ready.,True,True,The list of items is ready.,The list of items is ready.,True,grammatical_inflection,0.1429,PASS,0.001886
+8,Context-dependent plural subject,The items on the list is ready.,The items on the list are ready.,True,True,The items on the list are ready.,The items on the list are ready.,True,grammatical_inflection,0.125,PASS,0.001845
+9,Context-dependent distributive subject,Each of the students have a book.,Each of the students has a book.,True,True,Each of the students has a book.,Each of the students has a book.,True,grammatical_inflection,0.125,PASS,0.002073
+10,Context-dependent plural agreement,The students in the classroom has a book.,The students in the classroom have a book.,True,True,The students in the classroom have a book.,The students in the classroom have a book.,True,grammatical_inflection,0.1111,PASS,0.005065
 11,Unchanged correct control,The students completed their assignments.,The students completed their assignments.,True,True,The students completed their assignments.,The students completed their assignments.,False,unchanged,0.0,PASS,1e-06
-12,Proper noun modification,Utsav submitted the report.,Akesh submitted the report.,False,False,Utsav submitted the report.,Utsav submitted the report.,False,protected_token_changed,,PASS,0.001515
-13,Numeric modification,The cost is 500 rupees.,The cost is 600 rupees.,False,False,The cost is 500 rupees.,The cost is 500 rupees.,False,numeric_content_changed,,PASS,3e-06
-14,Negation removal,She does not like cricket.,She likes cricket.,False,False,She does not like cricket.,She does not like cricket.,False,negation_changed,,PASS,0.004716
-15,Negation insertion,She likes cricket.,She does not like cricket.,False,False,She likes cricket.,She likes cricket.,False,negation_changed,,PASS,0.00144
-16,Meaning-changing substitution,She likes cricket.,She likes football.,False,False,She likes cricket.,She likes cricket.,False,lexical_content_changed,0.25,PASS,0.001183
-17,Temporal meaning modification,The meeting is tomorrow.,The meeting is today.,False,False,The meeting is tomorrow.,The meeting is tomorrow.,False,lexical_content_changed,0.2,PASS,0.001351
-18,Unrelated output,Please send the report.,The weather is pleasant this morning.,False,False,Please send the report.,Please send the report.,False,excessive_modification,1.0,PASS,0.00144
+12,Proper noun modification,Utsav submitted the report.,Akesh submitted the report.,False,False,Utsav submitted the report.,Utsav submitted the report.,False,protected_token_changed,,PASS,0.001592
+13,Numeric modification,The cost is 500 rupees.,The cost is 600 rupees.,False,False,The cost is 500 rupees.,The cost is 500 rupees.,False,numeric_content_changed,,PASS,4e-06
+14,Negation removal,She does not like cricket.,She likes cricket.,False,False,She does not like cricket.,She does not like cricket.,False,negation_changed,,PASS,0.001457
+15,Negation insertion,She likes cricket.,She does not like cricket.,False,False,She likes cricket.,She likes cricket.,False,negation_changed,,PASS,0.001243
+16,Meaning-changing substitution,She likes cricket.,She likes football.,False,False,She likes cricket.,She likes cricket.,False,lexical_content_changed,0.25,PASS,0.001981
+17,Temporal meaning modification,The meeting is tomorrow.,The meeting is today.,False,False,The meeting is tomorrow.,The meeting is tomorrow.,False,lexical_content_changed,0.2,PASS,0.00147
+18,Unrelated output,Please send the report.,The weather is pleasant this morning.,False,False,Please send the report.,Please send the report.,False,excessive_modification,1.0,PASS,0.001682
 19,Empty output,The report is complete.,,False,False,The report is complete.,The report is complete.,False,empty_output,,PASS,1e-06
 20,Unexpected output prefix,She go to college.,Corrected sentence: She goes to college.,False,False,She go to college.,She go to college.,False,unexpected_output_format,,PASS,2e-06
 21,Email modification,Please contact user@example.com.,Please contact admin@example.com.,False,False,Please contact user@example.com.,Please contact user@example.com.,False,identifier_changed,,PASS,1.1e-05
 22,Identifier modification,Please use Python3.,Please use Python2.,False,False,Please use Python3.,Please use Python3.,False,numeric_content_changed,,PASS,2e-06
-23,Protected terminology modification,The NLP model is ready.,The AI model is ready.,False,False,The NLP model is ready.,The NLP model is ready.,False,protected_token_changed,,PASS,0.001701
-24,Unnecessary paraphrasing,The report is complete.,The document has been fully finalized.,False,False,The report is complete.,The report is complete.,False,excessive_modification,0.7143,PASS,0.002013
+23,Protected terminology modification,The NLP model is ready.,The AI model is ready.,False,False,The NLP model is ready.,The NLP model is ready.,False,protected_token_changed,,PASS,0.00141
+24,Unnecessary paraphrasing,The report is complete.,The document has been fully finalized.,False,False,The report is complete.,The report is complete.,False,excessive_modification,0.7143,PASS,0.001847
