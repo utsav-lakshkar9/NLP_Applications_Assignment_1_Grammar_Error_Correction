@@ -1,0 +1,20 @@
+{
+    "experiment": "Conservative spelling suggestions",
+    "evaluation_type": "Controlled dictionary smoke test",
+    "timestamp_utc": "2026-12-10T04:53:13.271063+00:00",
+    "configuration": {
+        "maximum_edit_distance": 1,
+        "minimum_candidate_frequency": 5,
+        "confidence_ratio": 3.0,
+        "automatic_correction": false,
+        "dictionary_type": "Synthetic test fixture"
+    },
+    "total_test_cases": 16,
+    "passed": 16,
+    "failed": 0,
+    "test_pass_rate": 1.0,
+    "no_suggestion_expected_cases": 10,
+    "false_suggestion_cases": 0,
+    "false_suggestion_rate": 0.0,
+    "all_offsets_valid": true
+}
