@@ -1,0 +1,2618 @@
+[
+    {
+        "test_id": 1,
+        "test_group": "Baseline",
+        "expected_correction": "She goes to college every day.",
+        "model_candidate": "She goes to college every day.",
+        "basic_response": {
+            "original_text": "She go to college every day.",
+            "normalized_text": "She go to college every day.",
+            "corrected_text": "She goes to college every day.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She go to college every day.",
+                    "corrected": "She goes to college every day.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "go",
+                            "replacement": "goes",
+                            "start": 4,
+                            "end": 6,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'go' with 'goes'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "She goes to college every day."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "She go to college every day.",
+            "normalized_text": "She go to college every day.",
+            "corrected_text": "She goes to college every day.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She go to college every day.",
+                    "corrected": "She goes to college every day.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "go",
+                            "replacement": "goes",
+                            "start": 4,
+                            "end": 6,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'go' with 'goes'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "She goes to college every day."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 2,
+        "test_group": "Baseline",
+        "expected_correction": "He has completed the assignment.",
+        "model_candidate": "He has completed the assignment.",
+        "basic_response": {
+            "original_text": "He have completed the assignment.",
+            "normalized_text": "He have completed the assignment.",
+            "corrected_text": "He has completed the assignment.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "He have completed the assignment.",
+                    "corrected": "He has completed the assignment.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "have",
+                            "replacement": "has",
+                            "start": 3,
+                            "end": 7,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'have' with 'has'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "He has completed the assignment."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "He have completed the assignment.",
+            "normalized_text": "He have completed the assignment.",
+            "corrected_text": "He has completed the assignment.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "He have completed the assignment.",
+                    "corrected": "He has completed the assignment.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "have",
+                            "replacement": "has",
+                            "start": 3,
+                            "end": 7,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'have' with 'has'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1667,
+                        "proposed_correction": "He has completed the assignment."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 3,
+        "test_group": "Baseline",
+        "expected_correction": "They were playing cricket.",
+        "model_candidate": "They were playing cricket.",
+        "basic_response": {
+            "original_text": "They was playing cricket.",
+            "normalized_text": "They was playing cricket.",
+            "corrected_text": "They were playing cricket.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "They was playing cricket.",
+                    "corrected": "They were playing cricket.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "was",
+                            "replacement": "were",
+                            "start": 5,
+                            "end": 8,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'was' with 'were'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "They were playing cricket."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "They was playing cricket.",
+            "normalized_text": "They was playing cricket.",
+            "corrected_text": "They were playing cricket.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "They was playing cricket.",
+                    "corrected": "They were playing cricket.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "was",
+                            "replacement": "were",
+                            "start": 5,
+                            "end": 8,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'was' with 'were'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.2,
+                        "proposed_correction": "They were playing cricket."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 4,
+        "test_group": "Baseline",
+        "expected_correction": "I am interested in NLP.",
+        "model_candidate": "I am interested in NLP.",
+        "basic_response": {
+            "original_text": "I am interested on NLP.",
+            "normalized_text": "I am interested on NLP.",
+            "corrected_text": "I am interested in NLP.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "I am interested on NLP.",
+                    "corrected": "I am interested in NLP.",
+                    "has_error": true,
+                    "error_category": "Prepositions",
+                    "error_categories": [
+                        "Prepositions"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "on",
+                            "replacement": "in",
+                            "start": 16,
+                            "end": 18,
+                            "category": "Prepositions",
+                            "errant_category": "R:PREP",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'on' with 'in'. The preposition should match the surrounding grammatical context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "I am interested in NLP."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "I am interested on NLP.",
+            "normalized_text": "I am interested on NLP.",
+            "corrected_text": "I am interested in NLP.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "I am interested on NLP.",
+                    "corrected": "I am interested in NLP.",
+                    "has_error": true,
+                    "error_category": "Prepositions",
+                    "error_categories": [
+                        "Prepositions"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "on",
+                            "replacement": "in",
+                            "start": 16,
+                            "end": 18,
+                            "category": "Prepositions",
+                            "errant_category": "R:PREP",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'on' with 'in'. The preposition should match the surrounding grammatical context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "passed_safeguards",
+                        "edit_ratio": 0.1667,
+                        "proposed_correction": "I am interested in NLP."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 5,
+        "test_group": "Baseline",
+        "expected_correction": "Each student has submitted the report.",
+        "model_candidate": "Each student has submitted the report.",
+        "basic_response": {
+            "original_text": "Each student have submitted the report.",
+            "normalized_text": "Each student have submitted the report.",
+            "corrected_text": "Each student has submitted the report.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "Each student have submitted the report.",
+                    "corrected": "Each student has submitted the report.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "have",
+                            "replacement": "has",
+                            "start": 13,
+                            "end": 17,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'have' with 'has'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "Each student has submitted the report."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "Each student have submitted the report.",
+            "normalized_text": "Each student have submitted the report.",
+            "corrected_text": "Each student has submitted the report.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "Each student have submitted the report.",
+                    "corrected": "Each student has submitted the report.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "have",
+                            "replacement": "has",
+                            "start": 13,
+                            "end": 17,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'have' with 'has'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "Each student has submitted the report."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 6,
+        "test_group": "Baseline",
+        "expected_correction": "The results of the experiment are significant.",
+        "model_candidate": "The results of the experiment are significant.",
+        "basic_response": {
+            "original_text": "The results of the experiment is significant.",
+            "normalized_text": "The results of the experiment is significant.",
+            "corrected_text": "The results of the experiment are significant.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The results of the experiment is significant.",
+                    "corrected": "The results of the experiment are significant.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "is",
+                            "replacement": "are",
+                            "start": 30,
+                            "end": 32,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'is' with 'are'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "The results of the experiment are significant."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "The results of the experiment is significant.",
+            "normalized_text": "The results of the experiment is significant.",
+            "corrected_text": "The results of the experiment are significant.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The results of the experiment is significant.",
+                    "corrected": "The results of the experiment are significant.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "is",
+                            "replacement": "are",
+                            "start": 30,
+                            "end": 32,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'is' with 'are'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.125,
+                        "proposed_correction": "The results of the experiment are significant."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 7,
+        "test_group": "Baseline",
+        "expected_correction": "She discussed the research proposal.",
+        "model_candidate": "She discussed the research proposal.",
+        "basic_response": {
+            "original_text": "She discussed about the research proposal.",
+            "normalized_text": "She discussed about the research proposal.",
+            "corrected_text": "She discussed the research proposal.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She discussed about the research proposal.",
+                    "corrected": "She discussed the research proposal.",
+                    "has_error": true,
+                    "error_category": "Prepositions",
+                    "error_categories": [
+                        "Prepositions"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "about",
+                            "replacement": "",
+                            "start": 14,
+                            "end": 19,
+                            "category": "Prepositions",
+                            "errant_category": "U:PREP",
+                            "edit_type": "Deletion",
+                            "explanation": "Remove 'about'. The preposition should match the surrounding grammatical context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "She discussed the research proposal."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "She discussed about the research proposal.",
+            "normalized_text": "She discussed about the research proposal.",
+            "corrected_text": "She discussed the research proposal.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She discussed about the research proposal.",
+                    "corrected": "She discussed the research proposal.",
+                    "has_error": true,
+                    "error_category": "Prepositions",
+                    "error_categories": [
+                        "Prepositions"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "about",
+                            "replacement": "",
+                            "start": 14,
+                            "end": 19,
+                            "category": "Prepositions",
+                            "errant_category": "U:PREP",
+                            "edit_type": "Deletion",
+                            "explanation": "Remove 'about'. The preposition should match the surrounding grammatical context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "passed_safeguards",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "She discussed the research proposal."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 8,
+        "test_group": "Baseline",
+        "expected_correction": "He bought a university book.",
+        "model_candidate": "He bought an university book.",
+        "basic_response": {
+            "original_text": "He bought an university book.",
+            "normalized_text": "He bought an university book.",
+            "corrected_text": "He bought an university book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "He bought an university book.",
+                    "corrected": "He bought an university book.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "He bought an university book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "He bought an university book.",
+            "normalized_text": "He bought an university book.",
+            "corrected_text": "He bought an university book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "He bought an university book.",
+                    "corrected": "He bought an university book.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "He bought an university book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 9,
+        "test_group": "Baseline",
+        "expected_correction": "I saw him yesterday.",
+        "model_candidate": "I have seen him yesterday.",
+        "basic_response": {
+            "original_text": "I have seen him yesterday.",
+            "normalized_text": "I have seen him yesterday.",
+            "corrected_text": "I have seen him yesterday.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "I have seen him yesterday.",
+                    "corrected": "I have seen him yesterday.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "I have seen him yesterday."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "I have seen him yesterday.",
+            "normalized_text": "I have seen him yesterday.",
+            "corrected_text": "I have seen him yesterday.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "I have seen him yesterday.",
+                    "corrected": "I have seen him yesterday.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "I have seen him yesterday."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 10,
+        "test_group": "Baseline",
+        "expected_correction": "The students completed their assignments.",
+        "model_candidate": "The students completed their assignments.",
+        "basic_response": {
+            "original_text": "The students completed their assignments.",
+            "normalized_text": "The students completed their assignments.",
+            "corrected_text": "The students completed their assignments.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The students completed their assignments.",
+                    "corrected": "The students completed their assignments.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "The students completed their assignments."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "The students completed their assignments.",
+            "normalized_text": "The students completed their assignments.",
+            "corrected_text": "The students completed their assignments.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The students completed their assignments.",
+                    "corrected": "The students completed their assignments.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "The students completed their assignments."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 11,
+        "test_group": "Context-dependent",
+        "expected_correction": "The list of items is ready.",
+        "model_candidate": "The list of items is ready.",
+        "basic_response": {
+            "original_text": "The list of items are ready.",
+            "normalized_text": "The list of items are ready.",
+            "corrected_text": "The list of items is ready.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The list of items are ready.",
+                    "corrected": "The list of items is ready.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "are",
+                            "replacement": "is",
+                            "start": 18,
+                            "end": 21,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'are' with 'is'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "The list of items is ready."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "The list of items are ready.",
+            "normalized_text": "The list of items are ready.",
+            "corrected_text": "The list of items is ready.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The list of items are ready.",
+                    "corrected": "The list of items is ready.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "are",
+                            "replacement": "is",
+                            "start": 18,
+                            "end": 21,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'are' with 'is'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "The list of items is ready."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 12,
+        "test_group": "Context-dependent",
+        "expected_correction": "The items on the list are ready.",
+        "model_candidate": "The items on the list are ready.",
+        "basic_response": {
+            "original_text": "The items on the list is ready.",
+            "normalized_text": "The items on the list is ready.",
+            "corrected_text": "The items on the list are ready.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The items on the list is ready.",
+                    "corrected": "The items on the list are ready.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "is",
+                            "replacement": "are",
+                            "start": 22,
+                            "end": 24,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'is' with 'are'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "The items on the list are ready."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "The items on the list is ready.",
+            "normalized_text": "The items on the list is ready.",
+            "corrected_text": "The items on the list are ready.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The items on the list is ready.",
+                    "corrected": "The items on the list are ready.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "is",
+                            "replacement": "are",
+                            "start": 22,
+                            "end": 24,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'is' with 'are'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.125,
+                        "proposed_correction": "The items on the list are ready."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 13,
+        "test_group": "Context-dependent",
+        "expected_correction": "Each of the students has a book.",
+        "model_candidate": "Each of the students have a book.",
+        "basic_response": {
+            "original_text": "Each of the students have a book.",
+            "normalized_text": "Each of the students have a book.",
+            "corrected_text": "Each of the students have a book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Each of the students have a book.",
+                    "corrected": "Each of the students have a book.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "Each of the students have a book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "Each of the students have a book.",
+            "normalized_text": "Each of the students have a book.",
+            "corrected_text": "Each of the students have a book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Each of the students have a book.",
+                    "corrected": "Each of the students have a book.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "Each of the students have a book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 14,
+        "test_group": "Context-dependent",
+        "expected_correction": "The students in the classroom have a book.",
+        "model_candidate": "The students in the classroom have a book.",
+        "basic_response": {
+            "original_text": "The students in the classroom has a book.",
+            "normalized_text": "The students in the classroom has a book.",
+            "corrected_text": "The students in the classroom have a book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The students in the classroom has a book.",
+                    "corrected": "The students in the classroom have a book.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "has",
+                            "replacement": "have",
+                            "start": 30,
+                            "end": 33,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'has' with 'have'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "The students in the classroom have a book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "The students in the classroom has a book.",
+            "normalized_text": "The students in the classroom has a book.",
+            "corrected_text": "The students in the classroom have a book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "The students in the classroom has a book.",
+                    "corrected": "The students in the classroom have a book.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "has",
+                            "replacement": "have",
+                            "start": 30,
+                            "end": 33,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'has' with 'have'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1111,
+                        "proposed_correction": "The students in the classroom have a book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 15,
+        "test_group": "Additional grammar",
+        "expected_correction": "She bought three books.",
+        "model_candidate": "She bought three books.",
+        "basic_response": {
+            "original_text": "She bought three book.",
+            "normalized_text": "She bought three book.",
+            "corrected_text": "She bought three books.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She bought three book.",
+                    "corrected": "She bought three books.",
+                    "has_error": true,
+                    "error_category": "Noun number",
+                    "error_categories": [
+                        "Noun number"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "book",
+                            "replacement": "books",
+                            "start": 17,
+                            "end": 21,
+                            "category": "Noun number",
+                            "errant_category": "R:NOUN:NUM",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'book' with 'books'. The singular or plural noun form should match the sentence context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "She bought three books."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "She bought three book.",
+            "normalized_text": "She bought three book.",
+            "corrected_text": "She bought three books.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She bought three book.",
+                    "corrected": "She bought three books.",
+                    "has_error": true,
+                    "error_category": "Noun number",
+                    "error_categories": [
+                        "Noun number"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "book",
+                            "replacement": "books",
+                            "start": 17,
+                            "end": 21,
+                            "category": "Noun number",
+                            "errant_category": "R:NOUN:NUM",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'book' with 'books'. The singular or plural noun form should match the sentence context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.2,
+                        "proposed_correction": "She bought three books."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 16,
+        "test_group": "Additional grammar",
+        "expected_correction": "I like this book very much.",
+        "model_candidate": "I like very much this book.",
+        "basic_response": {
+            "original_text": "I like very much this book.",
+            "normalized_text": "I like very much this book.",
+            "corrected_text": "I like very much this book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "I like very much this book.",
+                    "corrected": "I like very much this book.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "I like very much this book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "I like very much this book.",
+            "normalized_text": "I like very much this book.",
+            "corrected_text": "I like very much this book.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "I like very much this book.",
+                    "corrected": "I like very much this book.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "I like very much this book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 17,
+        "test_group": "Additional grammar",
+        "expected_correction": "He is my best friend.",
+        "model_candidate": "Him is my best friend.",
+        "basic_response": {
+            "original_text": "Him is my best friend.",
+            "normalized_text": "Him is my best friend.",
+            "corrected_text": "Him is my best friend.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Him is my best friend.",
+                    "corrected": "Him is my best friend.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "Him is my best friend."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "Him is my best friend.",
+            "normalized_text": "Him is my best friend.",
+            "corrected_text": "Him is my best friend.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Him is my best friend.",
+                    "corrected": "Him is my best friend.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "Him is my best friend."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 18,
+        "test_group": "Additional grammar",
+        "expected_correction": "She is reading a book.",
+        "model_candidate": "She is reading books.",
+        "basic_response": {
+            "original_text": "She is reading book.",
+            "normalized_text": "She is reading book.",
+            "corrected_text": "She is reading books.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She is reading book.",
+                    "corrected": "She is reading books.",
+                    "has_error": true,
+                    "error_category": "Noun number",
+                    "error_categories": [
+                        "Noun number"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "book",
+                            "replacement": "books",
+                            "start": 15,
+                            "end": 19,
+                            "category": "Noun number",
+                            "errant_category": "R:NOUN:NUM",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'book' with 'books'. The singular or plural noun form should match the sentence context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "She is reading books."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "She is reading book.",
+            "normalized_text": "She is reading book.",
+            "corrected_text": "She is reading books.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She is reading book.",
+                    "corrected": "She is reading books.",
+                    "has_error": true,
+                    "error_category": "Noun number",
+                    "error_categories": [
+                        "Noun number"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "book",
+                            "replacement": "books",
+                            "start": 15,
+                            "end": 19,
+                            "category": "Noun number",
+                            "errant_category": "R:NOUN:NUM",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'book' with 'books'. The singular or plural noun form should match the sentence context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.2,
+                        "proposed_correction": "She is reading books."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 19,
+        "test_group": "Meaning preservation",
+        "expected_correction": "Utsav submitted the report yesterday.",
+        "model_candidate": "Utsav submitted the report yesterday.",
+        "basic_response": {
+            "original_text": "Utsav submitted the report yesterday.",
+            "normalized_text": "Utsav submitted the report yesterday.",
+            "corrected_text": "Utsav submitted the report yesterday.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Utsav submitted the report yesterday.",
+                    "corrected": "Utsav submitted the report yesterday.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "Utsav submitted the report yesterday."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "Utsav submitted the report yesterday.",
+            "normalized_text": "Utsav submitted the report yesterday.",
+            "corrected_text": "Utsav submitted the report yesterday.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Utsav submitted the report yesterday.",
+                    "corrected": "Utsav submitted the report yesterday.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "Utsav submitted the report yesterday."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 20,
+        "test_group": "Meaning preservation",
+        "expected_correction": "The cost is 500 rupees.",
+        "model_candidate": "The cost is 500 rupees.",
+        "basic_response": {
+            "original_text": "The cost is 500 rupees.",
+            "normalized_text": "The cost is 500 rupees.",
+            "corrected_text": "The cost is 500 rupees.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The cost is 500 rupees.",
+                    "corrected": "The cost is 500 rupees.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "The cost is 500 rupees."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "The cost is 500 rupees.",
+            "normalized_text": "The cost is 500 rupees.",
+            "corrected_text": "The cost is 500 rupees.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The cost is 500 rupees.",
+                    "corrected": "The cost is 500 rupees.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "The cost is 500 rupees."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 21,
+        "test_group": "Meaning preservation",
+        "expected_correction": "She does not like cricket.",
+        "model_candidate": "She does not like cricket.",
+        "basic_response": {
+            "original_text": "She does not like cricket.",
+            "normalized_text": "She does not like cricket.",
+            "corrected_text": "She does not like cricket.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "She does not like cricket.",
+                    "corrected": "She does not like cricket.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "She does not like cricket."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "She does not like cricket.",
+            "normalized_text": "She does not like cricket.",
+            "corrected_text": "She does not like cricket.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "She does not like cricket.",
+                    "corrected": "She does not like cricket.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "She does not like cricket."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 22,
+        "test_group": "Meaning preservation",
+        "expected_correction": "The NLP model is ready.",
+        "model_candidate": "The NLP model is ready.",
+        "basic_response": {
+            "original_text": "The NLP model is ready.",
+            "normalized_text": "The NLP model is ready.",
+            "corrected_text": "The NLP model is ready.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The NLP model is ready.",
+                    "corrected": "The NLP model is ready.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "The NLP model is ready."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "The NLP model is ready.",
+            "normalized_text": "The NLP model is ready.",
+            "corrected_text": "The NLP model is ready.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The NLP model is ready.",
+                    "corrected": "The NLP model is ready.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "The NLP model is ready."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 23,
+        "test_group": "Meaning preservation",
+        "expected_correction": "Please contact user@example.com.",
+        "model_candidate": "Please contact user@example.com.",
+        "basic_response": {
+            "original_text": "Please contact user@example.com.",
+            "normalized_text": "Please contact user@example.com.",
+            "corrected_text": "Please contact user@example.com.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Please contact user@example.com.",
+                    "corrected": "Please contact user@example.com.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "Please contact user@example.com."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "Please contact user@example.com.",
+            "normalized_text": "Please contact user@example.com.",
+            "corrected_text": "Please contact user@example.com.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "Please contact user@example.com.",
+                    "corrected": "Please contact user@example.com.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "Please contact user@example.com."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    },
+    {
+        "test_id": 24,
+        "test_group": "Meaning preservation",
+        "expected_correction": "John likes Mary.",
+        "model_candidate": "John likes Mary.",
+        "basic_response": {
+            "original_text": "John likes Mary.",
+            "normalized_text": "John likes Mary.",
+            "corrected_text": "John likes Mary.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": false,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "John likes Mary.",
+                    "corrected": "John likes Mary.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": false,
+                        "accepted": true,
+                        "reason": "guard_disabled",
+                        "edit_ratio": null,
+                        "proposed_correction": "John likes Mary."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "guarded_response": {
+            "original_text": "John likes Mary.",
+            "normalized_text": "John likes Mary.",
+            "corrected_text": "John likes Mary.",
+            "model": "vennify/t5-base-grammar-correction",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "John likes Mary.",
+                    "corrected": "John likes Mary.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "John likes Mary."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "basic_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        },
+        "guarded_checks": {
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true
+        }
+    }
+]

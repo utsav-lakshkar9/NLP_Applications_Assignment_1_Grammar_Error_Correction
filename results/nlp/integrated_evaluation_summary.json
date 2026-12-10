@@ -1,0 +1,133 @@
+{
+    "experiment": "Basic versus guarded T5",
+    "evaluation_type": "Integrated development evaluation",
+    "timestamp_utc": "2026-12-10T16:33:39.657362+00:00",
+    "environment": {
+        "platform": "macOS-26.7.3-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python_version": "3.11.18",
+        "torch_version": "2.15.0",
+        "transformers_version": "4.57.6"
+    },
+    "model": {
+        "name": "vennify/t5-base-grammar-correction",
+        "device": "mps",
+        "num_beams": 4,
+        "do_sample": false,
+        "max_input_tokens": 512,
+        "max_new_tokens": 512,
+        "loading_time_seconds": 2.894059,
+        "pipeline_initialization_seconds": 0.168308
+    },
+    "methodology": {
+        "shared_model_candidates": true,
+        "model_inferences_per_case": 1,
+        "spelling_enabled": false,
+        "guard_max_edit_ratio": 0.45,
+        "single_reference_exact_match": true,
+        "formal_unseen_evaluation": false
+    },
+    "basic_t5": {
+        "total_test_cases": 24,
+        "passed": 18,
+        "failed": 6,
+        "exact_match_accuracy": 0.75,
+        "incorrect_sentences": 17,
+        "correct_control_sentences": 7,
+        "successfully_corrected": 11,
+        "missed_corrections": 5,
+        "non_exact_corrections": 1,
+        "overcorrected": 0,
+        "correction_success_rate": 0.6471,
+        "overcorrection_rate": 0.0,
+        "all_responses_valid": true,
+        "latency": {
+            "mean_processing_seconds": 0.002459,
+            "median_processing_seconds": 0.002184,
+            "mean_estimated_total_seconds": 0.203386,
+            "median_estimated_total_seconds": 0.154137,
+            "mean_estimated_warm_seconds": 0.187305
+        }
+    },
+    "guarded_t5": {
+        "total_test_cases": 24,
+        "passed": 18,
+        "failed": 6,
+        "exact_match_accuracy": 0.75,
+        "incorrect_sentences": 17,
+        "correct_control_sentences": 7,
+        "successfully_corrected": 11,
+        "missed_corrections": 5,
+        "non_exact_corrections": 1,
+        "overcorrected": 0,
+        "correction_success_rate": 0.6471,
+        "overcorrection_rate": 0.0,
+        "all_responses_valid": true,
+        "latency": {
+            "mean_processing_seconds": 0.003106,
+            "median_processing_seconds": 0.002901,
+            "mean_estimated_total_seconds": 0.204033,
+            "median_estimated_total_seconds": 0.156193,
+            "mean_estimated_warm_seconds": 0.188037
+        }
+    },
+    "guard_analysis": {
+        "total_candidates": 24,
+        "accepted": 24,
+        "rejected": 0,
+        "rejection_rate": 0.0,
+        "reference_correct_candidates": 18,
+        "reference_correct_candidates_rejected": 0,
+        "reference_based_false_rejection_rate": 0.0,
+        "non_exact_candidates_rejected": 0,
+        "improved_cases": 0,
+        "degraded_cases": 0,
+        "impact_distribution": {
+            "Unchanged": 24
+        },
+        "decision_distribution": {
+            "grammatical_inflection": 10,
+            "passed_safeguards": 2,
+            "unchanged": 12
+        },
+        "exact_match_change_percentage_points": 0.0,
+        "overcorrections_prevented": 0
+    },
+    "shared_inference_latency": {
+        "total_seconds": 4.822248,
+        "mean_seconds": 0.200927,
+        "median_seconds": 0.151313,
+        "first_inference_seconds": 0.564196,
+        "mean_excluding_first_seconds": 0.185133
+    },
+    "group_performance": {
+        "Baseline": {
+            "total_cases": 10,
+            "basic_passed": 8,
+            "guarded_passed": 8,
+            "basic_exact_match_accuracy": 0.8,
+            "guarded_exact_match_accuracy": 0.8
+        },
+        "Context-dependent": {
+            "total_cases": 4,
+            "basic_passed": 3,
+            "guarded_passed": 3,
+            "basic_exact_match_accuracy": 0.75,
+            "guarded_exact_match_accuracy": 0.75
+        },
+        "Additional grammar": {
+            "total_cases": 4,
+            "basic_passed": 1,
+            "guarded_passed": 1,
+            "basic_exact_match_accuracy": 0.25,
+            "guarded_exact_match_accuracy": 0.25
+        },
+        "Meaning preservation": {
+            "total_cases": 6,
+            "basic_passed": 6,
+            "guarded_passed": 6,
+            "basic_exact_match_accuracy": 1.0,
+            "guarded_exact_match_accuracy": 1.0
+        }
+    }
+}
