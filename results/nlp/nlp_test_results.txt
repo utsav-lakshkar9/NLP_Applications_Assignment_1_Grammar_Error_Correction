@@ -134,7 +134,7 @@ tests/test_nlp_engine.py::TestCorrectionGuard::test_invalid_guard_input[Sentence
 tests/test_nlp_engine.py::TestCorrectionGuard::test_invalid_guard_input[123-Sentence.] PASSED [ 77%]
 tests/test_nlp_engine.py::TestCorrectionGuard::test_invalid_guard_input[Sentence.-123] PASSED [ 78%]
 tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_ambiguous_noun_number XFAIL [ 79%]
-tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_semantic_roles XPASS [ 79%]
+tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_semantic_roles PASSED [ 79%]
 tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_negation_scope XFAIL [ 80%]
 tests/test_nlp_engine.py::TestExplanations::test_explanation_operations[go-goes-Subject-verb agreement-Replace 'go' with 'goes'.] PASSED [ 80%]
 tests/test_nlp_engine.py::TestExplanations::test_explanation_operations[-a-Articles/determiners-Insert 'a'.] PASSED [ 81%]
@@ -169,7 +169,6 @@ tests/test_nlp_engine.py::TestPublicInterface::test_public_interface_delegation 
 tests/test_nlp_engine.py::TestPublicInterface::test_pipeline_cache PASSED [ 99%]
 tests/test_nlp_engine.py::TestPublicInterface::test_public_interface_invalid_input PASSED [100%]
 
-=================================== XPASSES ====================================
 - generated xml file: /Users/utsavlakshkar/Documents/GitHub/NLP_Applications_Assignment_1_Grammar_Error_Correction/results/nlp/nlp_test_results.xml -
 ================================ tests coverage ================================
 ______________ coverage: platform darwin, python 3.11.18-final-0 _______________
@@ -190,5 +189,4 @@ Coverage JSON written to file /Users/utsavlakshkar/Documents/GitHub/NLP_Applicat
 =========================== short test summary info ============================
 XFAIL tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_ambiguous_noun_number - Known limitation: noun-number correction may alter intended quantity.
 XFAIL tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_negation_scope - Negation counts do not guarantee preservation of negation scope.
-XPASS tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_semantic_roles - Token inventories do not guarantee preservation of semantic roles.
-================== 160 passed, 2 xfailed, 1 xpassed in 4.13s ===================
+======================== 161 passed, 2 xfailed in 3.67s ========================

@@ -6,6 +6,7 @@ import platform
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import re
 
 from datetime import datetime, timezone
 from pathlib import Path
@@ -210,6 +211,32 @@ def main():
             else None
         )
 
+        # JUnit XML may count non-strict XPASS as PASSED.
+        # Reconcile the aggregate counts with pytest's terminal summary.
+        if terminal_summary:
+            terminal_counts = dict(
+                (status, int(count))
+                for count, status in re.findall(
+                    r"\b(\d+)\s+"
+                    r"(xpassed|xfailed|passed|failed|skipped|errors?)\b",
+                    terminal_summary[-1],
+                )
+            )
+
+            results = summary["test_results"]
+
+            results["passed"] = terminal_counts.get(
+                "passed", 0
+            )
+
+            results["unexpected_passes"] = terminal_counts.get(
+                "xpassed", 0
+            )
+
+            results["expected_failures"] = terminal_counts.get(
+                "xfailed", 0
+            )
+        
     else:
         summary["test_results"] = None
 

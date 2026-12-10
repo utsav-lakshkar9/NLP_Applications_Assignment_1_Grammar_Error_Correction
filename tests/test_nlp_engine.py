@@ -773,13 +773,6 @@ class TestCorrectionGuard:
 
         assert result["accepted"] is False
 
-    @pytest.mark.xfail(
-        reason=(
-            "Token inventories do not guarantee "
-            "preservation of semantic roles."
-        ),
-        strict=False,
-    )
     def test_preserve_semantic_roles(self, guard):
         result = guard.evaluate(
             "John likes Mary.",
