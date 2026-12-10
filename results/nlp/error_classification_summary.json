@@ -1,19 +1,18 @@
 {
     "experiment": "ERRANT error classification",
     "evaluation_type": "Gold-pair development smoke test",
-    "timestamp_utc": "2026-12-06T16:32:47.660123+00:00",
+    "timestamp_utc": "2026-12-10T04:46:48.735202+00:00",
     "total_test_cases": 8,
-    "passed": 5,
-    "failed": 3,
-    "test_pass_rate": 0.625,
+    "passed": 7,
+    "failed": 1,
+    "test_pass_rate": 0.875,
     "category_distribution": {
         "VERB:SVA": 1,
         "VERB:TENSE": 1,
         "DET": 2,
         "PREP": 1,
-        "ADV": 1,
-        "NOUN": 2,
-        "OTHER": 1
+        "WO": 1,
+        "NOUN:NUM": 1
     },
-    "all_offsets_valid": false
+    "all_offsets_valid": true
 }
