@@ -102,9 +102,15 @@ def classify_errors(
 
     annotator = get_annotator()
 
-    original_doc = annotator.parse(original)
-    corrected_doc = annotator.parse(corrected)
+    original_doc = annotator.parse(original, tokenise=True)
+    corrected_doc = annotator.parse(corrected, tokenise=True)
 
+    if original_doc.text != original:
+        raise ValueError("Parsing altered the original text.")
+
+    if corrected_doc.text != corrected:
+        raise ValueError("Parsing altered the corrected text.")
+        
     edits = annotator.annotate(
         original_doc,
         corrected_doc,
@@ -114,10 +120,16 @@ def classify_errors(
 
     for edit in edits:
         start, end = get_character_offsets(
-            original_doc,
-            edit.o_start,
-            edit.o_end,
-        )
+        original_doc,
+        edit.o_start,
+        edit.o_end,
+    )
+
+        if not 0 <= start <= end <= len(original):
+            raise ValueError(
+                f"Invalid character offsets: ({start}, {end}) "
+                f"for sentence of length {len(original)}."
+            )
 
         incorrect = original[start:end]
 

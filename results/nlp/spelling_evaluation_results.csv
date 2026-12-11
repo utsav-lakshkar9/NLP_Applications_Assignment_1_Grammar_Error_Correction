@@ -1,0 +1,17 @@
+test_id,sentence,test_category,expected_suggestions,predicted_suggestions,suggestion_details,offsets_valid,status,latency_seconds
+1,Please recieve the report.,Transposition,"[[""recieve"", ""receive""]]","[[""recieve"", ""receive""]]","[{""incorrect"": ""recieve"", ""replacement"": ""receive"", ""start"": 7, ""end"": 14, ""category"": ""Spelling"", ""candidate_frequency"": 100}]",True,PASS,0.000235
+2,Please check the assignmnt.,Missing character,"[[""assignmnt"", ""assignment""]]","[[""assignmnt"", ""assignment""]]","[{""incorrect"": ""assignmnt"", ""replacement"": ""assignment"", ""start"": 17, ""end"": 26, ""category"": ""Spelling"", ""candidate_frequency"": 80}]",True,PASS,8.7e-05
+3,Please check the grammmar.,Extra character,"[[""grammmar"", ""grammar""]]","[[""grammmar"", ""grammar""]]","[{""incorrect"": ""grammmar"", ""replacement"": ""grammar"", ""start"": 17, ""end"": 25, ""category"": ""Spelling"", ""candidate_frequency"": 100}]",True,PASS,7.3e-05
+4,Please check the languaje.,Character replacement,"[[""languaje"", ""language""]]","[[""languaje"", ""language""]]","[{""incorrect"": ""languaje"", ""replacement"": ""language"", ""start"": 17, ""end"": 25, ""category"": ""Spelling"", ""candidate_frequency"": 100}]",True,PASS,8.9e-05
+5,Utsav completed the assignment.,Proper noun protection,[],[],[],True,PASS,2.4e-05
+6,The NLP model.,Acronym protection,[],[],[],True,PASS,1.2e-05
+7,Please use pytorch.,Technical term protection,[],[],[],True,PASS,6e-06
+8,The Python3 application.,Identifier protection,[],[],[],True,PASS,7e-06
+9,user@example.com,Email protection,[],[],[],True,PASS,3e-06
+10,https://example.com,URL protection,[],[],[],True,PASS,2e-06
+11,The state-of-the-art model.,Compound word protection,[],[],[],True,PASS,5e-06
+12,The students completed their assignments.,Correct control,[],[],[],True,PASS,8e-06
+13,Please check the bok.,Short word protection,[],[],[],True,PASS,6e-06
+14,Please check the boook.,Repeated character,"[[""boook"", ""book""]]","[[""boook"", ""book""]]","[{""incorrect"": ""boook"", ""replacement"": ""book"", ""start"": 17, ""end"": 22, ""category"": ""Spelling"", ""candidate_frequency"": 100}]",True,PASS,0.000102
+15,Please check the kook.,Ambiguous candidate protection,[],[],[],True,PASS,7.2e-05
+16,Please recieve the assignmnt.,Multiple spelling errors,"[[""recieve"", ""receive""], [""assignmnt"", ""assignment""]]","[[""recieve"", ""receive""], [""assignmnt"", ""assignment""]]","[{""incorrect"": ""recieve"", ""replacement"": ""receive"", ""start"": 7, ""end"": 14, ""category"": ""Spelling"", ""candidate_frequency"": 100}, {""incorrect"": ""assignmnt"", ""replacement"": ""assignment"", ""start"": 19, ""end"": 28, ""category"": ""Spelling"", ""candidate_frequency"": 80}]",True,PASS,0.00018

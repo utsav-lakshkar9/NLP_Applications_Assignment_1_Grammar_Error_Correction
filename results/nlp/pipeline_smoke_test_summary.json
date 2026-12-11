@@ -1,0 +1,44 @@
+{
+    "experiment": "Integrated NLP pipeline smoke test",
+    "evaluation_type": "Controlled model-output integration test",
+    "timestamp_utc": "2026-12-10T15:16:37.241166+00:00",
+    "model": "Mock correction engine",
+    "guard_enabled": true,
+    "total_test_cases": 16,
+    "passed": 16,
+    "failed": 0,
+    "test_pass_rate": 1.0,
+    "pipeline_cases": 12,
+    "pipeline_cases_passed": 12,
+    "invalid_input_cases": 4,
+    "invalid_input_cases_passed": 4,
+    "all_offsets_valid": true,
+    "all_explanations_valid": true,
+    "all_responses_serializable": true,
+    "invalid_input_results": [
+        {
+            "test_category": "Empty string",
+            "input": "",
+            "expected_exception": "ValueError",
+            "status": "PASS"
+        },
+        {
+            "test_category": "Whitespace only",
+            "input": "   ",
+            "expected_exception": "ValueError",
+            "status": "PASS"
+        },
+        {
+            "test_category": "None input",
+            "input": null,
+            "expected_exception": "TypeError",
+            "status": "PASS"
+        },
+        {
+            "test_category": "Numeric input",
+            "input": 123,
+            "expected_exception": "TypeError",
+            "status": "PASS"
+        }
+    ]
+}

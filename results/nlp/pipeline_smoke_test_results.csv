@@ -1,0 +1,13 @@
+test_id,test_category,original_text,expected_correction,actual_correction,corrected_text_valid,sentence_count_valid,error_count_valid,rejection_count_valid,offsets_valid,explanations_valid,json_serializable,original_text_preserved,status,latency_seconds
+1,Subject-verb agreement,She go to college every day.,She goes to college every day.,She goes to college every day.,True,True,True,True,True,True,True,True,PASS,0.010976
+2,Articles/determiners,He bought an university book.,He bought a university book.,He bought a university book.,True,True,True,True,True,True,True,True,PASS,0.003674
+3,Prepositions,I am interested on NLP.,I am interested in NLP.,I am interested in NLP.,True,True,True,True,True,True,True,True,PASS,0.007542
+4,Noun number,She bought three book.,She bought three books.,She bought three books.,True,True,True,True,True,True,True,True,PASS,0.003728
+5,Verb tense,I have seen him yesterday.,I saw him yesterday.,I saw him yesterday.,True,True,True,True,True,True,True,True,PASS,0.003625
+6,Word order,I like very much this book.,I like this book very much.,I like this book very much.,True,True,True,True,True,True,True,True,PASS,0.004145
+7,Correct control,The students completed their assignments.,The students completed their assignments.,The students completed their assignments.,True,True,True,True,True,True,True,True,PASS,0.001436
+8,Multiple sentences,She go to college every day. They was playing cricket.,She goes to college every day. They were playing cricket.,She goes to college every day. They were playing cricket.,True,True,True,True,True,True,True,True,PASS,0.00675
+9,Whitespace normalization,  She go to college every day.  ,She goes to college every day.,She goes to college every day.,True,True,True,True,True,True,True,True,PASS,0.003647
+10,Numeric protection,The cost is 500 rupees.,The cost is 500 rupees.,The cost is 500 rupees.,True,True,True,True,True,True,True,True,PASS,0.001086
+11,Negation protection,She does not like cricket.,She does not like cricket.,She does not like cricket.,True,True,True,True,True,True,True,True,PASS,0.002443
+12,Mixed accepted and rejected corrections,She go to college every day. The cost is 500 rupees.,She goes to college every day. The cost is 500 rupees.,She goes to college every day. The cost is 500 rupees.,True,True,True,True,True,True,True,True,PASS,0.004365

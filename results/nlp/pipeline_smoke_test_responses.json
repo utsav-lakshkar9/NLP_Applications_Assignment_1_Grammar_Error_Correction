@@ -1,0 +1,820 @@
+[
+    {
+        "test_id": 1,
+        "test_category": "Subject-verb agreement",
+        "response": {
+            "original_text": "She go to college every day.",
+            "normalized_text": "She go to college every day.",
+            "corrected_text": "She goes to college every day.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She go to college every day.",
+                    "corrected": "She goes to college every day.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "go",
+                            "replacement": "goes",
+                            "start": 4,
+                            "end": 6,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'go' with 'goes'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "She goes to college every day."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 2,
+        "test_category": "Articles/determiners",
+        "response": {
+            "original_text": "He bought an university book.",
+            "normalized_text": "He bought an university book.",
+            "corrected_text": "He bought a university book.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "He bought an university book.",
+                    "corrected": "He bought a university book.",
+                    "has_error": true,
+                    "error_category": "Articles/determiners",
+                    "error_categories": [
+                        "Articles/determiners"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "an",
+                            "replacement": "a",
+                            "start": 10,
+                            "end": 12,
+                            "category": "Articles/determiners",
+                            "errant_category": "R:DET",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'an' with 'a'. The article or determiner should match the noun and its context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "passed_safeguards",
+                        "edit_ratio": 0.1667,
+                        "proposed_correction": "He bought a university book."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 3,
+        "test_category": "Prepositions",
+        "response": {
+            "original_text": "I am interested on NLP.",
+            "normalized_text": "I am interested on NLP.",
+            "corrected_text": "I am interested in NLP.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "I am interested on NLP.",
+                    "corrected": "I am interested in NLP.",
+                    "has_error": true,
+                    "error_category": "Prepositions",
+                    "error_categories": [
+                        "Prepositions"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "on",
+                            "replacement": "in",
+                            "start": 16,
+                            "end": 18,
+                            "category": "Prepositions",
+                            "errant_category": "R:PREP",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'on' with 'in'. The preposition should match the surrounding grammatical context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "passed_safeguards",
+                        "edit_ratio": 0.1667,
+                        "proposed_correction": "I am interested in NLP."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 4,
+        "test_category": "Noun number",
+        "response": {
+            "original_text": "She bought three book.",
+            "normalized_text": "She bought three book.",
+            "corrected_text": "She bought three books.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She bought three book.",
+                    "corrected": "She bought three books.",
+                    "has_error": true,
+                    "error_category": "Noun number",
+                    "error_categories": [
+                        "Noun number"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "book",
+                            "replacement": "books",
+                            "start": 17,
+                            "end": 21,
+                            "category": "Noun number",
+                            "errant_category": "R:NOUN:NUM",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'book' with 'books'. The singular or plural noun form should match the sentence context."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.2,
+                        "proposed_correction": "She bought three books."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 5,
+        "test_category": "Verb tense",
+        "response": {
+            "original_text": "I have seen him yesterday.",
+            "normalized_text": "I have seen him yesterday.",
+            "corrected_text": "I saw him yesterday.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "I have seen him yesterday.",
+                    "corrected": "I saw him yesterday.",
+                    "has_error": true,
+                    "error_category": "Verb tense/aspect",
+                    "error_categories": [
+                        "Verb tense/aspect"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "have seen",
+                            "replacement": "saw",
+                            "start": 2,
+                            "end": 11,
+                            "category": "Verb tense/aspect",
+                            "errant_category": "R:VERB:TENSE",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'have seen' with 'saw'. The verb tense or aspect should match the temporal context of the sentence."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.3333,
+                        "proposed_correction": "I saw him yesterday."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 6,
+        "test_category": "Word order",
+        "response": {
+            "original_text": "I like very much this book.",
+            "normalized_text": "I like very much this book.",
+            "corrected_text": "I like this book very much.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "I like very much this book.",
+                    "corrected": "I like this book very much.",
+                    "has_error": true,
+                    "error_category": "Word order",
+                    "error_categories": [
+                        "Word order"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "very much this book",
+                            "replacement": "this book very much",
+                            "start": 7,
+                            "end": 26,
+                            "category": "Word order",
+                            "errant_category": "R:WO",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'very much this book' with 'this book very much'. The words should be arranged in a more grammatically appropriate order."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "word_order_correction",
+                        "edit_ratio": 0.5714,
+                        "proposed_correction": "I like this book very much."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 7,
+        "test_category": "Correct control",
+        "response": {
+            "original_text": "The students completed their assignments.",
+            "normalized_text": "The students completed their assignments.",
+            "corrected_text": "The students completed their assignments.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 0,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The students completed their assignments.",
+                    "corrected": "The students completed their assignments.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "no_correction_suggested",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "unchanged",
+                        "edit_ratio": 0.0,
+                        "proposed_correction": "The students completed their assignments."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 8,
+        "test_category": "Multiple sentences",
+        "response": {
+            "original_text": "She go to college every day. They was playing cricket.",
+            "normalized_text": "She go to college every day. They was playing cricket.",
+            "corrected_text": "She goes to college every day. They were playing cricket.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 2,
+                "corrected_sentences": 2,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 2
+            },
+            "results": [
+                {
+                    "original": "She go to college every day.",
+                    "corrected": "She goes to college every day.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "go",
+                            "replacement": "goes",
+                            "start": 4,
+                            "end": 6,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'go' with 'goes'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "She goes to college every day."
+                    },
+                    "sentence_id": 1
+                },
+                {
+                    "original": "They was playing cricket.",
+                    "corrected": "They were playing cricket.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "was",
+                            "replacement": "were",
+                            "start": 5,
+                            "end": 8,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'was' with 'were'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.2,
+                        "proposed_correction": "They were playing cricket."
+                    },
+                    "sentence_id": 2
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 9,
+        "test_category": "Whitespace normalization",
+        "response": {
+            "original_text": "  She go to college every day.  ",
+            "normalized_text": "She go to college every day.",
+            "corrected_text": "She goes to college every day.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 0,
+                "rejected_corrections": 0,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She go to college every day.",
+                    "corrected": "She goes to college every day.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "go",
+                            "replacement": "goes",
+                            "start": 4,
+                            "end": 6,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'go' with 'goes'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "She goes to college every day."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 10,
+        "test_category": "Numeric protection",
+        "response": {
+            "original_text": "The cost is 500 rupees.",
+            "normalized_text": "The cost is 500 rupees.",
+            "corrected_text": "The cost is 500 rupees.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 1,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "The cost is 500 rupees.",
+                    "corrected": "The cost is 500 rupees.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "correction_rejected",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": false,
+                        "reason": "numeric_content_changed",
+                        "edit_ratio": null,
+                        "proposed_correction": "The cost is 600 rupees."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 11,
+        "test_category": "Negation protection",
+        "response": {
+            "original_text": "She does not like cricket.",
+            "normalized_text": "She does not like cricket.",
+            "corrected_text": "She does not like cricket.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 1,
+                "corrected_sentences": 0,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 1,
+                "total_errors": 0
+            },
+            "results": [
+                {
+                    "original": "She does not like cricket.",
+                    "corrected": "She does not like cricket.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "correction_rejected",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": false,
+                        "reason": "negation_changed",
+                        "edit_ratio": null,
+                        "proposed_correction": "She likes cricket."
+                    },
+                    "sentence_id": 1
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    },
+    {
+        "test_id": 12,
+        "test_category": "Mixed accepted and rejected corrections",
+        "response": {
+            "original_text": "She go to college every day. The cost is 500 rupees.",
+            "normalized_text": "She go to college every day. The cost is 500 rupees.",
+            "corrected_text": "She goes to college every day. The cost is 500 rupees.",
+            "model": "Mock correction engine",
+            "configuration": {
+                "guard_enabled": true,
+                "spelling_enabled": false
+            },
+            "offset_reference": "sentence_original",
+            "summary": {
+                "total_sentences": 2,
+                "corrected_sentences": 1,
+                "unchanged_sentences": 1,
+                "rejected_corrections": 1,
+                "total_errors": 1
+            },
+            "results": [
+                {
+                    "original": "She go to college every day.",
+                    "corrected": "She goes to college every day.",
+                    "has_error": true,
+                    "error_category": "Subject-verb agreement",
+                    "error_categories": [
+                        "Subject-verb agreement"
+                    ],
+                    "error_count": 1,
+                    "errors": [
+                        {
+                            "incorrect": "go",
+                            "replacement": "goes",
+                            "start": 4,
+                            "end": 6,
+                            "category": "Subject-verb agreement",
+                            "errant_category": "R:VERB:SVA",
+                            "edit_type": "Replacement",
+                            "explanation": "Replace 'go' with 'goes'. The verb form should agree with the subject in person and number."
+                        }
+                    ],
+                    "status": "corrected",
+                    "changed": true,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": true,
+                        "reason": "grammatical_inflection",
+                        "edit_ratio": 0.1429,
+                        "proposed_correction": "She goes to college every day."
+                    },
+                    "sentence_id": 1
+                },
+                {
+                    "original": "The cost is 500 rupees.",
+                    "corrected": "The cost is 500 rupees.",
+                    "has_error": false,
+                    "error_category": "No classified errors",
+                    "error_categories": [],
+                    "error_count": 0,
+                    "errors": [],
+                    "status": "correction_rejected",
+                    "changed": false,
+                    "spelling_suggestions": [],
+                    "guard": {
+                        "enabled": true,
+                        "accepted": false,
+                        "reason": "numeric_content_changed",
+                        "edit_ratio": null,
+                        "proposed_correction": "The cost is 600 rupees."
+                    },
+                    "sentence_id": 2
+                }
+            ]
+        },
+        "checks": {
+            "corrected_text_valid": true,
+            "sentence_count_valid": true,
+            "error_count_valid": true,
+            "rejection_count_valid": true,
+            "offsets_valid": true,
+            "explanations_valid": true,
+            "json_serializable": true,
+            "original_text_preserved": true
+        }
+    }
+]

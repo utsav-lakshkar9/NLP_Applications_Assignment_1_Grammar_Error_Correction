@@ -1,0 +1,118 @@
+================================================================================
+PHASE 14D AND 14E — INTEGRATED EVALUATION REPORT
+================================================================================
+
+Source experiment timestamp:
+2026-12-10T16:33:39.657362+00:00
+
+=== Model Configuration ===
+{
+    "name": "vennify/t5-base-grammar-correction",
+    "device": "mps",
+    "num_beams": 4,
+    "do_sample": false,
+    "max_input_tokens": 512,
+    "max_new_tokens": 512,
+    "loading_time_seconds": 2.894059,
+    "pipeline_initialization_seconds": 0.168308
+}
+
+=== Execution Environment ===
+{
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python_version": "3.11.18",
+    "torch_version": "2.15.0",
+    "transformers_version": "4.57.6"
+}
+
+=== Phase 14D: Comparative Performance ===
+                         Basic T5  Guarded T5
+total_test_cases          24.0000     24.0000
+passed                    18.0000     18.0000
+failed                     6.0000      6.0000
+exact_match_accuracy       0.7500      0.7500
+successfully_corrected    11.0000     11.0000
+missed_corrections         5.0000      5.0000
+non_exact_corrections      1.0000      1.0000
+overcorrected              0.0000      0.0000
+correction_success_rate    0.6471      0.6471
+overcorrection_rate        0.0000      0.0000
+
+=== Guard Analysis ===
+{
+    "total_candidates": 24,
+    "accepted": 24,
+    "rejected": 0,
+    "rejection_rate": 0.0,
+    "reference_correct_candidates": 18,
+    "reference_correct_candidates_rejected": 0,
+    "reference_based_false_rejection_rate": 0.0,
+    "non_exact_candidates_rejected": 0,
+    "improved_cases": 0,
+    "degraded_cases": 0,
+    "impact_distribution": {
+        "Unchanged": 24
+    },
+    "decision_distribution": {
+        "grammatical_inflection": 10,
+        "passed_safeguards": 2,
+        "unchanged": 12
+    },
+    "exact_match_change_percentage_points": 0.0,
+    "overcorrections_prevented": 0
+}
+
+=== Group Performance ===
+                      total_cases  basic_passed  guarded_passed  basic_exact_match_accuracy  guarded_exact_match_accuracy
+Baseline                     10.0           8.0             8.0                        0.80                          0.80
+Context-dependent             4.0           3.0             3.0                        0.75                          0.75
+Additional grammar            4.0           1.0             1.0                        0.25                          0.25
+Meaning preservation          6.0           6.0             6.0                        1.00                          1.00
+
+=== Failed or Guard-Affected Cases ===
+ test_id                 original_sentence              expected_correction                  basic_correction                guarded_correction           guard_reason guard_impact
+       8     He bought an university book.     He bought a university book.     He bought an university book.     He bought an university book.              unchanged    Unchanged
+       9        I have seen him yesterday.             I saw him yesterday.        I have seen him yesterday.        I have seen him yesterday.              unchanged    Unchanged
+      13 Each of the students have a book. Each of the students has a book. Each of the students have a book. Each of the students have a book.              unchanged    Unchanged
+      16       I like very much this book.      I like this book very much.       I like very much this book.       I like very much this book.              unchanged    Unchanged
+      17            Him is my best friend.            He is my best friend.            Him is my best friend.            Him is my best friend.              unchanged    Unchanged
+      18              She is reading book.           She is reading a book.             She is reading books.             She is reading books. grammatical_inflection    Unchanged
+
+=== Phase 14E: Context-dependent Corrections ===
+ test_id                         original_sentence                        expected_correction                           basic_correction                         guarded_correction           guard_reason guard_impact  guarded_exact_match
+      11              The list of items are ready.                The list of items is ready.                The list of items is ready.                The list of items is ready. grammatical_inflection    Unchanged                 True
+      12           The items on the list is ready.           The items on the list are ready.           The items on the list are ready.           The items on the list are ready. grammatical_inflection    Unchanged                 True
+      13         Each of the students have a book.           Each of the students has a book.          Each of the students have a book.          Each of the students have a book.              unchanged    Unchanged                False
+      14 The students in the classroom has a book. The students in the classroom have a book. The students in the classroom have a book. The students in the classroom have a book. grammatical_inflection    Unchanged                 True
+
+=== Context-dependent Performance ===
+{
+    "total_cases": 4,
+    "basic_passed": 3,
+    "guarded_passed": 3,
+    "basic_exact_match_accuracy": 0.75,
+    "guarded_exact_match_accuracy": 0.75
+}
+
+=== Shared Inference Latency ===
+{
+    "total_seconds": 4.822248,
+    "mean_seconds": 0.200927,
+    "median_seconds": 0.151313,
+    "first_inference_seconds": 0.564196,
+    "mean_excluding_first_seconds": 0.185133
+}
+
+=== Configuration Latency Comparison ===
+                                Basic T5  Guarded T5
+mean_processing_seconds         0.002459    0.003106
+median_processing_seconds       0.002184    0.002901
+mean_estimated_total_seconds    0.203386    0.204033
+median_estimated_total_seconds  0.154137    0.156193
+mean_estimated_warm_seconds     0.187305    0.188037
+
+=== Report provenance ===
+Generated from persisted experimental results.
+No additional model inference was performed.
+================================================================================

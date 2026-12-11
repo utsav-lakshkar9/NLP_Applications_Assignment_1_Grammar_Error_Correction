@@ -1,0 +1,4 @@
+model,model_identifier,total_cases,exact_matches,exact_match_accuracy,correction_success_rate,overcorrection_rate,mean_latency_seconds,median_latency_seconds,warm_mean_latency_seconds,first_inference_seconds,deployment_decision,source
+T5 Base,vennify/t5-base-grammar-correction,10,8,0.8,0.7778,0.0,0.2314,0.2103,0.2005,0.5089,Primary,t5_baseline_summary.json
+Qwen 2.5 3B,qwen2.5:3b,10,8,0.8,0.7778,0.0,0.3863,0.2126,0.2448,1.6597,Alternative,qwen2_5_3b_baseline_summary.json
+TinyLlama,tinyllama,10,0,0.0,0.0,1.0,0.586,0.1482,0.566,0.7659,Rejected,llm_baseline_summary.json
