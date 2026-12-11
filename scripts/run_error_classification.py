@@ -1,23 +1,19 @@
-
 """Evaluate and persist ERRANT error classification results."""
 
 import csv
 import json
 import sys
-
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
+from src.nlp.error_classifier import classify_errors  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-from src.nlp.error_classifier import classify_errors
-
 
 OUTPUT_DIR = ROOT / "results" / "nlp"
 
@@ -66,29 +62,23 @@ TEST_CASES = [
 
 
 def main():
+    """Evaluate ERRANT categories and character offsets on reference pairs."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     results = []
     category_counts = Counter()
 
-    for test_id, (original, corrected, expected) in enumerate(
-        TEST_CASES, start=1
-    ):
+    for test_id, (original, corrected, expected) in enumerate(TEST_CASES, start=1):
         start = perf_counter()
 
         errors = classify_errors(original, corrected)
 
         elapsed = perf_counter() - start
 
-        categories = [
-            error["errant_category"]
-            for error in errors
-        ]
+        categories = [error["errant_category"] for error in errors]
 
         normalized_categories = [
-            category.split(":", 1)[1]
-            if ":" in category
-            else category
+            category.split(":", 1)[1] if ":" in category else category
             for category in categories
         ]
 
@@ -99,8 +89,7 @@ def main():
 
         offsets_valid = all(
             0 <= error["start"] <= error["end"] <= len(original)
-            and original[error["start"]:error["end"]]
-            == error["incorrect"]
+            and original[error["start"] : error["end"]] == error["incorrect"]
             for error in errors
         )
 
@@ -108,18 +97,20 @@ def main():
 
         category_counts.update(normalized_categories)
 
-        results.append({
-            "test_id": test_id,
-            "original_sentence": original,
-            "corrected_sentence": corrected,
-            "expected_category": expected or "",
-            "predicted_categories": ";".join(categories),
-            "error_count": len(errors),
-            "errors": json.dumps(errors, ensure_ascii=False),
-            "offsets_valid": offsets_valid,
-            "status": "PASS" if passed else "FAIL",
-            "latency_seconds": round(elapsed, 4),
-        })
+        results.append(
+            {
+                "test_id": test_id,
+                "original_sentence": original,
+                "corrected_sentence": corrected,
+                "expected_category": expected or "",
+                "predicted_categories": ";".join(categories),
+                "error_count": len(errors),
+                "errors": json.dumps(errors, ensure_ascii=False),
+                "offsets_valid": offsets_valid,
+                "status": "PASS" if passed else "FAIL",
+                "latency_seconds": round(elapsed, 4),
+            }
+        )
 
         print(f"\nTest {test_id}")
         print("Original:", original)
@@ -128,10 +119,7 @@ def main():
         print("Detected categories:", categories)
         print("Status:", "PASS" if passed else "FAIL")
 
-    passed_count = sum(
-        row["status"] == "PASS"
-        for row in results
-    )
+    passed_count = sum(row["status"] == "PASS" for row in results)
 
     summary = {
         "experiment": "ERRANT error classification",
@@ -140,21 +128,14 @@ def main():
         "total_test_cases": len(results),
         "passed": passed_count,
         "failed": len(results) - passed_count,
-        "test_pass_rate": round(
-            passed_count / len(results), 4
-        ),
+        "test_pass_rate": round(passed_count / len(results), 4),
         "category_distribution": dict(category_counts),
-        "all_offsets_valid": all(
-            row["offsets_valid"]
-            for row in results
-        ),
+        "all_offsets_valid": all(row["offsets_valid"] for row in results),
     }
 
     csv_path = OUTPUT_DIR / "error_classification_results.csv"
 
-    with csv_path.open(
-        "w", encoding="utf-8", newline=""
-    ) as file:
+    with csv_path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(
             file,
             fieldnames=list(results[0].keys()),

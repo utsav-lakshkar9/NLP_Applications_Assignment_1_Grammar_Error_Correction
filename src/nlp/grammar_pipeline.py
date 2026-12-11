@@ -1,4 +1,3 @@
-
 """Integrated grammar error detection and correction pipeline."""
 
 from functools import lru_cache
@@ -10,62 +9,38 @@ from .error_classifier import classify_errors, get_annotator
 from .preprocessing import preprocess_text, split_sentences
 from .spell_checker import SpellChecker
 
-
 ERROR_EXPLANATIONS = {
     "Subject-verb agreement": (
-        "The verb form should agree with the subject "
-        "in person and number."
+        "The verb form should agree with the subject " "in person and number."
     ),
     "Verb tense/aspect": (
-        "The verb tense or aspect should match "
-        "the temporal context of the sentence."
+        "The verb tense or aspect should match " "the temporal context of the sentence."
     ),
     "Verb form": (
-        "The verb form should match the grammatical "
-        "structure of the sentence."
+        "The verb form should match the grammatical " "structure of the sentence."
     ),
-    "Verb inflection": (
-        "The verb ending or inflection requires correction."
-    ),
+    "Verb inflection": ("The verb ending or inflection requires correction."),
     "Articles/determiners": (
-        "The article or determiner should match "
-        "the noun and its context."
+        "The article or determiner should match " "the noun and its context."
     ),
     "Prepositions": (
-        "The preposition should match the surrounding "
-        "grammatical context."
+        "The preposition should match the surrounding " "grammatical context."
     ),
-    "Pronouns": (
-        "The pronoun should match its grammatical "
-        "role or antecedent."
-    ),
+    "Pronouns": ("The pronoun should match its grammatical " "role or antecedent."),
     "Word order": (
-        "The words should be arranged in a more "
-        "grammatically appropriate order."
+        "The words should be arranged in a more " "grammatically appropriate order."
     ),
     "Noun number": (
-        "The singular or plural noun form should "
-        "match the sentence context."
+        "The singular or plural noun form should " "match the sentence context."
     ),
-    "Noun possessive": (
-        "The possessive noun form requires correction."
-    ),
-    "Spelling": (
-        "The word appears to contain a spelling error."
-    ),
-    "Punctuation": (
-        "The punctuation requires adjustment."
-    ),
+    "Noun possessive": ("The possessive noun form requires correction."),
+    "Spelling": ("The word appears to contain a spelling error."),
+    "Punctuation": ("The punctuation requires adjustment."),
     "Capitalization/orthography": (
-        "Capitalization or written word formatting "
-        "requires adjustment."
+        "Capitalization or written word formatting " "requires adjustment."
     ),
-    "Adjective form": (
-        "The adjective form should match its context."
-    ),
-    "Contraction": (
-        "The contraction requires grammatical correction."
-    ),
+    "Adjective form": ("The adjective form should match its context."),
+    "Contraction": ("The contraction requires grammatical correction."),
 }
 
 
@@ -87,9 +62,7 @@ def generate_explanation(error: dict) -> str:
         action = f"Remove '{incorrect}'."
 
     else:
-        action = (
-            f"Replace '{incorrect}' with '{replacement}'."
-        )
+        action = f"Replace '{incorrect}' with '{replacement}'."
 
     return f"{action} {explanation}"
 
@@ -103,11 +76,7 @@ class GrammarCorrectionPipeline:
         enable_guard: bool = True,
         dictionary_path: str | None = None,
     ):
-        self.engine = (
-            engine
-            if engine is not None
-            else GrammarCorrectionEngine()
-        )
+        self.engine = engine if engine is not None else GrammarCorrectionEngine()
 
         self.enable_guard = enable_guard
 
@@ -116,9 +85,7 @@ class GrammarCorrectionPipeline:
         self.annotator = get_annotator()
 
         self.spell_checker = (
-            SpellChecker(dictionary_path)
-            if dictionary_path is not None
-            else None
+            SpellChecker(dictionary_path) if dictionary_path is not None else None
         )
 
         self._lock = RLock()
@@ -136,14 +103,10 @@ class GrammarCorrectionPipeline:
 
         else:
             if not isinstance(proposed, str):
-                raise TypeError(
-                    "Model output must be a string."
-                )
+                raise TypeError("Model output must be a string.")
 
             if not proposed.strip():
-                raise RuntimeError(
-                    "Model generated an empty correction."
-                )
+                raise RuntimeError("Model generated an empty correction.")
 
             decision = {
                 "original": sentence,
@@ -163,14 +126,9 @@ class GrammarCorrectionPipeline:
         )
 
         for error in errors:
-            error["explanation"] = generate_explanation(
-                error
-            )
+            error["explanation"] = generate_explanation(error)
 
-        categories = list(dict.fromkeys(
-            error["category"]
-            for error in errors
-        ))
+        categories = list(dict.fromkeys(error["category"] for error in errors))
 
         spelling_suggestions = (
             self.spell_checker.suggest(sentence)
@@ -195,9 +153,7 @@ class GrammarCorrectionPipeline:
             "corrected": corrected,
             "has_error": bool(errors),
             "error_category": (
-                "; ".join(categories)
-                if categories
-                else "No classified errors"
+                "; ".join(categories) if categories else "No classified errors"
             ),
             "error_categories": categories,
             "error_count": len(errors),
@@ -246,10 +202,7 @@ class GrammarCorrectionPipeline:
         return {
             "original_text": text,
             "normalized_text": normalized_text,
-            "corrected_text": " ".join(
-                result["corrected"]
-                for result in results
-            ),
+            "corrected_text": " ".join(result["corrected"] for result in results),
             "model": getattr(
                 self.engine,
                 "model_name",
@@ -257,29 +210,17 @@ class GrammarCorrectionPipeline:
             ),
             "configuration": {
                 "guard_enabled": self.enable_guard,
-                "spelling_enabled": (
-                    self.spell_checker is not None
-                ),
+                "spelling_enabled": (self.spell_checker is not None),
             },
             "offset_reference": "sentence_original",
             "summary": {
                 "total_sentences": len(results),
-                "corrected_sentences": sum(
-                    result["changed"]
-                    for result in results
-                ),
-                "unchanged_sentences": sum(
-                    not result["changed"]
-                    for result in results
-                ),
+                "corrected_sentences": sum(result["changed"] for result in results),
+                "unchanged_sentences": sum(not result["changed"] for result in results),
                 "rejected_corrections": sum(
-                    not result["guard"]["accepted"]
-                    for result in results
+                    not result["guard"]["accepted"] for result in results
                 ),
-                "total_errors": sum(
-                    result["error_count"]
-                    for result in results
-                ),
+                "total_errors": sum(result["error_count"] for result in results),
             },
             "results": results,
         }

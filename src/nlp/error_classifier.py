@@ -1,10 +1,8 @@
-
 """Grammar error detection and classification using ERRANT."""
 
 from functools import lru_cache
 
 import errant
-
 
 ERROR_CATEGORY_MAP = {
     "VERB:SVA": "Subject-verb agreement",
@@ -110,7 +108,7 @@ def classify_errors(
 
     if corrected_doc.text != corrected:
         raise ValueError("Parsing altered the corrected text.")
-        
+
     edits = annotator.annotate(
         original_doc,
         corrected_doc,
@@ -120,10 +118,10 @@ def classify_errors(
 
     for edit in edits:
         start, end = get_character_offsets(
-        original_doc,
-        edit.o_start,
-        edit.o_end,
-    )
+            original_doc,
+            edit.o_start,
+            edit.o_end,
+        )
 
         if not 0 <= start <= end <= len(original):
             raise ValueError(
@@ -133,20 +131,20 @@ def classify_errors(
 
         incorrect = original[start:end]
 
-        replacement = corrected_doc[
-            edit.c_start:edit.c_end
-        ].text
+        replacement = corrected_doc[edit.c_start : edit.c_end].text
 
         category = get_error_category(edit.type)
 
-        errors.append({
-            "incorrect": incorrect,
-            "replacement": replacement,
-            "start": start,
-            "end": end,
-            "category": category,
-            "errant_category": edit.type,
-            "edit_type": get_edit_type(edit.type),
-        })
+        errors.append(
+            {
+                "incorrect": incorrect,
+                "replacement": replacement,
+                "start": start,
+                "end": end,
+                "category": category,
+                "errant_category": edit.type,
+                "edit_type": get_edit_type(edit.type),
+            }
+        )
 
     return errors

@@ -1,18 +1,16 @@
-
 """Consolidate NLP experimental results without rerunning inference."""
 
 import csv
 import json
-
 from datetime import datetime, timezone
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = ROOT / "results" / "nlp"
 
 
 def load_summary(prefix):
+    """Load the persisted JSON summary for an experiment prefix."""
     path = RESULTS_DIR / f"{prefix}_summary.json"
 
     with path.open(encoding="utf-8") as file:
@@ -20,6 +18,7 @@ def load_summary(prefix):
 
 
 def save_csv(filename, rows):
+    """Write comparison rows to CSV and return the output path."""
     path = RESULTS_DIR / filename
 
     with path.open(
@@ -39,6 +38,7 @@ def save_csv(filename, rows):
 
 
 def save_json(filename, data):
+    """Write summary data to JSON and return the output path."""
     path = RESULTS_DIR / filename
 
     with path.open("w", encoding="utf-8") as file:
@@ -53,6 +53,7 @@ def save_json(filename, data):
 
 
 def build_model_comparison(summaries):
+    """Build model performance and latency rows from baseline summaries."""
     configurations = [
         ("t5_baseline", "T5 Base", "Primary"),
         ("qwen2_5_3b_baseline", "Qwen 2.5 3B", "Alternative"),
@@ -67,36 +68,29 @@ def build_model_comparison(summaries):
         performance = summary["performance"]
         latency = summary["latency"]
 
-        rows.append({
-            "model": label,
-            "model_identifier": summary["model"]["name"],
-            "total_cases": performance["total_test_cases"],
-            "exact_matches": performance["passed"],
-            "exact_match_accuracy": (
-                performance["exact_match_accuracy"]
-            ),
-            "correction_success_rate": (
-                performance["correction_success_rate"]
-            ),
-            "overcorrection_rate": (
-                performance["overcorrection_rate"]
-            ),
-            "mean_latency_seconds": latency["mean_seconds"],
-            "median_latency_seconds": latency["median_seconds"],
-            "warm_mean_latency_seconds": (
-                latency["mean_excluding_first_seconds"]
-            ),
-            "first_inference_seconds": (
-                latency["first_inference_seconds"]
-            ),
-            "deployment_decision": decision,
-            "source": f"{prefix}_summary.json",
-        })
+        rows.append(
+            {
+                "model": label,
+                "model_identifier": summary["model"]["name"],
+                "total_cases": performance["total_test_cases"],
+                "exact_matches": performance["passed"],
+                "exact_match_accuracy": (performance["exact_match_accuracy"]),
+                "correction_success_rate": (performance["correction_success_rate"]),
+                "overcorrection_rate": (performance["overcorrection_rate"]),
+                "mean_latency_seconds": latency["mean_seconds"],
+                "median_latency_seconds": latency["median_seconds"],
+                "warm_mean_latency_seconds": (latency["mean_excluding_first_seconds"]),
+                "first_inference_seconds": (latency["first_inference_seconds"]),
+                "deployment_decision": decision,
+                "source": f"{prefix}_summary.json",
+            }
+        )
 
     return rows
 
 
 def build_experiment_comparison(summaries):
+    """Collect component and pipeline metrics from saved summaries."""
     rows = []
 
     def add(
@@ -108,16 +102,19 @@ def build_experiment_comparison(summaries):
         source,
         notes,
     ):
-        rows.append({
-            "experiment": experiment,
-            "evaluation_type": evaluation_type,
-            "metric": metric,
-            "passed": passed,
-            "total": total,
-            "rate": round(passed / total, 6),
-            "source": source,
-            "notes": notes,
-        })
+        """Append an experiment metric row with its calculated success rate."""
+        rows.append(
+            {
+                "experiment": experiment,
+                "evaluation_type": evaluation_type,
+                "metric": metric,
+                "passed": passed,
+                "total": total,
+                "rate": round(passed / total, 6),
+                "source": source,
+                "notes": notes,
+            }
+        )
 
     experiments = [
         (
@@ -188,9 +185,7 @@ def build_experiment_comparison(summaries):
             "Shared candidates; development evaluation.",
         )
 
-    context = integrated["group_performance"][
-        "Context-dependent"
-    ]
+    context = integrated["group_performance"]["Context-dependent"]
 
     add(
         "Context-dependent correction",
@@ -244,6 +239,7 @@ def build_consolidated_summary(
     models,
     experiments,
 ):
+    """Assemble development metrics, configuration and limitations."""
     integrated = summaries["integrated_evaluation"]
     testing = summaries["nlp_test"]
 
@@ -260,15 +256,9 @@ def build_consolidated_summary(
         if name not in excluded_modules
     }
 
-    covered = sum(
-        metrics["covered_lines"]
-        for metrics in targeted_modules.values()
-    )
+    covered = sum(metrics["covered_lines"] for metrics in targeted_modules.values())
 
-    statements = sum(
-        metrics["num_statements"]
-        for metrics in targeted_modules.values()
-    )
+    statements = sum(metrics["num_statements"] for metrics in targeted_modules.values())
 
     basic_latency = integrated["basic_t5"]["latency"]
     guarded_latency = integrated["guarded_t5"]["latency"]
@@ -278,46 +268,29 @@ def build_consolidated_summary(
         - basic_latency["mean_processing_seconds"]
     )
 
-    overhead_percentage = (
-        overhead
-        / basic_latency["mean_estimated_total_seconds"]
-        * 100
-    )
+    overhead_percentage = overhead / basic_latency["mean_estimated_total_seconds"] * 100
 
     return {
         "experiment": "Consolidated NLP development results",
         "phase": "14G",
         "group_id": 160,
-        "timestamp_utc": datetime.now(
-            timezone.utc
-        ).isoformat(),
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "provenance": {
             "generated_from_existing_results": True,
             "additional_model_inference": False,
             "formal_unseen_evaluation": False,
-            "source_files": [
-                f"{prefix}_summary.json"
-                for prefix in summaries
-            ],
+            "source_files": [f"{prefix}_summary.json" for prefix in summaries],
         },
         "model_comparison": models,
         "experiment_comparison": experiments,
         "selected_configuration": {
             "model": integrated["model"]["name"],
             "guard_enabled": True,
-            "guard_max_edit_ratio": (
-                integrated["methodology"][
-                    "guard_max_edit_ratio"
-                ]
-            ),
+            "guard_max_edit_ratio": (integrated["methodology"]["guard_max_edit_ratio"]),
             "num_beams": integrated["model"]["num_beams"],
             "do_sample": integrated["model"]["do_sample"],
-            "max_input_tokens": (
-                integrated["model"]["max_input_tokens"]
-            ),
-            "max_new_tokens": (
-                integrated["model"]["max_new_tokens"]
-            ),
+            "max_input_tokens": (integrated["model"]["max_input_tokens"]),
+            "max_new_tokens": (integrated["model"]["max_new_tokens"]),
             "error_classifier": "ERRANT",
             "spelling_enabled_by_default": False,
             "spelling_automatic_correction": False,
@@ -328,9 +301,7 @@ def build_consolidated_summary(
             "basic_t5": integrated["basic_t5"],
             "guarded_t5": integrated["guarded_t5"],
             "guard_analysis": integrated["guard_analysis"],
-            "group_performance": (
-                integrated["group_performance"]
-            ),
+            "group_performance": (integrated["group_performance"]),
             "guard_processing_overhead_ms": round(
                 overhead * 1000,
                 4,
@@ -341,12 +312,8 @@ def build_consolidated_summary(
         },
         "automated_testing": {
             "results": testing["test_results"],
-            "terminal_summary": (
-                testing["pytest_terminal_summary"]
-            ),
-            "overall_coverage": (
-                testing["coverage"]["overall"]
-            ),
+            "terminal_summary": (testing["pytest_terminal_summary"]),
+            "overall_coverage": (testing["coverage"]["overall"]),
             "targeted_application_coverage": {
                 "covered_lines": covered,
                 "num_statements": statements,
@@ -354,9 +321,7 @@ def build_consolidated_summary(
                     covered / statements * 100,
                     4,
                 ),
-                "excluded_modules": sorted(
-                    excluded_modules
-                ),
+                "excluded_modules": sorted(excluded_modules),
             },
             "module_coverage": modules,
         },
@@ -369,14 +334,14 @@ def build_consolidated_summary(
             "Ambiguous noun-number changes may alter meaning.",
             "Negation counts do not guarantee scope preservation.",
             "Spelling evaluation uses a synthetic dictionary.",
-            "Mock-based regression tests do not exercise "
-            "actual model generation.",
+            "Mock-based regression tests do not exercise " "actual model generation.",
             "Formal unseen evaluation remains a separate task.",
         ],
     }
 
 
 def main():
+    """Combine persisted development metrics into comparison reports."""
     prefixes = [
         "t5_baseline",
         "llm_baseline",
@@ -390,10 +355,7 @@ def main():
         "nlp_test",
     ]
 
-    summaries = {
-        prefix: load_summary(prefix)
-        for prefix in prefixes
-    }
+    summaries = {prefix: load_summary(prefix) for prefix in prefixes}
 
     models = build_model_comparison(summaries)
 
@@ -444,10 +406,12 @@ def main():
 
     print("\nSelected configuration:")
 
-    print(json.dumps(
-        summary["selected_configuration"],
-        indent=4,
-    ))
+    print(
+        json.dumps(
+            summary["selected_configuration"],
+            indent=4,
+        )
+    )
 
     print("\nGenerated artifacts:")
 

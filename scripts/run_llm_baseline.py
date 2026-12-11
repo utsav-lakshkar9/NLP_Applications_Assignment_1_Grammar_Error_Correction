@@ -1,30 +1,28 @@
-
 """Run and record webinar-based LLM grammar correction experiments."""
 
 import argparse
 import sys
 from pathlib import Path
 
+from scripts.run_t5_baseline import (  # noqa: E402
+    generate_summary,
+    run_baseline,
+    save_results,
+)
+from src.nlp.llm_corrector import (  # noqa: E402
+    ALLOWED_MODELS,
+    DEFAULT_MODEL,
+    LLMCorrector,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.nlp.llm_corrector import (
-    LLMCorrector,
-    DEFAULT_MODEL,
-    ALLOWED_MODELS,
-)
-
-from scripts.run_t5_baseline import (
-    run_baseline,
-    generate_summary,
-    save_results,
-)
-
 
 def main():
+    """Run the selected local LLM baseline and save its metrics."""
     parser = argparse.ArgumentParser(
         description="Evaluate Ollama-based grammar correction."
     )
@@ -56,20 +54,18 @@ def main():
     # Protect historical experiment results.
     if args.output_prefix == "llm_baseline":
         parser.error(
-            "The llm_baseline prefix is reserved for "
-            "historical TinyLlama results."
+            "The llm_baseline prefix is reserved for " "historical TinyLlama results."
         )
-        
+
     def create_engine():
+        """Construct the selected local LLM correction engine."""
         return LLMCorrector(
             model_name=args.model,
             ollama_url=args.ollama_url,
             timeout=args.timeout,
         )
 
-    engine, loading_time, results = run_baseline(
-        engine_factory=create_engine
-    )
+    engine, loading_time, results = run_baseline(engine_factory=create_engine)
 
     summary = generate_summary(
         engine=engine,
@@ -92,8 +88,8 @@ def main():
 
     # Ollama loads model weights during the first request,
     # not when the Python wrapper is initialized.
-    summary["model"]["initialization_time_seconds"] = (
-        summary["model"].pop("loading_time_seconds")
+    summary["model"]["initialization_time_seconds"] = summary["model"].pop(
+        "loading_time_seconds"
     )
 
     summary["model"]["initialization_note"] = (

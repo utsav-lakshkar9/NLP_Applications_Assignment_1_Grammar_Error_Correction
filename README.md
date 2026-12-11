@@ -2,7 +2,7 @@
 
 **Course:** AIMLCZG519 — NLP Applications  
 **Group:** 160  
-**Status:** Work in progress — dataset preparation and model baselines completed; classification validation and integration pending.
+**Status:** Dataset and NLP implementation complete; documentation prepared. Final linting, team integration and submission verification remain pending.
 
 ## 1. Objective
 
@@ -23,38 +23,28 @@ These are assigned workstreams, not a claim that every member's deliverables are
 
 ## 3. Repository structure
 
+NLP workstream layout (other team components are managed separately):
+
 ```text
 .
 ├── README.md
 ├── requirements.txt
-├── .gitignore
+├── docs/analytical_answers_q3_q4.md
 ├── notebooks/
-│   └── 01_dataset_analysis.ipynb
-├── scripts/
-│   ├── json_to_m2.py
-│   ├── prepare_dataset.py
-│   ├── run_t5_baseline.py
-│   ├── run_llm_baseline.py
-│   └── run_error_classification.py
+│   ├── 01_dataset_analysis.ipynb
+│   └── 02_nlp_engine.ipynb
+├── scripts/                     # Dataset, experiments, testing and consolidation
 ├── src/nlp/
 │   ├── __init__.py
 │   ├── preprocessing.py
 │   ├── correction_engine.py
 │   ├── llm_corrector.py
 │   ├── error_classifier.py
-│   ├── spell_checker.py          # Pending
-│   └── correction_guard.py      # Pending
-├── results/nlp/
-│   ├── t5_baseline_results.csv
-│   ├── t5_baseline_summary.json
-│   ├── llm_baseline_results.csv
-│   ├── llm_baseline_summary.json
-│   ├── qwen2_5_3b_baseline_results.csv
-│   ├── qwen2_5_3b_baseline_summary.json
-│   ├── error_classification_results.csv
-│   └── error_classification_summary.json
-├── tests/
-│   └── test_nlp_engine.py        # Pending
+│   ├── spell_checker.py
+│   ├── correction_guard.py
+│   └── grammar_pipeline.py
+├── results/nlp/                 # Recorded CSV, JSON, XML and text reports
+├── tests/test_nlp_engine.py
 └── wi+locness/                   # Dataset documentation and licences
 ```
 
@@ -73,6 +63,7 @@ uv python install 3.11
 uv venv --python 3.11 .venv311
 source .venv311/bin/activate
 uv pip install --python .venv311/bin/python -r requirements.txt
+python -m spacy download en_core_web_sm
 ```
 
 The requirements file is a snapshot of the Mac development environment; platform-specific packages may require adjustment on Linux or Windows. Cross-platform installation has not yet been validated.
@@ -160,28 +151,27 @@ No model fine-tuning has been performed.
 
 ## 6. NLP correction engine (Task 2)
 
-### Implemented components
-
-| Component | Implementation |
+| Component | Responsibility |
 |---|---|
-| preprocessing.py | Whitespace normalization and spaCy sentence splitting |
-| correction_engine.py | Pretrained T5 sequence-to-sequence inference |
-| llm_corrector.py | Optional Ollama REST API correction backend |
-| error_classifier.py | ERRANT edit alignment, readable categories and character offsets (validation pending) |
+| [preprocessing](src/nlp/preprocessing.py) | Whitespace normalization and spaCy sentence segmentation |
+| [correction engine](src/nlp/correction_engine.py) | Pretrained T5 sequence-to-sequence inference |
+| [alternative backend](src/nlp/llm_corrector.py) | Optional Qwen correction |
+| [classifier](src/nlp/error_classifier.py) | ERRANT edit alignment, categories and character offsets |
+| [spelling](src/nlp/spell_checker.py) | Optional dictionary-based suggestions; no automatic replacement |
+| [guard](src/nlp/correction_guard.py) | Conservative candidate validation |
+| [pipeline](src/nlp/grammar_pipeline.py) | Orchestration, explanations and structured responses |
 
-T5 uses vennify/t5-base-grammar-correction, beam search with four beams, deterministic decoding, a 512-token input limit and up to 512 generated tokens. Device selection supports CUDA, MPS and CPU. The model weights are downloaded on first use if not cached.
+Input → normalization → sentence segmentation → T5 candidate → guard → ERRANT classification → explanations and JSON. Optional spelling suggestions are computed separately from the original sentence.
 
-The optional Qwen backend uses qwen2.5:3b through Ollama's /api/generate endpoint, temperature 0, seed 42 and a 512-token generation budget. The prompt requests minimal English corrections, meaning preservation, unchanged correct sentences and no explanatory output. Prompt instructions alone are not a guarantee of compliance.
+T5 uses `vennify/t5-base-grammar-correction`, four beams, sampling disabled, a 512-token input limit including the task prefix and up to 512 generated tokens. Device priority is CUDA, MPS, CPU. Model weights are downloaded on first use if not cached. No additional training or fine-tuning was performed.
+
+The guard protects numeric content, identifiers, proper nouns, acronyms, technical tokens and negation terms; checks lexical content and edit extent; and allows recognized grammatical inflections and word-order changes. Its default maximum edit ratio is 0.45, with defined exceptions. It does not guarantee semantic equivalence.
+
+The optional Qwen backend uses qwen2.5:3b, temperature 0, seed 42 and a 512-token generation budget. It is not a mandatory second inference step. The default public pipeline uses guarded T5 with dictionary spelling suggestions disabled.
 
 ### Webinar adaptation
 
-The November 2026 grammar correction webinar informed preprocessing and paired-text preparation. The spelling/grammar LLM webinar informed the Ollama request structure and correction function. Adaptations preserve case and punctuation, add timeouts and exception handling, and use a common correction interface. Webinar notebooks are not distributed in this repository. Dictionary-based spelling safeguards are planned, not yet implemented.
-
-### Proposed final pipeline
-
-Input → preprocessing → spelling safeguards → T5 correction → correction guard → ERRANT classification → structured API response.
-
-Qwen remains an optional alternative, not a mandatory second inference step. Spelling safeguards, correction guard and end-to-end integration remain pending.
+The November 2026 webinars informed preprocessing, paired-text preparation, edit-distance spelling suggestions and the alternative LLM request structure. Adaptations preserve case and punctuation, protect sensitive lexical content, add error handling and expose a common correction interface. Webinar notebooks are not distributed.
 
 ## 7. Baseline experiments and model selection
 
@@ -197,7 +187,7 @@ All three models were evaluated on the same ten illustrative development sentenc
 | Mean excluding first inference (s) | 0.2005 | 0.2448 | 0.5660 |
 | First inference (s) | 0.5089 | 1.6597 | 0.7659 |
 
-**Provisional selection:** T5 is the primary model because it matches Qwen's exact-match performance with lower mean latency and cleaner output on these cases. Qwen is retained for optional comparison. TinyLlama is retired from execution because of unwanted translation, prefixes, repetitive text and introduced errors.
+**Selected deployment configuration:** T5 is the primary model because it matches Qwen's exact-match performance with lower mean latency and cleaner output on these cases. Qwen is retained for optional comparison. TinyLlama is retired from execution because of unwanted translation, prefixes, repetitive text and introduced errors.
 
 Both T5 and Qwen failed to correct “He bought an university book.” to “He bought a university book.” and “I have seen him yesterday.” to “I saw him yesterday.” Qwen additionally repeated the article-error sentence. Four TinyLlama predictions contained correct corrections with unwanted prefixes; the recorded raw exact-match score remains zero.
 
@@ -226,97 +216,193 @@ ollama pull qwen2.5:3b
 python scripts/run_llm_baseline.py --model qwen2.5:3b --output-prefix qwen2_5_3b_recheck
 ```
 
-Stop the foreground Ollama server with Control+C when no longer required.
-
 ### Model execution policy
 
 Only qwen2.5:3b is allowed through the Ollama CLI runner and correction interfaces. The allowlist is validated before inference in the constructor and standalone function. TinyLlama is not an executable configuration; its CSV and JSON are historical evidence only. The llm_baseline output prefix is reserved to protect those results in the LLM runner. Do not download or execute the retired model.
 
 The restrictions apply to current repository interfaces, not arbitrary external terminal commands or future code changes.
 
-## 8. ERRANT classification
+## 8. Component and integrated development evaluation
 
-ERRANT aligns original and corrected sentences, identifies insertions, deletions and replacements, and maps linguistic labels to readable categories. Character offsets are intended to support frontend highlighting. ERRANT classifies proposed edits; it does not independently prove that a correction is valid or that unchanged text is correct.
+| Experiment | Result | Rate |
+|---|---:|---:|
+| ERRANT gold-pair category agreement | 7/8 | 87.50% |
+| Spelling safeguards (synthetic dictionary) | 16/16 | 100% |
+| Guard V1 controlled decisions | 22/24 | 91.67% |
+| Guard V2 controlled decisions | 24/24 | 100% |
+| Pipeline smoke tests (controlled candidates) | 16/16 | 100% |
+| Basic T5 actual inference | 18/24 | 75% |
+| Guarded T5 actual inference | 18/24 | 75% |
+| Context-dependent correction | 3/4 | 75% |
+| Controlled unsafe candidate rejection | 13/13 | 100% |
+| Ordinary automated regression tests | 161/161 | 100% |
 
-Run the isolated gold-pair classification experiment (overwrites the current classification result files):
+These metrics measure different capabilities and must not be pooled into a single accuracy score. ERRANT character offsets now pass validation. The remaining category disagreement is possessive determiner versus pronoun (she → his). The guard V2 accepts 11/11 valid controlled candidates and rejects 13/13 unsafe ones, compared with 9/11 and 13/13 for V1.
+
+### Actual model inference comparison
+
+| Metric | Basic T5 | Guarded T5 |
+|---|---:|---:|
+| Exact matches | 18/24 | 18/24 |
+| Erroneous sentences corrected exactly | 11/17 | 11/17 |
+| Missed corrections | 5 | 5 |
+| Non-exact corrections | 1 | 1 |
+| Correct controls preserved | 7/7 | 7/7 |
+| Overcorrection rate | 0% | 0% |
+| Estimated mean total latency | 203.386 ms | 204.033 ms |
+
+Both configurations replayed identical actual T5 candidates. The guard accepted all 24 candidates; no improvement in actual-inference accuracy or overcorrection was observed. Controlled tests demonstrate specific rejection safeguards separately. Guard processing overhead was 0.647 ms (approximately 0.3181% estimated total latency increase).
+
+Context-dependent examples include “The list of items are ready.” → “The list of items is ready.” and “The items on the list is ready.” → “The items on the list are ready.” The model missed article, tense, agreement, pronoun and word-order errors. It also accepted “She is reading books.” instead of the reference “She is reading a book.” for “She is reading book.”, illustrating ambiguous quantity.
+
+### Automated regression testing
+
+Recorded results: 161 passed, 2 expected failures, zero unexpected failures, errors or unexpected passes. Overall statement coverage is 302/369 (81.84%); targeted application coverage is 292/298 (97.99%), excluding the two model-inference wrappers. The suite uses controlled model outputs, actual ERRANT and guard logic, and a synthetic spelling dictionary. It does not exercise actual model generation.
 
 ```bash
-python scripts/run_error_classification.py
+python scripts/run_nlp_tests.py
 ```
 
-Latest recorded results: **5/8 passed (62.5%); character-offset validation failed.**
+This regenerates the regression reports; preserve existing evidence before rerunning. Expected failures document ambiguous noun-number changes and negation-scope changes.
 
-| Case | Expected | Observed |
-|---|---|---|
-| Subject–verb agreement | VERB:SVA | R:VERB:SVA — pass |
-| Tense | VERB:TENSE | R:VERB:TENSE — pass |
-| Article | DET | R:DET — pass |
-| Preposition | PREP | R:PREP — pass |
-| Pronoun | PRON | R:DET — investigate |
-| Word order | WO | U:ADV; R:NOUN; M:OTHER — investigate |
-| Noun number | NOUN:NUM | R:NOUN — investigate |
-| Correct control | No edits | No edits — pass |
+## 9. Persisted evidence and notebooks
 
-The word-order example also produces an insertion offset beyond the original string length. Tokenization and offset mapping must be corrected and retested before frontend integration. The current classifier is implemented but not fully validated.
-
-## 9. Persisted experimental evidence
-
-Each experiment saves individual predictions or edits in CSV and aggregate metrics in JSON under results/nlp/.
-
-| Experiment | Detailed results | Summary |
+| Experiment | Details | Summary |
 |---|---|---|
 | T5 | [CSV](results/nlp/t5_baseline_results.csv) | [JSON](results/nlp/t5_baseline_summary.json) |
-| TinyLlama (historical) | [CSV](results/nlp/llm_baseline_results.csv) | [JSON](results/nlp/llm_baseline_summary.json) |
 | Qwen | [CSV](results/nlp/qwen2_5_3b_baseline_results.csv) | [JSON](results/nlp/qwen2_5_3b_baseline_summary.json) |
+| TinyLlama (historical) | [CSV](results/nlp/llm_baseline_results.csv) | [JSON](results/nlp/llm_baseline_summary.json) |
 | ERRANT | [CSV](results/nlp/error_classification_results.csv) | [JSON](results/nlp/error_classification_summary.json) |
+| Spelling | [CSV](results/nlp/spelling_evaluation_results.csv) | [JSON](results/nlp/spelling_evaluation_summary.json) |
+| Guard V1 | [CSV](results/nlp/guard_v1_evaluation_results.csv) | [JSON](results/nlp/guard_v1_evaluation_summary.json) |
+| Guard V2 | [CSV](results/nlp/guard_evaluation_results.csv) | [JSON](results/nlp/guard_evaluation_summary.json) |
+| Pipeline | [CSV](results/nlp/pipeline_smoke_test_results.csv) | [JSON](results/nlp/pipeline_smoke_test_summary.json) |
+| Integrated T5 | [CSV](results/nlp/integrated_evaluation_results.csv) | [JSON](results/nlp/integrated_evaluation_summary.json) |
+| Regression | [Terminal](results/nlp/nlp_test_results.txt) | [JSON](results/nlp/nlp_test_summary.json) |
+| Consolidated | [Models](results/nlp/consolidated_model_comparison.csv), [experiments](results/nlp/consolidated_experiment_results.csv) | [JSON](results/nlp/consolidated_nlp_summary.json) |
 
-Preserve baseline evidence when running new configurations. Use distinct output prefixes where supported. Formal team evaluation should remain separate from these development experiments.
+Additional evidence: [integrated report](results/nlp/integrated_evaluation_report.txt), [consolidated report](results/nlp/consolidated_nlp_report.txt), [coverage](results/nlp/nlp_test_coverage.json), [JUnit XML](results/nlp/nlp_test_results.xml).
 
-## 10. Planned API and frontend integration
+Regenerate consolidated results from persisted summaries without model inference:
 
-Proposed endpoint: POST /correct, with a JSON request containing text. The planned NLP interface is correct_text(text: str) -> dict.
+```bash
+set -o pipefail
+python scripts/consolidate_nlp_results.py 2>&1 | tee results/nlp/consolidated_nlp_report.txt
+```
 
-Example request:
+[01_dataset_analysis.ipynb](notebooks/01_dataset_analysis.ipynb) covers dataset preparation and analysis. [02_nlp_engine.ipynb](notebooks/02_nlp_engine.ipynb) contains 19 cells (9 executed code cells, no execution errors), model comparison, component results, charts, failure analysis, controlled pipeline demonstration and regression coverage. It reads persisted results without rerunning model inference.
+
+### Code Quality and Linting
+
+All 21 Python files within the NLP implementation, utility scripts and regression test suite were reviewed using Black, isort, Flake8 and Pylint.
+
+| Quality Metric | Before | After |
+|---|---:|---:|
+| Black-compliant files | 0/21 | 21/21 |
+| isort compliance | Non-compliant | Compliant |
+| Flake8 violations | 109 | 0 |
+| Pylint score | 8.10/10 | 9.41/10 |
+| Missing docstrings before docstring cleanup | 106 | 0 |
+
+The pylint score improved by 1.31 points (16.17%). Remaining design-related diagnostics were retained where further refactoring would introduce unnecessary implementation risk.
+
+Post-cleanup regression testing confirmed 161 passed tests and two documented expected failures, with no unexpected failures. Python syntax compilation and Git whitespace validation also passed.
+
+Supporting evidence:
+
+- [Code quality and linting summary](results/linting/linting_summary.md)
+- [Final pylint report](results/linting/pylint_after.txt)
+- [Post-cleanup regression report](results/linting/regression_after.txt)
+- [Complete linting evidence](results/linting/)
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace \
+    --ExecutePreprocessor.kernel_name=nlp-gec notebooks/02_nlp_engine.ipynb
+```
+
+Preserve original experimental artifacts before rerunning experiment scripts.
+
+## 10. Integration and handover guide
+
+### Backend — Akesh
+
+The implemented public interface is:
+
+```python
+from src.nlp import correct_text
+
+response = correct_text("She go to college every day.")
+```
+
+The default pipeline is cached per process and uses guarded T5. The Flask owner should validate HTTP requests, invoke this function and serialize the returned dictionary using jsonify. The required endpoint is POST /correct with JSON such as:
 
 ```json
 {"text": "She go to college every day."}
 ```
 
-Illustrative minimum response (planned, not yet implemented):
+Non-string input raises TypeError; empty or whitespace-only input raises ValueError. Model initialization or inference failures may propagate. The API layer owns HTTP error handling. First use may require model download and initialization.
 
-```json
-{
-  "results": [
-    {
-      "original": "She go to college every day.",
-      "error_category": "Subject-verb agreement",
-      "corrected": "She goes to college every day."
-    }
-  ]
-}
+### Frontend — Sandya
+
+The top-level response includes original_text, normalized_text, corrected_text, model, configuration, offset_reference, summary and results. Each sentence result contains:
+
+| Field | Meaning |
+|---|---|
+| original, corrected | Normalized original and final accepted sentence |
+| sentence_id | One-based sentence index |
+| has_error | Whether accepted classified edits exist |
+| error_category, error_categories, error_count | Human-readable classification |
+| errors | Individual edits and explanations |
+| changed, status | Final correction outcome |
+| guard | enabled, accepted, reason, edit_ratio, proposed_correction |
+| spelling_suggestions | Optional suggestions (disabled by default) |
+
+Each edit includes incorrect, replacement, start, end, category, errant_category, edit_type and explanation. Offsets are zero-based, end-exclusive and relative to the individual normalized original sentence, not the raw paragraph. Insertions have zero-width offsets. Use sentence-local offsets for highlighting.
+
+Status values: corrected, no_correction_suggested, correction_rejected, unclassified_change. A false has_error flag does not prove grammatical correctness. Rejected candidates must not be displayed as accepted corrections.
+
+### Evaluation — Aparna
+
+```python
+from src.nlp.correction_engine import GrammarCorrectionEngine
+from src.nlp.grammar_pipeline import GrammarCorrectionPipeline
+
+engine = GrammarCorrectionEngine()
+basic = GrammarCorrectionPipeline(engine=engine, enable_guard=False)
+guarded = GrammarCorrectionPipeline(engine=engine, enable_guard=True)
 ```
 
-The extended contract may include has_error and individual errors with incorrect text, replacement, character offsets, category and explanation. Finalize the contract with the backend and frontend owners before integration.
+Use the same model and decoding configuration; reuse identical candidates where practical for controlled comparison. The formal evaluation requires at least 30 unseen sentences including correct controls, precision, recall, F0.5 and GLEU or exact match, at least three failure cases and overcorrection analysis. Existing development experiments are not a substitute. Team integration and formal evaluation status must be confirmed by their owners.
 
-## 11. Formal evaluation plan (Task 4)
+## 11. Limitations and analytical answers
 
-Evaluate at least 30 unseen sentences, including correct controls, across at least two configurations. Report precision, recall, F0.5 and an appropriate sentence-level metric (GLEU or exact match), analyze at least three failure cases and assess overcorrection. The formal evaluation is assigned to Aparna and is not represented by the ten-case baseline experiments.
+- Small, overlapping development sets and single-reference exact match limit generalization claims.
+- The model may miss grammatical errors; unchanged output does not prove correctness.
+- ERRANT category ambiguity may affect label agreement.
+- The guard does not guarantee semantic equivalence, particularly noun quantity, semantic roles and negation scope.
+- Sentence-level processing lacks full document context.
+- Spelling validation uses a synthetic dictionary; production suggestions require an appropriate dictionary.
+- Input length is limited; model loading may require network access.
+- Mock-based regression tests do not exercise actual model generation.
+- Cross-platform dependency installation and dataset redistribution permissions for retained notebook examples remain to be reviewed.
+
+Mandatory analytical answers: [Q3 — Transformer correction and contextual embeddings; Q4 — distinguishing valid and erroneous sentences](docs/analytical_answers_q3_q4.md).
 
 ## 12. Current status and remaining work
 
-- [x] Dataset acquisition, conversion, structured preparation and integrity checks
+- [x] Dataset acquisition, conversion, preparation and integrity checks
 - [x] Dataset analysis notebook
-- [x] T5 and webinar-based Ollama correction implementations
-- [x] Three-model development comparison and persistent results
+- [x] T5 and alternative model implementation and comparison
 - [x] Retire TinyLlama from current inference interfaces
-- [x] Initial ERRANT implementation and recorded smoke test
-- [ ] Resolve ERRANT category and character-offset failures
-- [ ] Implement spelling safeguards and meaning-preserving correction guard
-- [ ] Demonstrate context-dependent correction and overcorrection prevention
-- [ ] Finalize correct_text interface and automated tests
-- [ ] Integrate Flask API and frontend
-- [ ] Complete formal unseen evaluation and consolidated comparison
-- [ ] Complete NLP implementation notebook, technical report, screenshots and final submission
+- [x] ERRANT classification and character-offset validation (one documented label disagreement)
+- [x] Spelling safeguards and correction guard
+- [x] Context-dependent correction and controlled overcorrection safeguards
+- [x] Public correction interface, regression tests and consolidated results
+- [x] Executed NLP engine notebook
+- [x] Analytical answers Q3/Q4 and NLP integration documentation
+- [x] Final NLP formatting, linting and repository verification
+- [ ] Coordinated branch handover, Flask/frontend integration and formal unseen evaluation
+- [ ] Consolidated technical report, screenshots and final submission
 
 ## 13. References
 

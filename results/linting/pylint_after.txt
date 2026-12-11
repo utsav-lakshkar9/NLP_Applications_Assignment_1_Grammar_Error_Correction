@@ -1,0 +1,203 @@
+************* Module nlp
+src/nlp/__init__.py:6:4: C0415: Import outside toplevel (grammar_pipeline.correct_text) (import-outside-toplevel)
+************* Module nlp.correction_engine
+src/nlp/correction_engine.py:14:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module nlp.correction_guard
+src/nlp/correction_guard.py:201:4: R0911: Too many return statements (12/6) (too-many-return-statements)
+src/nlp/correction_guard.py:201:4: R0912: Too many branches (13/12) (too-many-branches)
+src/nlp/correction_guard.py:64:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module nlp.grammar_pipeline
+src/nlp/grammar_pipeline.py:70:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module nlp.llm_corrector
+src/nlp/llm_corrector.py:102:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+src/nlp/llm_corrector.py:115:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module consolidate_nlp_results
+scripts/consolidate_nlp_results.py:92:0: R0914: Too many local variables (17/15) (too-many-locals)
+scripts/consolidate_nlp_results.py:96:4: R0913: Too many arguments (7/5) (too-many-arguments)
+scripts/consolidate_nlp_results.py:96:4: R0917: Too many positional arguments (7/5) (too-many-positional-arguments)
+scripts/consolidate_nlp_results.py:337:0: W1404: Implicit string concatenation found in list (implicit-str-concat)
+************* Module json_to_m2
+scripts/json_to_m2.py:15:0: R0914: Too many local variables (26/15) (too-many-locals)
+scripts/json_to_m2.py:95:20: W0622: Redefining built-in 'id' (redefined-builtin)
+scripts/json_to_m2.py:59:8: R1702: Too many nested blocks (7/5) (too-many-nested-blocks)
+scripts/json_to_m2.py:15:0: R0912: Too many branches (17/12) (too-many-branches)
+scripts/json_to_m2.py:53:13: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+scripts/json_to_m2.py:247:23: R0916: Too many boolean expressions in if statement (6/5) (too-many-boolean-expressions)
+scripts/json_to_m2.py:352:8: W0622: Redefining built-in 'id' (redefined-builtin)
+scripts/json_to_m2.py:379:8: R1705: Unnecessary "elif" after "return", replace only that "elif" with "if" (no-else-return)
+scripts/json_to_m2.py:374:0: R0911: Too many return statements (7/6) (too-many-return-statements)
+scripts/json_to_m2.py:374:0: R0912: Too many branches (14/12) (too-many-branches)
+scripts/json_to_m2.py:424:0: R0914: Too many local variables (16/15) (too-many-locals)
+scripts/json_to_m2.py:456:20: R1716: Simplify chained comparison between the operands: orig_sent.start <= edit[0] < orig_sent.end < edit[1] (chained-comparison)
+scripts/json_to_m2.py:531:14: W0622: Redefining built-in 'id' (redefined-builtin)
+************* Module prepare_dataset
+scripts/prepare_dataset.py:140:0: R0914: Too many local variables (25/15) (too-many-locals)
+************* Module run_error_classification
+scripts/run_error_classification.py:64:0: R0914: Too many local variables (19/15) (too-many-locals)
+************* Module run_guard_evaluation
+scripts/run_guard_evaluation.py:170:0: R0914: Too many local variables (25/15) (too-many-locals)
+************* Module run_integrated_evaluation
+scripts/run_integrated_evaluation.py:198:0: R0914: Too many local variables (28/15) (too-many-locals)
+scripts/run_integrated_evaluation.py:198:0: R0915: Too many statements (53/50) (too-many-statements)
+************* Module run_llm_baseline
+scripts/run_llm_baseline.py:57:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+************* Module run_nlp_tests
+scripts/run_nlp_tests.py:92:0: R0914: Too many local variables (19/15) (too-many-locals)
+scripts/run_nlp_tests.py:218:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+scripts/run_nlp_tests.py:142:18: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+************* Module run_pipeline_smoke_test
+scripts/run_pipeline_smoke_test.py:20:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+scripts/run_pipeline_smoke_test.py:187:0: R0914: Too many local variables (25/15) (too-many-locals)
+scripts/run_pipeline_smoke_test.py:256:15: W0718: Catching too general exception Exception (broad-exception-caught)
+************* Module run_spelling_evaluation
+scripts/run_spelling_evaluation.py:136:0: R0914: Too many local variables (23/15) (too-many-locals)
+************* Module run_t5_baseline
+scripts/run_t5_baseline.py:78:0: R0914: Too many local variables (16/15) (too-many-locals)
+scripts/run_t5_baseline.py:147:0: R0913: Too many arguments (6/5) (too-many-arguments)
+scripts/run_t5_baseline.py:147:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
+************* Module test_nlp_engine
+tests/test_nlp_engine.py:1:0: C0302: Too many lines in module (1233/1000) (too-many-lines)
+tests/test_nlp_engine.py:77:18: W0621: Redefining name 'dictionary_path' from outer scope (line 47) (redefined-outer-name)
+tests/test_nlp_engine.py:82:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+tests/test_nlp_engine.py:116:13: W0621: Redefining name 'mock_engine' from outer scope (line 102) (redefined-outer-name)
+tests/test_nlp_engine.py:163:35: W0621: Redefining name 'annotator' from outer scope (line 35) (redefined-outer-name)
+tests/test_nlp_engine.py:170:38: W0621: Redefining name 'annotator' from outer scope (line 35) (redefined-outer-name)
+tests/test_nlp_engine.py:180:39: W0621: Redefining name 'annotator' from outer scope (line 35) (redefined-outer-name)
+tests/test_nlp_engine.py:191:40: W0621: Redefining name 'annotator' from outer scope (line 35) (redefined-outer-name)
+tests/test_nlp_engine.py:348:15: C1803: "classify_errors(...) == []" can be simplified to "not classify_errors(...)", if it is strictly a sequence, as an empty list is falsey (use-implicit-booleaness-not-comparison)
+tests/test_nlp_engine.py:381:38: W0621: Redefining name 'dictionary_path' from outer scope (line 47) (redefined-outer-name)
+tests/test_nlp_engine.py:389:36: W0621: Redefining name 'dictionary_path' from outer scope (line 47) (redefined-outer-name)
+tests/test_nlp_engine.py:436:8: W0621: Redefining name 'spell_checker' from outer scope (line 77) (redefined-outer-name)
+tests/test_nlp_engine.py:460:35: W0621: Redefining name 'spell_checker' from outer scope (line 77) (redefined-outer-name)
+tests/test_nlp_engine.py:466:42: W0621: Redefining name 'dictionary_path' from outer scope (line 47) (redefined-outer-name)
+tests/test_nlp_engine.py:475:40: W0621: Redefining name 'spell_checker' from outer scope (line 77) (redefined-outer-name)
+tests/test_nlp_engine.py:494:39: W0621: Redefining name 'spell_checker' from outer scope (line 77) (redefined-outer-name)
+tests/test_nlp_engine.py:506:35: W0621: Redefining name 'spell_checker' from outer scope (line 77) (redefined-outer-name)
+tests/test_nlp_engine.py:510:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+tests/test_nlp_engine.py:515:36: W0621: Redefining name 'spell_checker' from outer scope (line 77) (redefined-outer-name)
+tests/test_nlp_engine.py:522:8: W0621: Redefining name 'spell_checker' from outer scope (line 77) (redefined-outer-name)
+tests/test_nlp_engine.py:539:8: W0621: Redefining name 'dictionary_path' from outer scope (line 47) (redefined-outer-name)
+tests/test_nlp_engine.py:605:8: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:675:8: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:718:8: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:729:37: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:760:8: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:774:50: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:783:43: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:796:43: W0621: Redefining name 'guard' from outer scope (line 41) (redefined-outer-name)
+tests/test_nlp_engine.py:883:35: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:900:38: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:903:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+tests/test_nlp_engine.py:915:35: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:929:39: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:945:41: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:948:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+tests/test_nlp_engine.py:958:34: W0621: Redefining name 'mock_engine' from outer scope (line 102) (redefined-outer-name)
+tests/test_nlp_engine.py:974:43: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:984:38: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:995:37: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1029:45: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1032:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+tests/test_nlp_engine.py:1048:8: W0621: Redefining name 'dictionary_path' from outer scope (line 47) (redefined-outer-name)
+tests/test_nlp_engine.py:1072:48: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1082:8: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1083:8: W0621: Redefining name 'mock_engine' from outer scope (line 102) (redefined-outer-name)
+tests/test_nlp_engine.py:1087:0: W1404: Implicit string concatenation found in call (implicit-str-concat)
+tests/test_nlp_engine.py:1096:31: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1105:33: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1118:8: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1137:8: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1155:8: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1148:8: R0903: Too few public methods (1/2) (too-few-public-methods)
+tests/test_nlp_engine.py:1177:8: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1220:8: W0621: Redefining name 'pipeline' from outer scope (line 116) (redefined-outer-name)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_integrated_evaluation:[140:153]
+==run_pipeline_smoke_test:[149:162]
+    offsets_valid = all(
+        0 <= error["start"] <= error["end"] <= len(result["original"])
+        and result["original"][error["start"] : error["end"]] == error["incorrect"]
+        for result in response["results"]
+        for error in result["errors"]
+    )
+
+    explanations_valid = all(
+        bool(error["explanation"].strip())
+        for result in response["results"]
+        for error in result["errors"]
+    )
+ (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 3 files
+==run_error_classification:[12:23]
+==run_guard_evaluation:[12:25]
+==run_t5_baseline:[16:27]
+ROOT = Path(__file__).resolve().parents[1]
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+OUTPUT_DIR = ROOT / "results" / "nlp"
+
+
+# Original, proposed, expected acceptance, category.
+TEST_CASES = [
+    (
+        "She go to college every day.",
+        "She goes to college every day.", (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 5 files
+==run_error_classification:[137:145]
+==run_guard_evaluation:[282:291]
+==run_integrated_evaluation:[564:573]
+==run_pipeline_smoke_test:[302:311]
+==run_spelling_evaluation:[232:241]
+    with csv_path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=list(results[0].keys()),
+        )
+
+        writer.writeheader()
+        writer.writerows(results)
+ (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 3 files
+==run_error_classification:[151:160]
+==run_guard_evaluation:[297:306]
+==run_spelling_evaluation:[247:256]
+    print(json.dumps(summary, indent=4))
+
+    print("\nResults saved:")
+    print(csv_path)
+    print(json_path)
+
+
+if __name__ == "__main__":
+    main() (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_integrated_evaluation:[574:579]
+==run_nlp_tests:[251:256]
+        json.dump(
+            summary,
+            file,
+            indent=4,
+            ensure_ascii=False, (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_integrated_evaluation:[582:587]
+==run_pipeline_smoke_test:[318:323]
+    with responses_path.open("w", encoding="utf-8") as file:
+        json.dump(
+            detailed_responses,
+            file,
+            indent=4, (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 3 files
+==run_integrated_evaluation:[477:482]
+==run_nlp_tests:[165:170]
+==run_t5_baseline:[176:181]
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+        "environment": {
+            "platform": platform.platform(),
+            "architecture": platform.machine(),
+            "python_version": platform.python_version(), (duplicate-code)
+
+------------------------------------------------------------------
+Your code has been rated at 9.41/10 (previous run: 9.39/10, +0.02)
+

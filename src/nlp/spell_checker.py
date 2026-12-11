@@ -1,38 +1,37 @@
-
 """Conservative dictionary-based spelling suggestions."""
 
 import re
 import string
-
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-
-PROTECTED_TERMS = frozenset({
-    "nlp",
-    "llm",
-    "llms",
-    "api",
-    "apis",
-    "flask",
-    "python",
-    "spacy",
-    "errant",
-    "pytorch",
-    "transformer",
-    "transformers",
-    "qwen",
-    "tokenizer",
-    "tokenization",
-    "pretrained",
-    "dataset",
-    "datasets",
-    "frontend",
-    "backend",
-    "json",
-    "csv",
-})
+PROTECTED_TERMS = frozenset(
+    {
+        "nlp",
+        "llm",
+        "llms",
+        "api",
+        "apis",
+        "flask",
+        "python",
+        "spacy",
+        "errant",
+        "pytorch",
+        "transformer",
+        "transformers",
+        "qwen",
+        "tokenizer",
+        "tokenization",
+        "pretrained",
+        "dataset",
+        "datasets",
+        "frontend",
+        "backend",
+        "json",
+        "csv",
+    }
+)
 
 
 @lru_cache(maxsize=2)
@@ -41,9 +40,7 @@ def load_dictionary(path: str) -> Counter:
     dictionary_path = Path(path)
 
     if not dictionary_path.is_file():
-        raise FileNotFoundError(
-            f"Dictionary not found: {dictionary_path}"
-        )
+        raise FileNotFoundError(f"Dictionary not found: {dictionary_path}")
 
     text = dictionary_path.read_text(encoding="utf-8")
     frequencies = Counter(re.findall(r"[a-z]+", text.lower()))
@@ -58,16 +55,9 @@ def edit_distance_1(word: str) -> set[str]:
     """Generate candidates one character edit away."""
     letters = string.ascii_lowercase
 
-    splits = [
-        (word[:index], word[index:])
-        for index in range(len(word) + 1)
-    ]
+    splits = [(word[:index], word[index:]) for index in range(len(word) + 1)]
 
-    deletes = [
-        left + right[1:]
-        for left, right in splits
-        if right
-    ]
+    deletes = [left + right[1:] for left, right in splits if right]
 
     transposes = [
         left + right[1] + right[0] + right[2:]
@@ -82,15 +72,9 @@ def edit_distance_1(word: str) -> set[str]:
         for letter in letters
     ]
 
-    inserts = [
-        left + letter + right
-        for left, right in splits
-        for letter in letters
-    ]
+    inserts = [left + letter + right for left, right in splits for letter in letters]
 
-    return set(
-        deletes + transposes + replaces + inserts
-    ) - {word}
+    return set(deletes + transposes + replaces + inserts) - {word}
 
 
 class SpellChecker:
@@ -109,16 +93,10 @@ class SpellChecker:
         if confidence_ratio < 1:
             raise ValueError("confidence_ratio must be at least 1.")
 
-        self.dictionary = load_dictionary(
-            str(Path(dictionary_path).resolve())
-        )
+        self.dictionary = load_dictionary(str(Path(dictionary_path).resolve()))
 
-        self.protected_terms = (
-            PROTECTED_TERMS
-            | frozenset(
-                term.lower()
-                for term in (protected_terms or [])
-            )
+        self.protected_terms = PROTECTED_TERMS | frozenset(
+            term.lower() for term in (protected_terms or [])
         )
 
         self.min_frequency = min_frequency
@@ -146,8 +124,7 @@ class SpellChecker:
         candidates = [
             candidate
             for candidate in edit_distance_1(word)
-            if self.dictionary.get(candidate, 0)
-            >= self.min_frequency
+            if self.dictionary.get(candidate, 0) >= self.min_frequency
         ]
 
         if not candidates:
@@ -166,10 +143,7 @@ class SpellChecker:
         if len(ranked) > 1:
             second = ranked[1]
 
-            ratio = (
-                self.dictionary[best]
-                / self.dictionary[second]
-            )
+            ratio = self.dictionary[best] / self.dictionary[second]
 
             if ratio < self.confidence_ratio:
                 return word
@@ -202,15 +176,15 @@ class SpellChecker:
             start = token.start() + match.start(1)
             end = token.start() + match.end(1)
 
-            suggestions.append({
-                "incorrect": original,
-                "replacement": replacement,
-                "start": start,
-                "end": end,
-                "category": "Spelling",
-                "candidate_frequency": self.dictionary[
-                    replacement
-                ],
-            })
+            suggestions.append(
+                {
+                    "incorrect": original,
+                    "replacement": replacement,
+                    "start": start,
+                    "end": end,
+                    "category": "Spelling",
+                    "candidate_frequency": self.dictionary[replacement],
+                }
+            )
 
         return suggestions

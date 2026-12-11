@@ -1,23 +1,19 @@
-
 """Evaluate and persist correction guard decisions."""
 
 import csv
 import json
 import sys
-
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
+from src.nlp.correction_guard import CorrectionGuard  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-from src.nlp.correction_guard import CorrectionGuard
-
 
 OUTPUT_DIR = ROOT / "results" / "nlp"
 
@@ -172,6 +168,7 @@ TEST_CASES = [
 
 
 def main():
+    """Evaluate guard decisions against controlled correction candidates."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     guard = CorrectionGuard()
@@ -194,30 +191,29 @@ def main():
 
         elapsed = perf_counter() - start
 
-        expected_final = (
-            proposed if expected else original
-        )
+        expected_final = proposed if expected else original
 
         passed = (
-            decision["accepted"] == expected
-            and decision["corrected"] == expected_final
+            decision["accepted"] == expected and decision["corrected"] == expected_final
         )
 
-        results.append({
-            "test_id": test_id,
-            "test_category": category,
-            "original_sentence": original,
-            "proposed_correction": proposed,
-            "expected_acceptance": expected,
-            "actual_acceptance": decision["accepted"],
-            "expected_final": expected_final,
-            "final_sentence": decision["corrected"],
-            "changed": decision["changed"],
-            "decision_reason": decision["reason"],
-            "edit_ratio": decision["edit_ratio"],
-            "status": "PASS" if passed else "FAIL",
-            "latency_seconds": round(elapsed, 6),
-        })
+        results.append(
+            {
+                "test_id": test_id,
+                "test_category": category,
+                "original_sentence": original,
+                "proposed_correction": proposed,
+                "expected_acceptance": expected,
+                "actual_acceptance": decision["accepted"],
+                "expected_final": expected_final,
+                "final_sentence": decision["corrected"],
+                "changed": decision["changed"],
+                "decision_reason": decision["reason"],
+                "edit_ratio": decision["edit_ratio"],
+                "status": "PASS" if passed else "FAIL",
+                "latency_seconds": round(elapsed, 6),
+            }
+        )
 
         print(
             f"[{'PASS' if passed else 'FAIL'}] "
@@ -225,39 +221,21 @@ def main():
             f"({decision['reason']})"
         )
 
-    passed_count = sum(
-        row["status"] == "PASS"
-        for row in results
-    )
+    passed_count = sum(row["status"] == "PASS" for row in results)
 
-    expected_accepts = [
-        row for row in results
-        if row["expected_acceptance"]
-    ]
+    expected_accepts = [row for row in results if row["expected_acceptance"]]
 
-    expected_rejects = [
-        row for row in results
-        if not row["expected_acceptance"]
-    ]
+    expected_rejects = [row for row in results if not row["expected_acceptance"]]
 
-    true_accepts = sum(
-        row["actual_acceptance"]
-        for row in expected_accepts
-    )
+    true_accepts = sum(row["actual_acceptance"] for row in expected_accepts)
 
-    true_rejects = sum(
-        not row["actual_acceptance"]
-        for row in expected_rejects
-    )
+    true_rejects = sum(not row["actual_acceptance"] for row in expected_rejects)
 
     false_accepts = len(expected_rejects) - true_rejects
     false_rejects = len(expected_accepts) - true_accepts
 
     context_cases = [
-        row for row in results
-        if row["test_category"].startswith(
-            "Context-dependent"
-        )
+        row for row in results if row["test_category"].startswith("Context-dependent")
     ]
 
     summary = {
@@ -276,9 +254,7 @@ def main():
         "total_test_cases": len(results),
         "passed": passed_count,
         "failed": len(results) - passed_count,
-        "test_pass_rate": round(
-            passed_count / len(results), 4
-        ),
+        "test_pass_rate": round(passed_count / len(results), 4),
         "expected_acceptances": len(expected_accepts),
         "expected_rejections": len(expected_rejects),
         "true_acceptances": true_accepts,
@@ -291,30 +267,20 @@ def main():
         "unsafe_candidate_rejection_rate": round(
             true_rejects / len(expected_rejects), 4
         ),
-        "false_acceptance_rate": round(
-            false_accepts / len(expected_rejects), 4
-        ),
-        "false_rejection_rate": round(
-            false_rejects / len(expected_accepts), 4
-        ),
+        "false_acceptance_rate": round(false_accepts / len(expected_rejects), 4),
+        "false_rejection_rate": round(false_rejects / len(expected_accepts), 4),
         "context_dependent_cases": len(context_cases),
         "context_dependent_cases_passed": sum(
-            row["status"] == "PASS"
-            for row in context_cases
+            row["status"] == "PASS" for row in context_cases
         ),
         "decision_distribution": dict(
-            Counter(
-                row["decision_reason"]
-                for row in results
-            )
+            Counter(row["decision_reason"] for row in results)
         ),
     }
 
     csv_path = OUTPUT_DIR / "guard_evaluation_results.csv"
 
-    with csv_path.open(
-        "w", encoding="utf-8", newline=""
-    ) as file:
+    with csv_path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(
             file,
             fieldnames=list(results[0].keys()),
@@ -325,9 +291,7 @@ def main():
 
     json_path = OUTPUT_DIR / "guard_evaluation_summary.json"
 
-    with json_path.open(
-        "w", encoding="utf-8"
-    ) as file:
+    with json_path.open("w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4)
 
     print("\n=== Correction Guard Summary ===")

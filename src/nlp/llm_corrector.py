@@ -1,17 +1,17 @@
-
 """LLM-based spelling and grammar correction using Ollama."""
 
 import requests
 
 from .preprocessing import preprocess_text
 
-
 DEFAULT_MODEL = "qwen2.5:3b"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 
-ALLOWED_MODELS = frozenset({
-    DEFAULT_MODEL,
-})
+ALLOWED_MODELS = frozenset(
+    {
+        DEFAULT_MODEL,
+    }
+)
 
 
 def validate_model(model: str) -> None:
@@ -21,6 +21,7 @@ def validate_model(model: str) -> None:
             f"Model '{model}' is not approved for inference. "
             f"Allowed models: {', '.join(sorted(ALLOWED_MODELS))}"
         )
+
 
 def check_spelling_grammar(
     sentence: str,
@@ -92,32 +93,23 @@ Corrected sentence:"""
         corrected_text = result.get("response", "").strip()
 
         if not corrected_text:
-            raise RuntimeError(
-                "Ollama returned an empty correction."
-            )
+            raise RuntimeError("Ollama returned an empty correction.")
 
         return corrected_text
 
     except requests.exceptions.ConnectionError as exc:
         raise RuntimeError(
-            "Could not connect to Ollama. "
-            "Ensure the Ollama server is running."
+            "Could not connect to Ollama. " "Ensure the Ollama server is running."
         ) from exc
 
     except requests.exceptions.Timeout as exc:
-        raise RuntimeError(
-            "Ollama grammar correction request timed out."
-        ) from exc
+        raise RuntimeError("Ollama grammar correction request timed out.") from exc
 
     except requests.exceptions.JSONDecodeError as exc:
-        raise RuntimeError(
-            "Invalid JSON response from Ollama."
-        ) from exc
+        raise RuntimeError("Invalid JSON response from Ollama.") from exc
 
     except requests.exceptions.RequestException as exc:
-        raise RuntimeError(
-            f"Ollama request failed: {exc}"
-        ) from exc
+        raise RuntimeError(f"Ollama request failed: {exc}") from exc
 
 
 class LLMCorrector:
@@ -133,7 +125,7 @@ class LLMCorrector:
 
         self.model_name = model_name
         self.ollama_url = ollama_url
-        self.timeout = timeout        
+        self.timeout = timeout
 
     def correct_sentence(self, sentence: str) -> str:
         """Return the corrected sentence."""
