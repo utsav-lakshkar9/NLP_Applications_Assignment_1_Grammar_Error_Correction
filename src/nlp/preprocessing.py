@@ -1,4 +1,3 @@
-
 """Text preprocessing utilities for grammar error correction."""
 
 import re
@@ -33,8 +32,4 @@ def split_sentences(
 
     doc = nlp(text)
 
-    return [
-        sentence.text.strip()
-        for sentence in doc.sents
-        if sentence.text.strip()
-    ]
+    return [sentence.text.strip() for sentence in doc.sents if sentence.text.strip()]

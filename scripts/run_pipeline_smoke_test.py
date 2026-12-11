@@ -1,22 +1,18 @@
-
 """Validate the integrated NLP pipeline using controlled outputs."""
 
 import csv
 import json
 import sys
-
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
+from src.nlp.grammar_pipeline import GrammarCorrectionPipeline  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-from src.nlp.grammar_pipeline import GrammarCorrectionPipeline
-
 
 OUTPUT_DIR = ROOT / "results" / "nlp"
 
@@ -27,35 +23,19 @@ class MockCorrectionEngine:
     model_name = "Mock correction engine"
 
     CORRECTIONS = {
-        "She go to college every day.":
-            "She goes to college every day.",
-
-        "They was playing cricket.":
-            "They were playing cricket.",
-
-        "He bought an university book.":
-            "He bought a university book.",
-
-        "I am interested on NLP.":
-            "I am interested in NLP.",
-
-        "She bought three book.":
-            "She bought three books.",
-
-        "I have seen him yesterday.":
-            "I saw him yesterday.",
-
-        "I like very much this book.":
-            "I like this book very much.",
-
-        "The cost is 500 rupees.":
-            "The cost is 600 rupees.",
-
-        "She does not like cricket.":
-            "She likes cricket.",
+        "She go to college every day.": "She goes to college every day.",
+        "They was playing cricket.": "They were playing cricket.",
+        "He bought an university book.": "He bought a university book.",
+        "I am interested on NLP.": "I am interested in NLP.",
+        "She bought three book.": "She bought three books.",
+        "I have seen him yesterday.": "I saw him yesterday.",
+        "I like very much this book.": "I like this book very much.",
+        "The cost is 500 rupees.": "The cost is 600 rupees.",
+        "She does not like cricket.": "She likes cricket.",
     }
 
     def correct_sentence(self, sentence):
+        """Return a predefined correction or the unchanged input."""
         return self.CORRECTIONS.get(
             sentence,
             sentence,
@@ -121,14 +101,8 @@ TEST_CASES = [
     },
     {
         "category": "Multiple sentences",
-        "input": (
-            "She go to college every day. "
-            "They was playing cricket."
-        ),
-        "expected": (
-            "She goes to college every day. "
-            "They were playing cricket."
-        ),
+        "input": ("She go to college every day. " "They was playing cricket."),
+        "expected": ("She goes to college every day. " "They were playing cricket."),
         "sentences": 2,
         "errors": 2,
         "rejections": 0,
@@ -159,14 +133,8 @@ TEST_CASES = [
     },
     {
         "category": "Mixed accepted and rejected corrections",
-        "input": (
-            "She go to college every day. "
-            "The cost is 500 rupees."
-        ),
-        "expected": (
-            "She goes to college every day. "
-            "The cost is 500 rupees."
-        ),
+        "input": ("She go to college every day. " "The cost is 500 rupees."),
+        "expected": ("She goes to college every day. " "The cost is 500 rupees."),
         "sentences": 2,
         "errors": 1,
         "rejections": 1,
@@ -180,11 +148,8 @@ def validate_response(response, case):
     summary = response["summary"]
 
     offsets_valid = all(
-        0 <= error["start"] <= error["end"]
-        <= len(result["original"])
-        and result["original"][
-            error["start"]:error["end"]
-        ] == error["incorrect"]
+        0 <= error["start"] <= error["end"] <= len(result["original"])
+        and result["original"][error["start"] : error["end"]] == error["incorrect"]
         for result in response["results"]
         for error in result["errors"]
     )
@@ -204,34 +169,23 @@ def validate_response(response, case):
         serializable = False
 
     checks = {
-        "corrected_text_valid": (
-            response["corrected_text"]
-            == case["expected"]
-        ),
-        "sentence_count_valid": (
-            summary["total_sentences"]
-            == case["sentences"]
-        ),
-        "error_count_valid": (
-            summary["total_errors"]
-            == case["errors"]
-        ),
+        "corrected_text_valid": (response["corrected_text"] == case["expected"]),
+        "sentence_count_valid": (summary["total_sentences"] == case["sentences"]),
+        "error_count_valid": (summary["total_errors"] == case["errors"]),
         "rejection_count_valid": (
-            summary["rejected_corrections"]
-            == case["rejections"]
+            summary["rejected_corrections"] == case["rejections"]
         ),
         "offsets_valid": offsets_valid,
         "explanations_valid": explanations_valid,
         "json_serializable": serializable,
-        "original_text_preserved": (
-            response["original_text"] == case["input"]
-        ),
+        "original_text_preserved": (response["original_text"] == case["input"]),
     }
 
     return checks
 
 
 def main():
+    """Exercise the pipeline contract with controlled correction candidates."""
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     pipeline = GrammarCorrectionPipeline(
@@ -248,9 +202,7 @@ def main():
     ):
         start = perf_counter()
 
-        response = pipeline.correct_text(
-            case["input"]
-        )
+        response = pipeline.correct_text(case["input"])
 
         elapsed = perf_counter() - start
 
@@ -261,28 +213,29 @@ def main():
 
         passed = all(checks.values())
 
-        results.append({
-            "test_id": test_id,
-            "test_category": case["category"],
-            "original_text": case["input"],
-            "expected_correction": case["expected"],
-            "actual_correction": response["corrected_text"],
-            **checks,
-            "status": "PASS" if passed else "FAIL",
-            "latency_seconds": round(elapsed, 6),
-        })
-
-        detailed_responses.append({
-            "test_id": test_id,
-            "test_category": case["category"],
-            "response": response,
-            "checks": checks,
-        })
-
-        print(
-            f"[{'PASS' if passed else 'FAIL'}] "
-            f"{test_id}: {case['category']}"
+        results.append(
+            {
+                "test_id": test_id,
+                "test_category": case["category"],
+                "original_text": case["input"],
+                "expected_correction": case["expected"],
+                "actual_correction": response["corrected_text"],
+                **checks,
+                "status": "PASS" if passed else "FAIL",
+                "latency_seconds": round(elapsed, 6),
+            }
         )
+
+        detailed_responses.append(
+            {
+                "test_id": test_id,
+                "test_category": case["category"],
+                "response": response,
+                "checks": checks,
+            }
+        )
+
+        print(f"[{'PASS' if passed else 'FAIL'}] " f"{test_id}: {case['category']}")
 
     invalid_input_cases = [
         ("Empty string", "", ValueError),
@@ -306,31 +259,22 @@ def main():
         else:
             passed = False
 
-        invalid_input_results.append({
-            "test_category": category,
-            "input": value,
-            "expected_exception": expected_error.__name__,
-            "status": "PASS" if passed else "FAIL",
-        })
-
-        print(
-            f"[{'PASS' if passed else 'FAIL'}] "
-            f"{category}"
+        invalid_input_results.append(
+            {
+                "test_category": category,
+                "input": value,
+                "expected_exception": expected_error.__name__,
+                "status": "PASS" if passed else "FAIL",
+            }
         )
 
-    passed_count = sum(
-        row["status"] == "PASS"
-        for row in results
-    )
+        print(f"[{'PASS' if passed else 'FAIL'}] " f"{category}")
 
-    invalid_passed = sum(
-        row["status"] == "PASS"
-        for row in invalid_input_results
-    )
+    passed_count = sum(row["status"] == "PASS" for row in results)
 
-    total_cases = (
-        len(results) + len(invalid_input_results)
-    )
+    invalid_passed = sum(row["status"] == "PASS" for row in invalid_input_results)
+
+    total_cases = len(results) + len(invalid_input_results)
 
     total_passed = passed_count + invalid_passed
 
@@ -343,35 +287,20 @@ def main():
         "total_test_cases": total_cases,
         "passed": total_passed,
         "failed": total_cases - total_passed,
-        "test_pass_rate": round(
-            total_passed / total_cases, 4
-        ),
+        "test_pass_rate": round(total_passed / total_cases, 4),
         "pipeline_cases": len(results),
         "pipeline_cases_passed": passed_count,
         "invalid_input_cases": len(invalid_input_results),
         "invalid_input_cases_passed": invalid_passed,
-        "all_offsets_valid": all(
-            row["offsets_valid"]
-            for row in results
-        ),
-        "all_explanations_valid": all(
-            row["explanations_valid"]
-            for row in results
-        ),
-        "all_responses_serializable": all(
-            row["json_serializable"]
-            for row in results
-        ),
+        "all_offsets_valid": all(row["offsets_valid"] for row in results),
+        "all_explanations_valid": all(row["explanations_valid"] for row in results),
+        "all_responses_serializable": all(row["json_serializable"] for row in results),
         "invalid_input_results": invalid_input_results,
     }
 
-    csv_path = (
-        OUTPUT_DIR / "pipeline_smoke_test_results.csv"
-    )
+    csv_path = OUTPUT_DIR / "pipeline_smoke_test_results.csv"
 
-    with csv_path.open(
-        "w", encoding="utf-8", newline=""
-    ) as file:
+    with csv_path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(
             file,
             fieldnames=list(results[0].keys()),
@@ -380,22 +309,14 @@ def main():
         writer.writeheader()
         writer.writerows(results)
 
-    summary_path = (
-        OUTPUT_DIR / "pipeline_smoke_test_summary.json"
-    )
+    summary_path = OUTPUT_DIR / "pipeline_smoke_test_summary.json"
 
-    with summary_path.open(
-        "w", encoding="utf-8"
-    ) as file:
+    with summary_path.open("w", encoding="utf-8") as file:
         json.dump(summary, file, indent=4)
 
-    responses_path = (
-        OUTPUT_DIR / "pipeline_smoke_test_responses.json"
-    )
+    responses_path = OUTPUT_DIR / "pipeline_smoke_test_responses.json"
 
-    with responses_path.open(
-        "w", encoding="utf-8"
-    ) as file:
+    with responses_path.open("w", encoding="utf-8") as file:
         json.dump(
             detailed_responses,
             file,

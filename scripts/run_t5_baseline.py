@@ -1,11 +1,9 @@
-
 """Run and record baseline T5 grammar correction experiments."""
 
 import csv
 import json
 import platform
 import sys
-
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean, median
@@ -14,14 +12,12 @@ from time import perf_counter
 import torch
 import transformers
 
+from src.nlp.correction_engine import GrammarCorrectionEngine  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-from src.nlp.correction_engine import GrammarCorrectionEngine
-
 
 OUTPUT_DIR = ROOT / "results" / "nlp"
 
@@ -99,9 +95,7 @@ def run_baseline(engine_factory=GrammarCorrectionEngine):
 
     print(f"\n=== {engine.model_name} Grammar Correction ===")
 
-    for test_id, (original, expected, category) in enumerate(
-        TEST_CASES, start=1
-    ):
+    for test_id, (original, expected, category) in enumerate(TEST_CASES, start=1):
         start = perf_counter()
 
         predicted = engine.correct_sentence(original)
@@ -125,19 +119,21 @@ def run_baseline(engine_factory=GrammarCorrectionEngine):
             status = "FAIL"
             failure_type = "Non-exact correction"
 
-        results.append({
-            "test_id": test_id,
-            "original_sentence": original,
-            "expected_correction": expected,
-            "predicted_correction": predicted,
-            "error_category": category,
-            "has_error": has_error,
-            "changed": changed,
-            "exact_match": exact_match,
-            "status": status,
-            "failure_type": failure_type,
-            "latency_seconds": round(latency, 4),
-        })
+        results.append(
+            {
+                "test_id": test_id,
+                "original_sentence": original,
+                "expected_correction": expected,
+                "predicted_correction": predicted,
+                "error_category": category,
+                "has_error": has_error,
+                "changed": changed,
+                "exact_match": exact_match,
+                "status": status,
+                "failure_type": failure_type,
+                "latency_seconds": round(latency, 4),
+            }
+        )
 
         print(f"\nTest {test_id}: {status}")
         print("Original: ", original)
@@ -148,38 +144,31 @@ def run_baseline(engine_factory=GrammarCorrectionEngine):
     return engine, loading_time, results
 
 
-def generate_summary(engine,loading_time,results,experiment="T5 baseline",configuration="Pretrained T5 without safeguards",
-    model_config=None,):
+def generate_summary(
+    engine,
+    loading_time,
+    results,
+    experiment="T5 baseline",
+    configuration="Pretrained T5 without safeguards",
+    model_config=None,
+):
     """Calculate baseline performance and latency statistics."""
 
     total = len(results)
 
     passed = sum(row["exact_match"] for row in results)
 
-    incorrect_sentences = [
-        row for row in results if row["has_error"]
-    ]
+    incorrect_sentences = [row for row in results if row["has_error"]]
 
-    control_sentences = [
-        row for row in results if not row["has_error"]
-    ]
+    control_sentences = [row for row in results if not row["has_error"]]
 
-    corrected = sum(
-        row["exact_match"] for row in incorrect_sentences
-    )
+    corrected = sum(row["exact_match"] for row in incorrect_sentences)
 
-    overcorrected = sum(
-        row["changed"] for row in control_sentences
-    )
+    overcorrected = sum(row["changed"] for row in control_sentences)
 
-    missed = sum(
-        row["failure_type"] == "Missed correction"
-        for row in results
-    )
+    missed = sum(row["failure_type"] == "Missed correction" for row in results)
 
-    latencies = [
-        row["latency_seconds"] for row in results
-    ]
+    latencies = [row["latency_seconds"] for row in results]
 
     return {
         "experiment": experiment,
@@ -198,7 +187,9 @@ def generate_summary(engine,loading_time,results,experiment="T5 baseline",config
             "device": getattr(engine, "device", "Not reported"),
             "loading_time_seconds": round(loading_time, 4),
             **(
-                model_config if model_config is not None else {
+                model_config
+                if model_config is not None
+                else {
                     "num_beams": 4,
                     "do_sample": False,
                     "max_input_tokens": 512,
@@ -216,12 +207,8 @@ def generate_summary(engine,loading_time,results,experiment="T5 baseline",config
             "successfully_corrected": corrected,
             "missed_corrections": missed,
             "overcorrected": overcorrected,
-            "correction_success_rate": round(
-                corrected / len(incorrect_sentences), 4
-            ),
-            "overcorrection_rate": round(
-                overcorrected / len(control_sentences), 4
-            ),
+            "correction_success_rate": round(corrected / len(incorrect_sentences), 4),
+            "overcorrection_rate": round(overcorrected / len(control_sentences), 4),
         },
         "latency": {
             "total_seconds": round(sum(latencies), 4),
@@ -230,26 +217,24 @@ def generate_summary(engine,loading_time,results,experiment="T5 baseline",config
             "min_seconds": min(latencies),
             "max_seconds": max(latencies),
             "first_inference_seconds": latencies[0],
-            "mean_excluding_first_seconds": round(
-                mean(latencies[1:]), 4
-            ),
+            "mean_excluding_first_seconds": round(mean(latencies[1:]), 4),
         },
     }
 
 
-def save_results(results,summary,output_prefix="t5_baseline",):
+def save_results(
+    results,
+    summary,
+    output_prefix="t5_baseline",
+):
     """Save detailed CSV results and JSON summary."""
 
     csv_path = OUTPUT_DIR / f"{output_prefix}_results.csv"
 
     json_path = OUTPUT_DIR / f"{output_prefix}_summary.json"
 
-    with csv_path.open(
-        "w", encoding="utf-8", newline=""
-    ) as file:
-        writer = csv.DictWriter(
-            file, fieldnames=list(results[0].keys())
-        )
+    with csv_path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(results[0].keys()))
         writer.writeheader()
         writer.writerows(results)
 
@@ -265,11 +250,10 @@ def save_results(results,summary,output_prefix="t5_baseline",):
 
 
 def main():
+    """Run the T5 baseline and persist predictions and timing metrics."""
     engine, loading_time, results = run_baseline()
 
-    summary = generate_summary(
-        engine, loading_time, results
-    )
+    summary = generate_summary(engine, loading_time, results)
 
     save_results(results, summary)
 

@@ -1,17 +1,14 @@
-
 """Run NLP regression tests and persist execution reports."""
 
 import json
 import platform
+import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-import re
-
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
-
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "results" / "nlp"
@@ -47,30 +44,36 @@ def parse_test_results(xml_path):
         if failure is not None:
             counts["failed"] += 1
 
-            failures.append({
-                "test": name,
-                "class": class_name,
-                "message": failure.get("message", ""),
-            })
+            failures.append(
+                {
+                    "test": name,
+                    "class": class_name,
+                    "message": failure.get("message", ""),
+                }
+            )
 
         elif error is not None:
             counts["errors"] += 1
 
-            failures.append({
-                "test": name,
-                "class": class_name,
-                "message": error.get("message", ""),
-            })
+            failures.append(
+                {
+                    "test": name,
+                    "class": class_name,
+                    "message": error.get("message", ""),
+                }
+            )
 
         elif skipped is not None:
             if skipped.get("type") == "pytest.xfail":
                 counts["expected_failures"] += 1
 
-                expected_failures.append({
-                    "test": name,
-                    "class": class_name,
-                    "reason": skipped.get("message", ""),
-                })
+                expected_failures.append(
+                    {
+                        "test": name,
+                        "class": class_name,
+                        "reason": skipped.get("message", ""),
+                    }
+                )
 
             else:
                 counts["skipped"] += 1
@@ -87,6 +90,7 @@ def parse_test_results(xml_path):
 
 
 def main():
+    """Run regression tests and persist test and coverage reports."""
     OUTPUT_DIR.mkdir(
         parents=True,
         exist_ok=True,
@@ -159,9 +163,7 @@ def main():
     summary = {
         "experiment": "NLP automated regression testing",
         "phase": "14F",
-        "timestamp_utc": datetime.now(
-            timezone.utc
-        ).isoformat(),
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
             "platform": platform.platform(),
             "architecture": platform.machine(),
@@ -181,9 +183,7 @@ def main():
     }
 
     if xml_path.is_file():
-        summary["test_results"] = parse_test_results(
-            xml_path
-        )
+        summary["test_results"] = parse_test_results(xml_path)
 
         # JUnit XML can represent non-strict XPASS
         # as ordinary passed cases. Preserve the
@@ -206,9 +206,7 @@ def main():
         ]
 
         summary["pytest_terminal_summary"] = (
-            terminal_summary[-1]
-            if terminal_summary
-            else None
+            terminal_summary[-1] if terminal_summary else None
         )
 
         # JUnit XML may count non-strict XPASS as PASSED.
@@ -217,41 +215,30 @@ def main():
             terminal_counts = dict(
                 (status, int(count))
                 for count, status in re.findall(
-                    r"\b(\d+)\s+"
-                    r"(xpassed|xfailed|passed|failed|skipped|errors?)\b",
+                    r"\b(\d+)\s+" r"(xpassed|xfailed|passed|failed|skipped|errors?)\b",
                     terminal_summary[-1],
                 )
             )
 
             results = summary["test_results"]
 
-            results["passed"] = terminal_counts.get(
-                "passed", 0
-            )
+            results["passed"] = terminal_counts.get("passed", 0)
 
-            results["unexpected_passes"] = terminal_counts.get(
-                "xpassed", 0
-            )
+            results["unexpected_passes"] = terminal_counts.get("xpassed", 0)
 
-            results["expected_failures"] = terminal_counts.get(
-                "xfailed", 0
-            )
-        
+            results["expected_failures"] = terminal_counts.get("xfailed", 0)
+
     else:
         summary["test_results"] = None
 
     if coverage_path.is_file():
-        with coverage_path.open(
-            encoding="utf-8"
-        ) as file:
+        with coverage_path.open(encoding="utf-8") as file:
             coverage = json.load(file)
 
         summary["coverage"] = {
             "overall": coverage["totals"],
             "modules": {
-                name: details["summary"]
-                for name, details
-                in coverage["files"].items()
+                name: details["summary"] for name, details in coverage["files"].items()
             },
         }
 

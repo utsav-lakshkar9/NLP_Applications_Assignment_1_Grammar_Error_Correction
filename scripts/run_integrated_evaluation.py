@@ -1,11 +1,9 @@
-
 """Compare basic and guarded T5 using shared model candidates."""
 
 import csv
 import json
 import platform
 import sys
-
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,17 +13,14 @@ from time import perf_counter
 import torch
 import transformers
 
+from scripts.run_t5_baseline import TEST_CASES as BASELINE_CASES  # noqa: E402
+from src.nlp.correction_engine import GrammarCorrectionEngine  # noqa: E402
+from src.nlp.grammar_pipeline import GrammarCorrectionPipeline  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-from scripts.run_t5_baseline import TEST_CASES as BASELINE_CASES
-
-from src.nlp.correction_engine import GrammarCorrectionEngine
-from src.nlp.grammar_pipeline import GrammarCorrectionPipeline
-
 
 OUTPUT_DIR = ROOT / "results" / "nlp"
 
@@ -99,23 +94,22 @@ def build_test_cases():
         ("Additional grammar", ADDITIONAL_CASES),
         (
             "Meaning preservation",
-            [
-                (sentence, sentence, "Correct control")
-                for sentence in CONTROL_SENTENCES
-            ],
+            [(sentence, sentence, "Correct control") for sentence in CONTROL_SENTENCES],
         ),
     ]
 
     for group, group_cases in groups:
         for original, expected, category in group_cases:
-            cases.append({
-                "test_id": len(cases) + 1,
-                "test_group": group,
-                "original_sentence": original,
-                "expected_correction": expected,
-                "error_category": category,
-                "has_error": original != expected,
-            })
+            cases.append(
+                {
+                    "test_id": len(cases) + 1,
+                    "test_group": group,
+                    "original_sentence": original,
+                    "expected_correction": expected,
+                    "error_category": category,
+                    "has_error": original != expected,
+                }
+            )
 
     return cases
 
@@ -129,14 +123,14 @@ class SharedCandidateEngine:
         self.candidate = None
 
     def set_candidate(self, original, candidate):
+        """Store the original sentence and its generated candidate for replay."""
         self.original = original
         self.candidate = candidate
 
     def correct_sentence(self, sentence):
+        """Replay the stored candidate after checking the input sentence."""
         if sentence != self.original:
-            raise ValueError(
-                "Replay input does not match the generated candidate."
-            )
+            raise ValueError("Replay input does not match the generated candidate.")
 
         return self.candidate
 
@@ -145,11 +139,8 @@ def validate_response(response):
     """Validate offsets, explanations and JSON serialization."""
 
     offsets_valid = all(
-        0 <= error["start"] <= error["end"]
-        <= len(result["original"])
-        and result["original"][
-            error["start"]:error["end"]
-        ] == error["incorrect"]
+        0 <= error["start"] <= error["end"] <= len(result["original"])
+        and result["original"][error["start"] : error["end"]] == error["incorrect"]
         for result in response["results"]
         for error in result["errors"]
     )
@@ -184,9 +175,7 @@ def evaluate_configuration(pipeline, original):
     processing_latency = perf_counter() - start
 
     if len(response["results"]) != 1:
-        raise ValueError(
-            "Expected one sentence per evaluation case."
-        )
+        raise ValueError("Expected one sentence per evaluation case.")
 
     return response, processing_latency
 
@@ -215,9 +204,7 @@ def run_evaluation():
 
     loading_time = perf_counter() - start
 
-    shared_engine = SharedCandidateEngine(
-        model_name=model.model_name
-    )
+    shared_engine = SharedCandidateEngine(model_name=model.model_name)
 
     start = perf_counter()
 
@@ -236,10 +223,7 @@ def run_evaluation():
     print("Model:", model.model_name)
     print("Device:", model.device)
     print(f"Model loading: {loading_time:.4f}s")
-    print(
-        f"Pipeline initialization: "
-        f"{pipeline_loading_time:.4f}s"
-    )
+    print(f"Pipeline initialization: " f"{pipeline_loading_time:.4f}s")
 
     results = []
     detailed_responses = []
@@ -336,9 +320,7 @@ def run_evaluation():
             "reference_correct_candidate_rejected": (
                 rejected and candidate == expected
             ),
-            "non_exact_candidate_rejected": (
-                rejected and candidate != expected
-            ),
+            "non_exact_candidate_rejected": (rejected and candidate != expected),
             "basic_error_count": basic["summary"]["total_errors"],
             "guarded_error_count": guarded["summary"]["total_errors"],
             "basic_response_valid": all(basic_checks.values()),
@@ -356,21 +338,20 @@ def run_evaluation():
 
         results.append(row)
 
-        detailed_responses.append({
-            "test_id": case["test_id"],
-            "test_group": case["test_group"],
-            "expected_correction": expected,
-            "model_candidate": candidate,
-            "basic_response": basic,
-            "guarded_response": guarded,
-            "basic_checks": basic_checks,
-            "guarded_checks": guarded_checks,
-        })
-
-        print(
-            f"\nTest {case['test_id']}: "
-            f"{case['test_group']}"
+        detailed_responses.append(
+            {
+                "test_id": case["test_id"],
+                "test_group": case["test_group"],
+                "expected_correction": expected,
+                "model_candidate": candidate,
+                "basic_response": basic,
+                "guarded_response": guarded,
+                "basic_checks": basic_checks,
+                "guarded_checks": guarded_checks,
+            }
         )
+
+        print(f"\nTest {case['test_id']}: " f"{case['test_group']}")
         print("Original: ", original)
         print("Expected: ", expected)
         print("Basic:    ", basic_prediction)
@@ -390,92 +371,48 @@ def run_evaluation():
 def configuration_metrics(results, prefix):
     """Calculate comparable exact-match performance metrics."""
 
-    incorrect = [
-        row for row in results
-        if row["has_error"]
-    ]
+    incorrect = [row for row in results if row["has_error"]]
 
-    controls = [
-        row for row in results
-        if not row["has_error"]
-    ]
+    controls = [row for row in results if not row["has_error"]]
 
-    passed = sum(
-        row[f"{prefix}_exact_match"]
-        for row in results
-    )
+    passed = sum(row[f"{prefix}_exact_match"] for row in results)
 
-    successfully_corrected = sum(
-        row[f"{prefix}_exact_match"]
-        for row in incorrect
-    )
+    successfully_corrected = sum(row[f"{prefix}_exact_match"] for row in incorrect)
 
-    overcorrected = sum(
-        row[f"{prefix}_changed"]
-        for row in controls
-    )
+    overcorrected = sum(row[f"{prefix}_changed"] for row in controls)
 
     missed = sum(
-        row[f"{prefix}_failure_type"]
-        == "Missed correction"
-        for row in incorrect
+        row[f"{prefix}_failure_type"] == "Missed correction" for row in incorrect
     )
 
     non_exact = sum(
-        row[f"{prefix}_failure_type"]
-        == "Non-exact correction"
-        for row in incorrect
+        row[f"{prefix}_failure_type"] == "Non-exact correction" for row in incorrect
     )
 
-    processing_latencies = [
-        row[f"{prefix}_processing_seconds"]
-        for row in results
-    ]
+    processing_latencies = [row[f"{prefix}_processing_seconds"] for row in results]
 
-    total_latencies = [
-        row[f"{prefix}_estimated_total_seconds"]
-        for row in results
-    ]
+    total_latencies = [row[f"{prefix}_estimated_total_seconds"] for row in results]
 
     return {
         "total_test_cases": len(results),
         "passed": passed,
         "failed": len(results) - passed,
-        "exact_match_accuracy": round(
-            passed / len(results), 4
-        ),
+        "exact_match_accuracy": round(passed / len(results), 4),
         "incorrect_sentences": len(incorrect),
         "correct_control_sentences": len(controls),
         "successfully_corrected": successfully_corrected,
         "missed_corrections": missed,
         "non_exact_corrections": non_exact,
         "overcorrected": overcorrected,
-        "correction_success_rate": round(
-            successfully_corrected / len(incorrect), 4
-        ),
-        "overcorrection_rate": round(
-            overcorrected / len(controls), 4
-        ),
-        "all_responses_valid": all(
-            row[f"{prefix}_response_valid"]
-            for row in results
-        ),
+        "correction_success_rate": round(successfully_corrected / len(incorrect), 4),
+        "overcorrection_rate": round(overcorrected / len(controls), 4),
+        "all_responses_valid": all(row[f"{prefix}_response_valid"] for row in results),
         "latency": {
-            "mean_processing_seconds": round(
-                mean(processing_latencies), 6
-            ),
-            "median_processing_seconds": round(
-                median(processing_latencies), 6
-            ),
-            "mean_estimated_total_seconds": round(
-                mean(total_latencies), 6
-            ),
-            "median_estimated_total_seconds": round(
-                median(total_latencies), 6
-            ),
-            "mean_estimated_warm_seconds": round(
-                mean(total_latencies[1:]), 6
-            ),
+            "mean_processing_seconds": round(mean(processing_latencies), 6),
+            "median_processing_seconds": round(median(processing_latencies), 6),
+            "mean_estimated_total_seconds": round(mean(total_latencies), 6),
+            "median_estimated_total_seconds": round(median(total_latencies), 6),
+            "mean_estimated_warm_seconds": round(mean(total_latencies[1:]), 6),
         },
     }
 
@@ -483,39 +420,23 @@ def configuration_metrics(results, prefix):
 def group_metrics(results):
     """Calculate exact-match results by development test group."""
 
-    groups = list(dict.fromkeys(
-        row["test_group"]
-        for row in results
-    ))
+    groups = list(dict.fromkeys(row["test_group"] for row in results))
 
     summary = {}
 
     for group in groups:
-        subset = [
-            row for row in results
-            if row["test_group"] == group
-        ]
+        subset = [row for row in results if row["test_group"] == group]
 
-        basic_passed = sum(
-            row["basic_exact_match"]
-            for row in subset
-        )
+        basic_passed = sum(row["basic_exact_match"] for row in subset)
 
-        guarded_passed = sum(
-            row["guarded_exact_match"]
-            for row in subset
-        )
+        guarded_passed = sum(row["guarded_exact_match"] for row in subset)
 
         summary[group] = {
             "total_cases": len(subset),
             "basic_passed": basic_passed,
             "guarded_passed": guarded_passed,
-            "basic_exact_match_accuracy": round(
-                basic_passed / len(subset), 4
-            ),
-            "guarded_exact_match_accuracy": round(
-                guarded_passed / len(subset), 4
-            ),
+            "basic_exact_match_accuracy": round(basic_passed / len(subset), 4),
+            "guarded_exact_match_accuracy": round(guarded_passed / len(subset), 4),
         }
 
     return summary
@@ -539,34 +460,22 @@ def generate_summary(
         "guarded",
     )
 
-    rejected = sum(
-        row["guard_rejected"]
-        for row in results
-    )
+    rejected = sum(row["guard_rejected"] for row in results)
 
     correct_candidates = sum(
-        row["model_candidate"] == row["expected_correction"]
-        for row in results
+        row["model_candidate"] == row["expected_correction"] for row in results
     )
 
     correct_candidates_rejected = sum(
-        row["reference_correct_candidate_rejected"]
-        for row in results
+        row["reference_correct_candidate_rejected"] for row in results
     )
 
-    inference_latencies = [
-        row["inference_seconds"]
-        for row in results
-    ]
+    inference_latencies = [row["inference_seconds"] for row in results]
 
     return {
         "experiment": "Basic versus guarded T5",
-        "evaluation_type": (
-            "Integrated development evaluation"
-        ),
-        "timestamp_utc": datetime.now(
-            timezone.utc
-        ).isoformat(),
+        "evaluation_type": ("Integrated development evaluation"),
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {
             "platform": platform.platform(),
             "architecture": platform.machine(),
@@ -581,12 +490,8 @@ def generate_summary(
             "do_sample": False,
             "max_input_tokens": 512,
             "max_new_tokens": 512,
-            "loading_time_seconds": round(
-                loading_time, 6
-            ),
-            "pipeline_initialization_seconds": round(
-                pipeline_loading_time, 6
-            ),
+            "loading_time_seconds": round(loading_time, 6),
+            "pipeline_initialization_seconds": round(pipeline_loading_time, 6),
         },
         "methodology": {
             "shared_model_candidates": True,
@@ -602,46 +507,30 @@ def generate_summary(
             "total_candidates": len(results),
             "accepted": len(results) - rejected,
             "rejected": rejected,
-            "rejection_rate": round(
-                rejected / len(results), 4
-            ),
+            "rejection_rate": round(rejected / len(results), 4),
             "reference_correct_candidates": correct_candidates,
-            "reference_correct_candidates_rejected": (
-                correct_candidates_rejected
-            ),
+            "reference_correct_candidates_rejected": (correct_candidates_rejected),
             "reference_based_false_rejection_rate": (
                 round(
-                    correct_candidates_rejected
-                    / correct_candidates,
+                    correct_candidates_rejected / correct_candidates,
                     4,
                 )
                 if correct_candidates
                 else None
             ),
             "non_exact_candidates_rejected": sum(
-                row["non_exact_candidate_rejected"]
-                for row in results
+                row["non_exact_candidate_rejected"] for row in results
             ),
-            "improved_cases": sum(
-                row["guard_impact"] == "Improved"
-                for row in results
+            "improved_cases": sum(row["guard_impact"] == "Improved" for row in results),
+            "degraded_cases": sum(row["guard_impact"] == "Degraded" for row in results),
+            "impact_distribution": dict(
+                Counter(row["guard_impact"] for row in results)
             ),
-            "degraded_cases": sum(
-                row["guard_impact"] == "Degraded"
-                for row in results
+            "decision_distribution": dict(
+                Counter(row["guard_reason"] for row in results)
             ),
-            "impact_distribution": dict(Counter(
-                row["guard_impact"]
-                for row in results
-            )),
-            "decision_distribution": dict(Counter(
-                row["guard_reason"]
-                for row in results
-            )),
             "exact_match_change_percentage_points": round(
-                (
-                    guarded["passed"] - basic["passed"]
-                ) / len(results) * 100,
+                (guarded["passed"] - basic["passed"]) / len(results) * 100,
                 4,
             ),
             "overcorrections_prevented": sum(
@@ -652,19 +541,11 @@ def generate_summary(
             ),
         },
         "shared_inference_latency": {
-            "total_seconds": round(
-                sum(inference_latencies), 6
-            ),
-            "mean_seconds": round(
-                mean(inference_latencies), 6
-            ),
-            "median_seconds": round(
-                median(inference_latencies), 6
-            ),
+            "total_seconds": round(sum(inference_latencies), 6),
+            "mean_seconds": round(mean(inference_latencies), 6),
+            "median_seconds": round(median(inference_latencies), 6),
             "first_inference_seconds": inference_latencies[0],
-            "mean_excluding_first_seconds": round(
-                mean(inference_latencies[1:]), 6
-            ),
+            "mean_excluding_first_seconds": round(mean(inference_latencies[1:]), 6),
         },
         "group_performance": group_metrics(results),
     }
@@ -675,21 +556,13 @@ def save_results(results, summary, detailed_responses):
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    csv_path = (
-        OUTPUT_DIR / "integrated_evaluation_results.csv"
-    )
+    csv_path = OUTPUT_DIR / "integrated_evaluation_results.csv"
 
-    summary_path = (
-        OUTPUT_DIR / "integrated_evaluation_summary.json"
-    )
+    summary_path = OUTPUT_DIR / "integrated_evaluation_summary.json"
 
-    responses_path = (
-        OUTPUT_DIR / "integrated_evaluation_responses.json"
-    )
+    responses_path = OUTPUT_DIR / "integrated_evaluation_responses.json"
 
-    with csv_path.open(
-        "w", encoding="utf-8", newline=""
-    ) as file:
+    with csv_path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(
             file,
             fieldnames=list(results[0].keys()),
@@ -698,9 +571,7 @@ def save_results(results, summary, detailed_responses):
         writer.writeheader()
         writer.writerows(results)
 
-    with summary_path.open(
-        "w", encoding="utf-8"
-    ) as file:
+    with summary_path.open("w", encoding="utf-8") as file:
         json.dump(
             summary,
             file,
@@ -709,9 +580,7 @@ def save_results(results, summary, detailed_responses):
             allow_nan=False,
         )
 
-    with responses_path.open(
-        "w", encoding="utf-8"
-    ) as file:
+    with responses_path.open("w", encoding="utf-8") as file:
         json.dump(
             detailed_responses,
             file,
@@ -730,6 +599,7 @@ def save_results(results, summary, detailed_responses):
 
 
 def main():
+    """Compare basic and guarded pipelines using shared T5 candidates."""
     (
         model,
         loading_time,

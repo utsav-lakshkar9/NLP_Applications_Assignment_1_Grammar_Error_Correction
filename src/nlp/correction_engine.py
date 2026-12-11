@@ -1,4 +1,3 @@
-
 """Pretrained grammar correction engine using T5."""
 
 import torch
@@ -8,7 +7,6 @@ from transformers import (
 )
 
 from .preprocessing import preprocess_text
-
 
 DEFAULT_MODEL = "vennify/t5-base-grammar-correction"
 
@@ -24,13 +22,11 @@ class GrammarCorrectionEngine:
         self.model_name = model_name
         self.device = device or self._get_device()
 
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            self.model_name
-        )
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
 
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(
-            self.model_name
-        ).to(self.device)
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(self.model_name).to(
+            self.device
+        )
 
         self.model.eval()
 
@@ -62,9 +58,7 @@ class GrammarCorrectionEngine:
         ).to(self.device)
 
         if inputs["input_ids"].shape[1] > 512:
-            raise ValueError(
-                "Input exceeds the supported token limit."
-            )
+            raise ValueError("Input exceeds the supported token limit.")
 
         outputs = self.model.generate(
             **inputs,
@@ -79,8 +73,6 @@ class GrammarCorrectionEngine:
         ).strip()
 
         if not corrected:
-            raise RuntimeError(
-                "Model generated an empty correction."
-            )
+            raise RuntimeError("Model generated an empty correction.")
 
         return corrected

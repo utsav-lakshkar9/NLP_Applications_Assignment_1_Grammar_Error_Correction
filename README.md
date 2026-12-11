@@ -292,6 +292,29 @@ python scripts/consolidate_nlp_results.py 2>&1 | tee results/nlp/consolidated_nl
 
 [01_dataset_analysis.ipynb](notebooks/01_dataset_analysis.ipynb) covers dataset preparation and analysis. [02_nlp_engine.ipynb](notebooks/02_nlp_engine.ipynb) contains 19 cells (9 executed code cells, no execution errors), model comparison, component results, charts, failure analysis, controlled pipeline demonstration and regression coverage. It reads persisted results without rerunning model inference.
 
+### Code Quality and Linting
+
+All 21 Python files within the NLP implementation, utility scripts and regression test suite were reviewed using Black, isort, Flake8 and Pylint.
+
+| Quality Metric | Before | After |
+|---|---:|---:|
+| Black-compliant files | 0/21 | 21/21 |
+| isort compliance | Non-compliant | Compliant |
+| Flake8 violations | 109 | 0 |
+| Pylint score | 8.10/10 | 9.41/10 |
+| Missing docstrings before docstring cleanup | 106 | 0 |
+
+The pylint score improved by 1.31 points (16.17%). Remaining design-related diagnostics were retained where further refactoring would introduce unnecessary implementation risk.
+
+Post-cleanup regression testing confirmed 161 passed tests and two documented expected failures, with no unexpected failures. Python syntax compilation and Git whitespace validation also passed.
+
+Supporting evidence:
+
+- [Code quality and linting summary](results/linting/linting_summary.md)
+- [Final pylint report](results/linting/pylint_after.txt)
+- [Post-cleanup regression report](results/linting/regression_after.txt)
+- [Complete linting evidence](results/linting/)
+
 ```bash
 jupyter nbconvert --to notebook --execute --inplace \
     --ExecutePreprocessor.kernel_name=nlp-gec notebooks/02_nlp_engine.ipynb

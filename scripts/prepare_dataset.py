@@ -1,4 +1,3 @@
-
 """Prepare structured grammar correction datasets from BEA-2019 M2 files."""
 
 import argparse
@@ -6,7 +5,6 @@ import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,9 +51,7 @@ def parse_m2(file_path):
                 fields = line[2:].split("|||")
 
                 if len(fields) != 6:
-                    raise ValueError(
-                        f"Invalid annotation at line {line_number}"
-                    )
+                    raise ValueError(f"Invalid annotation at line {line_number}")
 
                 start, end = map(int, fields[0].split())
 
@@ -70,9 +66,7 @@ def parse_m2(file_path):
                 current["annotations"][fields[5]].append(edit)
 
             elif line.strip():
-                raise ValueError(
-                    f"Unexpected M2 record at line {line_number}"
-                )
+                raise ValueError(f"Unexpected M2 record at line {line_number}")
 
     if current is not None:
         records.append(current)
@@ -106,9 +100,7 @@ def validate_edits(tokens, edits):
     """Validate token spans and detect overlapping edits."""
     previous_end = 0
 
-    for edit in sorted(
-        edits, key=lambda e: (e["start"], e["end"])
-    ):
+    for edit in sorted(edits, key=lambda e: (e["start"], e["end"])):
         start = edit["start"]
         end = edit["end"]
 
@@ -140,9 +132,7 @@ def apply_edits(tokens, edits):
         if replacement == "-NONE-":
             replacement = ""
 
-        corrected_tokens[
-            edit["start"]:edit["end"]
-        ] = replacement.split()
+        corrected_tokens[edit["start"] : edit["end"]] = replacement.split()
 
     return " ".join(corrected_tokens)
 
@@ -170,21 +160,14 @@ def prepare_dataset(records):
         original_sentence = " ".join(tokens)
 
         if not record["annotations"]:
-            raise ValueError(
-                f"Missing annotations for sentence {sentence_id}"
-            )
+            raise ValueError(f"Missing annotations for sentence {sentence_id}")
 
         # Keep annotations from different annotators separate.
         for annotator_id, annotations in record["annotations"].items():
 
-            annotation_counts.update(
-                edit["category"] for edit in annotations
-            )
+            annotation_counts.update(edit["category"] for edit in annotations)
 
-            actual_edits = [
-                edit for edit in annotations
-                if edit["category"] != "noop"
-            ]
+            actual_edits = [edit for edit in annotations if edit["category"] != "noop"]
 
             if actual_edits and len(actual_edits) != len(annotations):
                 raise ValueError(
@@ -195,41 +178,38 @@ def prepare_dataset(records):
             for edit in annotations:
                 if edit["category"] == "noop":
                     if (edit["start"], edit["end"]) != (-1, -1):
-                        raise ValueError(
-                            f"Invalid noop annotation: {edit}"
-                        )
+                        raise ValueError(f"Invalid noop annotation: {edit}")
 
             try:
-                corrected_sentence = apply_edits(
-                    tokens, actual_edits
-                )
+                corrected_sentence = apply_edits(tokens, actual_edits)
             except ValueError as exc:
                 raise ValueError(
-                    f"Sentence {sentence_id}, "
-                    f"annotator {annotator_id}: {exc}"
+                    f"Sentence {sentence_id}, " f"annotator {annotator_id}: {exc}"
                 ) from exc
 
-            error_categories = sorted({
-                edit["category"] for edit in actual_edits
-            })
+            error_categories = sorted({edit["category"] for edit in actual_edits})
 
-            target_categories = sorted({
-                get_target_category(edit["category"])
-                for edit in actual_edits
-                if get_target_category(edit["category"]) != "Other"
-            })
+            target_categories = sorted(
+                {
+                    get_target_category(edit["category"])
+                    for edit in actual_edits
+                    if get_target_category(edit["category"]) != "Other"
+                }
+            )
 
-            sentence_rows.append({
-                "sentence_id": sentence_id,
-                "annotator_id": annotator_id,
-                "original_sentence": original_sentence,
-                "corrected_sentence": corrected_sentence,
-                "has_error": bool(actual_edits),
-                "error_count": len(actual_edits),
-                "error_categories": ";".join(error_categories),
-                "target_categories": ";".join(target_categories),
-                "token_count": len(tokens),
-            })
+            sentence_rows.append(
+                {
+                    "sentence_id": sentence_id,
+                    "annotator_id": annotator_id,
+                    "original_sentence": original_sentence,
+                    "corrected_sentence": corrected_sentence,
+                    "has_error": bool(actual_edits),
+                    "error_count": len(actual_edits),
+                    "error_categories": ";".join(error_categories),
+                    "target_categories": ";".join(target_categories),
+                    "token_count": len(tokens),
+                }
+            )
 
             for edit in actual_edits:
                 start = edit["start"]
@@ -241,31 +221,30 @@ def prepare_dataset(records):
                 if target_category != "Other":
                     target_counts[target_category] += 1
 
-                edit_rows.append({
-                    "sentence_id": sentence_id,
-                    "annotator_id": annotator_id,
-                    "start_token": start,
-                    "end_token": end,
-                    "original_text": " ".join(tokens[start:end]),
-                    "replacement_text": (
-                        "" if edit["replacement"] == "-NONE-"
-                        else edit["replacement"]
-                    ),
-                    "edit_type": get_edit_type(category),
-                    "errant_category": category,
-                    "target_category": target_category,
-                })
+                edit_rows.append(
+                    {
+                        "sentence_id": sentence_id,
+                        "annotator_id": annotator_id,
+                        "start_token": start,
+                        "end_token": end,
+                        "original_text": " ".join(tokens[start:end]),
+                        "replacement_text": (
+                            ""
+                            if edit["replacement"] == "-NONE-"
+                            else edit["replacement"]
+                        ),
+                        "edit_type": get_edit_type(category),
+                        "errant_category": category,
+                        "target_category": target_category,
+                    }
+                )
 
-    error_rows = sum(
-        row["has_error"] for row in sentence_rows
-    )
+    error_rows = sum(row["has_error"] for row in sentence_rows)
 
     sentence_status = defaultdict(list)
 
     for row in sentence_rows:
-        sentence_status[row["sentence_id"]].append(
-            row["has_error"]
-        )
+        sentence_status[row["sentence_id"]].append(row["has_error"])
 
     summary = {
         "total_source_sentences": len(records),
@@ -274,9 +253,7 @@ def prepare_dataset(records):
         "total_actual_edits": len(edit_rows),
         "noop_annotations": annotation_counts["noop"],
         "sentence_pairs_with_errors": error_rows,
-        "sentence_pairs_without_errors": (
-            len(sentence_rows) - error_rows
-        ),
+        "sentence_pairs_without_errors": (len(sentence_rows) - error_rows),
         "unique_sentences_with_any_error": sum(
             any(status) for status in sentence_status.values()
         ),
@@ -284,32 +261,25 @@ def prepare_dataset(records):
             not any(status) for status in sentence_status.values()
         ),
         "target_category_coverage": len(target_counts),
-        "target_category_distribution": dict(
-            target_counts.most_common()
-        ),
-        "errant_category_distribution": dict(
-            annotation_counts.most_common()
-        ),
+        "target_category_distribution": dict(target_counts.most_common()),
+        "errant_category_distribution": dict(annotation_counts.most_common()),
         "validation": {
             "annotation_format": "PASS",
             "token_span_validation": "PASS",
             "overlapping_edit_validation": "PASS",
             "annotator_separation": "PASS",
-            "minimum_four_categories": (
-                "PASS" if len(target_counts) >= 4 else "FAIL"
-            ),
+            "minimum_four_categories": ("PASS" if len(target_counts) >= 4 else "FAIL"),
         },
     }
 
     assert (
-        summary["total_actual_edits"]
-        + summary["noop_annotations"]
+        summary["total_actual_edits"] + summary["noop_annotations"]
         == summary["total_annotations"]
     ), "Annotation count mismatch"
 
-    assert sum(
-        row["error_count"] for row in sentence_rows
-    ) == len(edit_rows), "Edit count mismatch"
+    assert sum(row["error_count"] for row in sentence_rows) == len(
+        edit_rows
+    ), "Edit count mismatch"
 
     summary["validation"]["annotation_count_consistency"] = "PASS"
 
@@ -321,36 +291,27 @@ def write_csv(file_path, rows):
     if not rows:
         raise ValueError(f"No records to write: {file_path}")
 
-    with file_path.open(
-        "w", encoding="utf-8", newline=""
-    ) as file:
-        writer = csv.DictWriter(
-            file, fieldnames=list(rows[0].keys())
-        )
+    with file_path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0].keys()))
 
         writer.writeheader()
         writer.writerows(rows)
 
 
 def main():
+    """Prepare and validate sentence and edit datasets from M2 annotations."""
     parser = argparse.ArgumentParser(
         description="Prepare the BEA-2019 grammar correction dataset."
     )
 
-    parser.add_argument(
-        "--input", type=Path, default=INPUT_FILE
-    )
+    parser.add_argument("--input", type=Path, default=INPUT_FILE)
 
-    parser.add_argument(
-        "--output-dir", type=Path, default=OUTPUT_DIR
-    )
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
 
     args = parser.parse_args()
 
     if not args.input.is_file():
-        raise FileNotFoundError(
-            f"M2 dataset not found: {args.input}"
-        )
+        raise FileNotFoundError(f"M2 dataset not found: {args.input}")
 
     print("=== BEA-2019 Dataset Preparation ===")
     print(f"Input: {args.input}")

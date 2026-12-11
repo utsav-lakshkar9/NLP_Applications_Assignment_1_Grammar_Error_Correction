@@ -1,0 +1,426 @@
+************* Module nlp
+src/nlp/__init__.py:11:0: C0304: Final newline missing (missing-final-newline)
+src/nlp/__init__.py:6:4: C0415: Import outside toplevel (grammar_pipeline.correct_text) (import-outside-toplevel)
+************* Module nlp.correction_engine
+src/nlp/correction_engine.py:16:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module nlp.correction_guard
+src/nlp/correction_guard.py:220:0: C0303: Trailing whitespace (trailing-whitespace)
+src/nlp/correction_guard.py:353:0: C0304: Final newline missing (missing-final-newline)
+src/nlp/correction_guard.py:221:4: R0911: Too many return statements (12/6) (too-many-return-statements)
+src/nlp/correction_guard.py:221:4: R0912: Too many branches (13/12) (too-many-branches)
+src/nlp/correction_guard.py:63:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module nlp.error_classifier
+src/nlp/error_classifier.py:113:0: C0303: Trailing whitespace (trailing-whitespace)
+************* Module nlp.grammar_pipeline
+src/nlp/grammar_pipeline.py:97:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module nlp.llm_corrector
+src/nlp/llm_corrector.py:136:30: C0303: Trailing whitespace (trailing-whitespace)
+src/nlp/llm_corrector.py:123:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module consolidate_nlp_results
+scripts/consolidate_nlp_results.py:15:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/consolidate_nlp_results.py:22:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/consolidate_nlp_results.py:41:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/consolidate_nlp_results.py:55:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/consolidate_nlp_results.py:99:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/consolidate_nlp_results.py:99:0: R0914: Too many local variables (17/15) (too-many-locals)
+scripts/consolidate_nlp_results.py:102:4: R0913: Too many arguments (7/5) (too-many-arguments)
+scripts/consolidate_nlp_results.py:102:4: R0917: Too many positional arguments (7/5) (too-many-positional-arguments)
+scripts/consolidate_nlp_results.py:242:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/consolidate_nlp_results.py:379:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module json_to_m2
+scripts/json_to_m2.py:73:0: C0301: Line too long (89/88) (line-too-long)
+scripts/json_to_m2.py:102:87: C0303: Trailing whitespace (trailing-whitespace)
+scripts/json_to_m2.py:106:87: C0303: Trailing whitespace (trailing-whitespace)
+scripts/json_to_m2.py:224:81: C0303: Trailing whitespace (trailing-whitespace)
+scripts/json_to_m2.py:312:26: C0303: Trailing whitespace (trailing-whitespace)
+scripts/json_to_m2.py:315:28: C0303: Trailing whitespace (trailing-whitespace)
+scripts/json_to_m2.py:412:27: C0303: Trailing whitespace (trailing-whitespace)
+scripts/json_to_m2.py:452:0: C0301: Line too long (94/88) (line-too-long)
+scripts/json_to_m2.py:486:0: C0304: Final newline missing (missing-final-newline)
+scripts/json_to_m2.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+scripts/json_to_m2.py:11:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:11:0: R0914: Too many local variables (26/15) (too-many-locals)
+scripts/json_to_m2.py:86:20: W0622: Redefining built-in 'id' (redefined-builtin)
+scripts/json_to_m2.py:46:13: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
+scripts/json_to_m2.py:50:9: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
+scripts/json_to_m2.py:62:44: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:69:38: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:52:8: R1702: Too many nested blocks (7/5) (too-many-nested-blocks)
+scripts/json_to_m2.py:11:0: R0912: Too many branches (17/12) (too-many-branches)
+scripts/json_to_m2.py:46:13: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+scripts/json_to_m2.py:132:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:185:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:198:19: C0121: Comparison 'edit[2] == None' should be 'edit[2] is None' (singleton-comparison)
+scripts/json_to_m2.py:198:36: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:203:39: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:223:23: R0916: Too many boolean expressions in if statement (6/5) (too-many-boolean-expressions)
+scripts/json_to_m2.py:227:28: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:237:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:270:31: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:274:33: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:275:31: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:283:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:318:8: W0622: Redefining built-in 'id' (redefined-builtin)
+scripts/json_to_m2.py:291:11: C0121: Comparison 'edit[3] == None' should be 'edit[3] is None' (singleton-comparison)
+scripts/json_to_m2.py:291:28: C0321: More than one statement on a single line (multiple-statements)
+scripts/json_to_m2.py:324:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:337:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:341:8: R1705: Unnecessary "elif" after "return", replace only that "elif" with "if" (no-else-return)
+scripts/json_to_m2.py:337:0: R0911: Too many return statements (7/6) (too-many-return-statements)
+scripts/json_to_m2.py:337:0: R0912: Too many branches (14/12) (too-many-branches)
+scripts/json_to_m2.py:385:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:385:0: R0914: Too many local variables (16/15) (too-many-locals)
+scripts/json_to_m2.py:417:19: R1716: Simplify chained comparison between the operands: orig_sent.start <= edit[0] < orig_sent.end < edit[1] (chained-comparison)
+scripts/json_to_m2.py:464:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:481:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/json_to_m2.py:481:14: W0622: Redefining built-in 'id' (redefined-builtin)
+scripts/json_to_m2.py:3:0: C0411: standard import "json" should be placed before third party import "errant" (wrong-import-order)
+scripts/json_to_m2.py:4:0: C0411: standard import "re" should be placed before third party import "errant" (wrong-import-order)
+scripts/json_to_m2.py:6:0: C0411: standard import "bisect.bisect" should be placed before third party imports "errant", "spacy" (wrong-import-order)
+scripts/json_to_m2.py:7:0: C0411: standard import "operator.itemgetter" should be placed before third party imports "errant", "spacy" (wrong-import-order)
+scripts/json_to_m2.py:8:0: C0411: standard import "string.punctuation" should be placed before third party imports "errant", "spacy" (wrong-import-order)
+************* Module prepare_dataset
+scripts/prepare_dataset.py:150:0: R0914: Too many local variables (25/15) (too-many-locals)
+scripts/prepare_dataset.py:335:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module report_integrated_evaluation
+scripts/report_integrated_evaluation.py:15:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module run_error_classification
+scripts/run_error_classification.py:19:0: E0401: Unable to import 'src.nlp.error_classifier' (import-error)
+scripts/run_error_classification.py:19:0: C0413: Import "from src.nlp.error_classifier import classify_errors" should be placed at the top of the module (wrong-import-position)
+scripts/run_error_classification.py:68:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_error_classification.py:68:0: R0914: Too many local variables (19/15) (too-many-locals)
+************* Module run_guard_evaluation
+scripts/run_guard_evaluation.py:19:0: E0401: Unable to import 'src.nlp.correction_guard' (import-error)
+scripts/run_guard_evaluation.py:19:0: C0413: Import "from src.nlp.correction_guard import CorrectionGuard" should be placed at the top of the module (wrong-import-position)
+scripts/run_guard_evaluation.py:174:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_guard_evaluation.py:174:0: R0914: Too many local variables (25/15) (too-many-locals)
+************* Module run_integrated_evaluation
+scripts/run_integrated_evaluation.py:24:0: E0401: Unable to import 'scripts.run_t5_baseline' (import-error)
+scripts/run_integrated_evaluation.py:24:0: C0413: Import "from scripts.run_t5_baseline import TEST_CASES as BASELINE_CASES" should be placed at the top of the module (wrong-import-position)
+scripts/run_integrated_evaluation.py:26:0: E0401: Unable to import 'src.nlp.correction_engine' (import-error)
+scripts/run_integrated_evaluation.py:26:0: C0413: Import "from src.nlp.correction_engine import GrammarCorrectionEngine" should be placed at the top of the module (wrong-import-position)
+scripts/run_integrated_evaluation.py:27:0: E0401: Unable to import 'src.nlp.grammar_pipeline' (import-error)
+scripts/run_integrated_evaluation.py:27:0: C0413: Import "from src.nlp.grammar_pipeline import GrammarCorrectionPipeline" should be placed at the top of the module (wrong-import-position)
+scripts/run_integrated_evaluation.py:131:4: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_integrated_evaluation.py:135:4: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_integrated_evaluation.py:209:0: R0914: Too many local variables (28/15) (too-many-locals)
+scripts/run_integrated_evaluation.py:209:0: R0915: Too many statements (53/50) (too-many-statements)
+scripts/run_integrated_evaluation.py:732:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module run_llm_baseline
+scripts/run_llm_baseline.py:62:0: C0303: Trailing whitespace (trailing-whitespace)
+scripts/run_llm_baseline.py:14:0: E0401: Unable to import 'src.nlp.llm_corrector' (import-error)
+scripts/run_llm_baseline.py:14:0: C0413: Import "from src.nlp.llm_corrector import LLMCorrector, DEFAULT_MODEL, ALLOWED_MODELS" should be placed at the top of the module (wrong-import-position)
+scripts/run_llm_baseline.py:20:0: E0401: Unable to import 'scripts.run_t5_baseline' (import-error)
+scripts/run_llm_baseline.py:20:0: C0413: Import "from scripts.run_t5_baseline import run_baseline, generate_summary, save_results" should be placed at the top of the module (wrong-import-position)
+scripts/run_llm_baseline.py:27:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module run_nlp_tests
+scripts/run_nlp_tests.py:239:0: C0303: Trailing whitespace (trailing-whitespace)
+scripts/run_nlp_tests.py:89:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_nlp_tests.py:89:0: R0914: Too many local variables (19/15) (too-many-locals)
+scripts/run_nlp_tests.py:138:18: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+************* Module run_pipeline_smoke_test
+scripts/run_pipeline_smoke_test.py:18:0: E0401: Unable to import 'src.nlp.grammar_pipeline' (import-error)
+scripts/run_pipeline_smoke_test.py:18:0: C0413: Import "from src.nlp.grammar_pipeline import GrammarCorrectionPipeline" should be placed at the top of the module (wrong-import-position)
+scripts/run_pipeline_smoke_test.py:58:4: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_pipeline_smoke_test.py:24:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+scripts/run_pipeline_smoke_test.py:234:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_pipeline_smoke_test.py:234:0: R0914: Too many local variables (25/15) (too-many-locals)
+scripts/run_pipeline_smoke_test.py:303:15: W0718: Catching too general exception Exception (broad-exception-caught)
+************* Module run_spelling_evaluation
+scripts/run_spelling_evaluation.py:19:0: E0401: Unable to import 'src.nlp.spell_checker' (import-error)
+scripts/run_spelling_evaluation.py:19:0: C0413: Import "from src.nlp.spell_checker import SpellChecker" should be placed at the top of the module (wrong-import-position)
+scripts/run_spelling_evaluation.py:139:0: C0116: Missing function or method docstring (missing-function-docstring)
+scripts/run_spelling_evaluation.py:139:0: R0914: Too many local variables (23/15) (too-many-locals)
+************* Module run_t5_baseline
+scripts/run_t5_baseline.py:151:0: C0301: Line too long (123/88) (line-too-long)
+scripts/run_t5_baseline.py:23:0: E0401: Unable to import 'src.nlp.correction_engine' (import-error)
+scripts/run_t5_baseline.py:23:0: C0413: Import "from src.nlp.correction_engine import GrammarCorrectionEngine" should be placed at the top of the module (wrong-import-position)
+scripts/run_t5_baseline.py:82:0: R0914: Too many local variables (16/15) (too-many-locals)
+scripts/run_t5_baseline.py:151:0: R0913: Too many arguments (6/5) (too-many-arguments)
+scripts/run_t5_baseline.py:151:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
+scripts/run_t5_baseline.py:267:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module test_nlp_engine
+tests/test_nlp_engine.py:1:0: C0302: Too many lines in module (1237/1000) (too-many-lines)
+tests/test_nlp_engine.py:8:0: E0401: Unable to import 'src.nlp' (import-error)
+tests/test_nlp_engine.py:9:0: E0401: Unable to import 'src.nlp' (import-error)
+tests/test_nlp_engine.py:10:0: E0401: Unable to import 'src.nlp.correction_guard' (import-error)
+tests/test_nlp_engine.py:11:0: E0401: Unable to import 'src.nlp.error_classifier' (import-error)
+tests/test_nlp_engine.py:17:0: E0401: Unable to import 'src.nlp.grammar_pipeline' (import-error)
+tests/test_nlp_engine.py:21:0: E0401: Unable to import 'src.nlp.preprocessing' (import-error)
+tests/test_nlp_engine.py:25:0: E0401: Unable to import 'src.nlp.spell_checker' (import-error)
+tests/test_nlp_engine.py:44:0: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:83:0: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:83:18: W0621: Redefining name 'dictionary_path' from outer scope (line 49) (redefined-outer-name)
+tests/test_nlp_engine.py:96:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:87:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+tests/test_nlp_engine.py:106:0: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:126:0: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:126:13: W0621: Redefining name 'mock_engine' from outer scope (line 106) (redefined-outer-name)
+tests/test_nlp_engine.py:138:0: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:158:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:165:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:169:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:169:35: W0621: Redefining name 'annotator' from outer scope (line 38) (redefined-outer-name)
+tests/test_nlp_engine.py:175:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:175:38: W0621: Redefining name 'annotator' from outer scope (line 38) (redefined-outer-name)
+tests/test_nlp_engine.py:184:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:184:39: W0621: Redefining name 'annotator' from outer scope (line 38) (redefined-outer-name)
+tests/test_nlp_engine.py:194:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:194:40: W0621: Redefining name 'annotator' from outer scope (line 38) (redefined-outer-name)
+tests/test_nlp_engine.py:206:0: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:225:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:237:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:275:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:301:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:315:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:333:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:353:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:367:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:375:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:384:0: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:386:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:386:38: W0621: Redefining name 'dictionary_path' from outer scope (line 49) (redefined-outer-name)
+tests/test_nlp_engine.py:393:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:393:36: W0621: Redefining name 'dictionary_path' from outer scope (line 49) (redefined-outer-name)
+tests/test_nlp_engine.py:399:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:405:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:416:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:439:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:441:8: W0621: Redefining name 'spell_checker' from outer scope (line 83) (redefined-outer-name)
+tests/test_nlp_engine.py:467:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:467:35: W0621: Redefining name 'spell_checker' from outer scope (line 83) (redefined-outer-name)
+tests/test_nlp_engine.py:472:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:472:42: W0621: Redefining name 'dictionary_path' from outer scope (line 49) (redefined-outer-name)
+tests/test_nlp_engine.py:480:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:480:40: W0621: Redefining name 'spell_checker' from outer scope (line 83) (redefined-outer-name)
+tests/test_nlp_engine.py:497:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:497:39: W0621: Redefining name 'spell_checker' from outer scope (line 83) (redefined-outer-name)
+tests/test_nlp_engine.py:510:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:510:35: W0621: Redefining name 'spell_checker' from outer scope (line 83) (redefined-outer-name)
+tests/test_nlp_engine.py:516:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:516:36: W0621: Redefining name 'spell_checker' from outer scope (line 83) (redefined-outer-name)
+tests/test_nlp_engine.py:522:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:524:8: W0621: Redefining name 'spell_checker' from outer scope (line 83) (redefined-outer-name)
+tests/test_nlp_engine.py:538:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:540:8: W0621: Redefining name 'dictionary_path' from outer scope (line 49) (redefined-outer-name)
+tests/test_nlp_engine.py:555:0: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:602:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:604:8: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:671:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:673:8: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:713:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:715:8: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:725:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:725:37: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:739:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:752:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:754:8: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:768:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:768:50: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:776:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:776:43: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:791:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:791:43: W0621: Redefining name 'guard' from outer scope (line 44) (redefined-outer-name)
+tests/test_nlp_engine.py:805:0: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:836:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:852:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:867:0: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:869:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:869:35: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:889:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:889:38: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:908:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:908:35: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:921:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:921:39: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:942:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:942:41: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:956:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:956:34: W0621: Redefining name 'mock_engine' from outer scope (line 106) (redefined-outer-name)
+tests/test_nlp_engine.py:975:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:975:43: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:986:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:986:38: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:998:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:998:37: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1035:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1035:45: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1053:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1055:8: W0621: Redefining name 'dictionary_path' from outer scope (line 49) (redefined-outer-name)
+tests/test_nlp_engine.py:1080:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1080:48: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1091:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1093:8: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1094:8: W0621: Redefining name 'mock_engine' from outer scope (line 106) (redefined-outer-name)
+tests/test_nlp_engine.py:1107:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1107:31: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1115:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1115:33: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1119:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1124:8: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1141:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1146:8: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1154:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1160:8: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1155:8: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:1157:12: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1155:8: R0903: Too few public methods (1/2) (too-few-public-methods)
+tests/test_nlp_engine.py:1176:0: C0115: Missing class docstring (missing-class-docstring)
+tests/test_nlp_engine.py:1178:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1181:8: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1197:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1200:0: W0613: Unused argument 'args' (unused-argument)
+tests/test_nlp_engine.py:1200:0: W0613: Unused argument 'kwargs' (unused-argument)
+tests/test_nlp_engine.py:1222:4: C0116: Missing function or method docstring (missing-function-docstring)
+tests/test_nlp_engine.py:1225:8: W0621: Redefining name 'pipeline' from outer scope (line 126) (redefined-outer-name)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_integrated_evaluation:[146:162]
+==run_pipeline_smoke_test:[181:197]
+    offsets_valid = all(
+        0 <= error["start"] <= error["end"]
+        <= len(result["original"])
+        and result["original"][
+            error["start"]:error["end"]
+        ] == error["incorrect"]
+        for result in response["results"]
+        for error in result["errors"]
+    )
+
+    explanations_valid = all(
+        bool(error["explanation"].strip())
+        for result in response["results"]
+        for error in result["errors"]
+    )
+ (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 3 files
+==run_integrated_evaluation:[687:700]
+==run_pipeline_smoke_test:[369:382]
+==run_spelling_evaluation:[251:264]
+    )
+
+    with csv_path.open(
+        "w", encoding="utf-8", newline=""
+    ) as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=list(results[0].keys()),
+        )
+
+        writer.writeheader()
+        writer.writerows(results)
+ (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 5 files
+==run_error_classification:[154:164]
+==run_guard_evaluation:[314:325]
+==run_integrated_evaluation:[689:700]
+==run_pipeline_smoke_test:[371:382]
+==run_spelling_evaluation:[253:264]
+    with csv_path.open(
+        "w", encoding="utf-8", newline=""
+    ) as file:
+        writer = csv.DictWriter(
+            file,
+            fieldnames=list(results[0].keys()),
+        )
+
+        writer.writeheader()
+        writer.writerows(results)
+ (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 3 files
+==run_error_classification:[13:27]
+==run_guard_evaluation:[13:29]
+==run_t5_baseline:[17:31]
+ROOT = Path(__file__).resolve().parents[1]
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.nlp.error_classifier import classify_errors
+
+
+OUTPUT_DIR = ROOT / "results" / "nlp"
+
+TEST_CASES = [
+    (
+        "She go to college every day.",
+        "She goes to college every day.", (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_integrated_evaluation:[709:718]
+==run_pipeline_smoke_test:[393:402]
+        )
+
+    with responses_path.open(
+        "w", encoding="utf-8"
+    ) as file:
+        json.dump(
+            detailed_responses,
+            file,
+            indent=4, (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_guard_evaluation:[274:281]
+==run_spelling_evaluation:[231:238]
+        },
+        "total_test_cases": len(results),
+        "passed": passed_count,
+        "failed": len(results) - passed_count,
+        "test_pass_rate": round(
+            passed_count / len(results), 4
+        ), (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_integrated_evaluation:[566:573]
+==run_nlp_tests:[161:168]
+        "timestamp_utc": datetime.now(
+            timezone.utc
+        ).isoformat(),
+        "environment": {
+            "platform": platform.platform(),
+            "architecture": platform.machine(),
+            "python_version": platform.python_version(), (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 3 files
+==run_error_classification:[139:145]
+==run_guard_evaluation:[275:281]
+==run_spelling_evaluation:[232:238]
+        "total_test_cases": len(results),
+        "passed": passed_count,
+        "failed": len(results) - passed_count,
+        "test_pass_rate": round(
+            passed_count / len(results), 4
+        ), (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 3 files
+==run_error_classification:[170:179]
+==run_guard_evaluation:[333:342]
+==run_spelling_evaluation:[272:281]
+    print(json.dumps(summary, indent=4))
+
+    print("\nResults saved:")
+    print(csv_path)
+    print(json_path)
+
+
+if __name__ == "__main__":
+    main() (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_integrated_evaluation:[702:708]
+==run_nlp_tests:[263:269]
+    ) as file:
+        json.dump(
+            summary,
+            file,
+            indent=4,
+            ensure_ascii=False, (duplicate-code)
+tests/test_nlp_engine.py:1:0: R0801: Similar lines in 2 files
+==run_pipeline_smoke_test:[29:38]
+==test_nlp_engine:[107:116]
+        "She go to college every day.":
+            "She goes to college every day.",
+
+        "They was playing cricket.":
+            "They were playing cricket.",
+
+        "He bought an university book.":
+            "He bought a university book.",
+ (duplicate-code)
+
+----------------------------------------------------------------------
+Your code has been rated at 8.10/10 -- below fail-under threshold (10)
+

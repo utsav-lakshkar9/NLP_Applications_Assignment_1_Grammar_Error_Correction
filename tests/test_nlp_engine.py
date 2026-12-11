@@ -1,12 +1,10 @@
-
 """Unit and integration tests for the NLP correction engine."""
 
 import json
 
 import pytest
 
-from src.nlp import correct_text
-from src.nlp import grammar_pipeline
+from src.nlp import correct_text, grammar_pipeline
 from src.nlp.correction_guard import CorrectionGuard
 from src.nlp.error_classifier import (
     classify_errors,
@@ -28,7 +26,6 @@ from src.nlp.spell_checker import (
     load_dictionary,
 )
 
-
 # ============================================================
 # Shared fixtures
 # ============================================================
@@ -42,6 +39,7 @@ def annotator():
 
 @pytest.fixture
 def guard():
+    """Provide a correction guard fixture."""
     return CorrectionGuard()
 
 
@@ -63,11 +61,7 @@ def dictionary_path(tmp_path):
         "report": 50,
     }
 
-    words = [
-        word
-        for word, frequency in frequencies.items()
-        for _ in range(frequency)
-    ]
+    words = [word for word, frequency in frequencies.items() for _ in range(frequency)]
 
     path = tmp_path / "dictionary.txt"
 
@@ -81,6 +75,7 @@ def dictionary_path(tmp_path):
 
 @pytest.fixture
 def spell_checker(dictionary_path):
+    """Provide a spelling checker using the test dictionary."""
     return SpellChecker(dictionary_path)
 
 
@@ -94,6 +89,7 @@ class MockCorrectionEngine:
         self.calls = []
 
     def correct_sentence(self, sentence):
+        """Record the input and return its configured correction or original text."""
         self.calls.append(sentence)
 
         return self.corrections.get(
@@ -104,26 +100,21 @@ class MockCorrectionEngine:
 
 @pytest.fixture
 def mock_engine():
-    return MockCorrectionEngine({
-        "She go to college every day.":
-            "She goes to college every day.",
-
-        "They was playing cricket.":
-            "They were playing cricket.",
-
-        "He bought an university book.":
-            "He bought a university book.",
-
-        "The cost is 500 rupees.":
-            "The cost is 600 rupees.",
-
-        "She does not like cricket.":
-            "She likes cricket.",
-    })
+    """Provide deterministic correction candidates for regression tests."""
+    return MockCorrectionEngine(
+        {
+            "She go to college every day.": "She goes to college every day.",
+            "They was playing cricket.": "They were playing cricket.",
+            "He bought an university book.": "He bought a university book.",
+            "The cost is 500 rupees.": "The cost is 600 rupees.",
+            "She does not like cricket.": "She likes cricket.",
+        }
+    )
 
 
 @pytest.fixture
 def pipeline(mock_engine):
+    """Provide a guarded pipeline backed by the mock engine."""
     return GrammarCorrectionPipeline(
         engine=mock_engine,
         enable_guard=True,
@@ -136,6 +127,7 @@ def pipeline(mock_engine):
 
 
 class TestPreprocessing:
+    """Test text normalization and sentence segmentation."""
 
     @pytest.mark.parametrize(
         "original, expected",
@@ -156,6 +148,7 @@ class TestPreprocessing:
         ],
     )
     def test_preprocess_text(self, original, expected):
+        """Verify preprocess text."""
         assert preprocess_text(original) == expected
 
     @pytest.mark.parametrize(
@@ -163,16 +156,19 @@ class TestPreprocessing:
         [None, 123, [], {}, True],
     )
     def test_invalid_input(self, value):
+        """Verify invalid input."""
         with pytest.raises(TypeError):
             preprocess_text(value)
 
     def test_single_sentence(self, annotator):
+        """Verify single sentence."""
         assert split_sentences(
             "She goes to college.",
             annotator.nlp,
         ) == ["She goes to college."]
 
     def test_multiple_sentences(self, annotator):
+        """Verify multiple sentences."""
         assert split_sentences(
             "She goes to college. He plays cricket.",
             annotator.nlp,
@@ -182,6 +178,7 @@ class TestPreprocessing:
         ]
 
     def test_multiline_sentences(self, annotator):
+        """Verify multiline sentences."""
         assert split_sentences(
             "She goes to college.\nHe plays cricket.",
             annotator.nlp,
@@ -192,10 +189,14 @@ class TestPreprocessing:
 
     @pytest.mark.parametrize("text", ["", "   "])
     def test_empty_sentence_split(self, annotator, text):
-        assert split_sentences(
-            text,
-            annotator.nlp,
-        ) == []
+        """Verify empty sentence split."""
+        assert (
+            split_sentences(
+                text,
+                annotator.nlp,
+            )
+            == []
+        )
 
 
 # ============================================================
@@ -204,6 +205,7 @@ class TestPreprocessing:
 
 
 class TestErrorClassifier:
+    """Test ERRANT category mapping, edit classification and offsets."""
 
     @pytest.mark.parametrize(
         "label, expected",
@@ -223,6 +225,7 @@ class TestErrorClassifier:
         ],
     )
     def test_category_mapping(self, label, expected):
+        """Verify category mapping."""
         assert get_error_category(label) == expected
 
     @pytest.mark.parametrize(
@@ -235,6 +238,7 @@ class TestErrorClassifier:
         ],
     )
     def test_edit_type_mapping(self, label, expected):
+        """Verify edit type mapping."""
         assert get_edit_type(label) == expected
 
     @pytest.mark.parametrize(
@@ -278,27 +282,20 @@ class TestErrorClassifier:
         corrected,
         expected_category,
     ):
+        """Verify actual classification."""
         errors = classify_errors(original, corrected)
 
         assert errors
 
-        assert expected_category in {
-            error["category"]
-            for error in errors
-        }
+        assert expected_category in {error["category"] for error in errors}
 
         for error in errors:
-            assert (
-                0 <= error["start"]
-                <= error["end"]
-                <= len(original)
-            )
+            assert 0 <= error["start"] <= error["end"] <= len(original)
 
-            assert original[
-                error["start"]:error["end"]
-            ] == error["incorrect"]
+            assert original[error["start"] : error["end"]] == error["incorrect"]
 
     def test_replacement_offsets(self):
+        """Verify replacement offsets."""
         errors = classify_errors(
             "She go to college.",
             "She goes to college.",
@@ -313,6 +310,7 @@ class TestErrorClassifier:
         assert error["edit_type"] == "Replacement"
 
     def test_insertion_offsets(self):
+        """Verify insertion offsets."""
         original = "She bought book."
 
         errors = classify_errors(
@@ -320,10 +318,7 @@ class TestErrorClassifier:
             "She bought a book.",
         )
 
-        insertion = next(
-            error for error in errors
-            if error["edit_type"] == "Insertion"
-        )
+        insertion = next(error for error in errors if error["edit_type"] == "Insertion")
 
         assert insertion["incorrect"] == ""
         assert insertion["replacement"] == "a"
@@ -331,6 +326,7 @@ class TestErrorClassifier:
         assert insertion["start"] == original.index("book")
 
     def test_deletion_offsets(self):
+        """Verify deletion offsets."""
         original = "She discussed about the proposal."
 
         errors = classify_errors(
@@ -338,19 +334,15 @@ class TestErrorClassifier:
             "She discussed the proposal.",
         )
 
-        deletion = next(
-            error for error in errors
-            if error["edit_type"] == "Deletion"
-        )
+        deletion = next(error for error in errors if error["edit_type"] == "Deletion")
 
         assert deletion["incorrect"] == "about"
         assert deletion["replacement"] == ""
 
-        assert original[
-            deletion["start"]:deletion["end"]
-        ] == "about"
+        assert original[deletion["start"] : deletion["end"]] == "about"
 
     def test_unchanged_sentence(self):
+        """Verify unchanged sentence."""
         sentence = "The students completed their assignments."
 
         assert classify_errors(sentence, sentence) == []
@@ -369,10 +361,12 @@ class TestErrorClassifier:
         original,
         corrected,
     ):
+        """Verify invalid classification input."""
         with pytest.raises(TypeError):
             classify_errors(original, corrected)
 
     def test_annotator_cache(self):
+        """Verify annotator cache."""
         assert get_annotator() is get_annotator()
 
 
@@ -382,8 +376,10 @@ class TestErrorClassifier:
 
 
 class TestSpellChecker:
+    """Test dictionary lookup, candidate generation and spelling safeguards."""
 
     def test_dictionary_loading(self, dictionary_path):
+        """Verify dictionary loading."""
         dictionary = load_dictionary(dictionary_path)
 
         assert dictionary["receive"] == 100
@@ -391,18 +387,16 @@ class TestSpellChecker:
         assert dictionary["look"] == 90
 
     def test_dictionary_cache(self, dictionary_path):
-        assert (
-            load_dictionary(dictionary_path)
-            is load_dictionary(dictionary_path)
-        )
+        """Verify dictionary cache."""
+        assert load_dictionary(dictionary_path) is load_dictionary(dictionary_path)
 
     def test_missing_dictionary(self, tmp_path):
+        """Verify missing dictionary."""
         with pytest.raises(FileNotFoundError):
-            load_dictionary(
-                str(tmp_path / "missing.txt")
-            )
+            load_dictionary(str(tmp_path / "missing.txt"))
 
     def test_empty_dictionary(self, tmp_path):
+        """Verify empty dictionary."""
         path = tmp_path / "empty.txt"
 
         path.write_text(
@@ -414,6 +408,7 @@ class TestSpellChecker:
             load_dictionary(str(path))
 
     def test_edit_distance_candidates(self):
+        """Verify edit distance candidates."""
         candidates = edit_distance_1("book")
 
         assert "bok" in candidates
@@ -442,10 +437,8 @@ class TestSpellChecker:
         original,
         expected,
     ):
-        assert (
-            spell_checker.suggest_word(original)
-            == expected
-        )
+        """Verify spelling candidates."""
+        assert spell_checker.suggest_word(original) == expected
 
     @pytest.mark.parametrize(
         "word",
@@ -465,11 +458,13 @@ class TestSpellChecker:
         ],
     )
     def test_protected_words(self, spell_checker, word):
+        """Verify protected words."""
         assert spell_checker.is_protected(word)
 
         assert spell_checker.suggest_word(word) == word
 
     def test_custom_protected_terms(self, dictionary_path):
+        """Verify custom protected terms."""
         checker = SpellChecker(
             dictionary_path,
             protected_terms=["recieve"],
@@ -478,23 +473,26 @@ class TestSpellChecker:
         assert checker.suggest_word("recieve") == "recieve"
 
     def test_multiple_suggestions(self, spell_checker):
+        """Verify multiple suggestions."""
         original = "Please recieve the assignmnt."
 
         suggestions = spell_checker.suggest(original)
 
         assert len(suggestions) == 2
 
-        assert [
-            suggestion["replacement"]
-            for suggestion in suggestions
-        ] == ["receive", "assignment"]
+        assert [suggestion["replacement"] for suggestion in suggestions] == [
+            "receive",
+            "assignment",
+        ]
 
         for suggestion in suggestions:
-            assert original[
-                suggestion["start"]:suggestion["end"]
-            ] == suggestion["incorrect"]
+            assert (
+                original[suggestion["start"] : suggestion["end"]]
+                == suggestion["incorrect"]
+            )
 
     def test_punctuation_offsets(self, spell_checker):
+        """Verify punctuation offsets."""
         original = 'Please "recieve" this.'
 
         suggestions = spell_checker.suggest(original)
@@ -503,20 +501,20 @@ class TestSpellChecker:
 
         suggestion = suggestions[0]
 
-        assert original[
-            suggestion["start"]:suggestion["end"]
-        ] == "recieve"
+        assert original[suggestion["start"] : suggestion["end"]] == "recieve"
 
     def test_compound_tokens(self, spell_checker):
-        assert spell_checker.suggest(
-            "recieve@example.com https://recieve.com "
-            "recieve-word recieve123"
-        ) == []
+        """Verify compound tokens."""
+        assert (
+            spell_checker.suggest(
+                "recieve@example.com https://recieve.com " "recieve-word recieve123"
+            )
+            == []
+        )
 
     def test_correct_sentence(self, spell_checker):
-        assert spell_checker.suggest(
-            "Please receive the assignment."
-        ) == []
+        """Verify correct sentence."""
+        assert spell_checker.suggest("Please receive the assignment.") == []
 
     @pytest.mark.parametrize("value", [None, 123, []])
     def test_invalid_spelling_input(
@@ -524,6 +522,7 @@ class TestSpellChecker:
         spell_checker,
         value,
     ):
+        """Verify invalid spelling input."""
         with pytest.raises(TypeError):
             spell_checker.suggest(value)
 
@@ -540,6 +539,7 @@ class TestSpellChecker:
         dictionary_path,
         parameters,
     ):
+        """Verify invalid configuration."""
         with pytest.raises(ValueError):
             SpellChecker(
                 dictionary_path,
@@ -553,6 +553,7 @@ class TestSpellChecker:
 
 
 class TestCorrectionGuard:
+    """Test correction acceptance and meaning-preservation safeguards."""
 
     @pytest.mark.parametrize(
         "original, proposed",
@@ -605,6 +606,7 @@ class TestCorrectionGuard:
         original,
         proposed,
     ):
+        """Verify acceptance of valid corrections."""
         result = guard.evaluate(original, proposed)
 
         assert result["accepted"] is True
@@ -674,6 +676,7 @@ class TestCorrectionGuard:
         original,
         proposed,
     ):
+        """Verify rejection of unsafe corrections."""
         result = guard.evaluate(original, proposed)
 
         assert result["accepted"] is False
@@ -717,12 +720,14 @@ class TestCorrectionGuard:
         proposed,
         expected_reason,
     ):
+        """Verify rejection reason."""
         result = guard.evaluate(original, proposed)
 
         assert result["accepted"] is False
         assert result["reason"] == expected_reason
 
     def test_unchanged_control(self, guard):
+        """Verify unchanged control."""
         original = "The students completed their assignments."
 
         result = guard.evaluate(original, original)
@@ -737,6 +742,7 @@ class TestCorrectionGuard:
         [0, -0.1, 1.1, 2],
     )
     def test_invalid_threshold(self, ratio):
+        """Verify invalid threshold."""
         with pytest.raises(ValueError):
             CorrectionGuard(max_edit_ratio=ratio)
 
@@ -755,17 +761,18 @@ class TestCorrectionGuard:
         original,
         proposed,
     ):
+        """Verify invalid guard input."""
         with pytest.raises(TypeError):
             guard.evaluate(original, proposed)
 
     @pytest.mark.xfail(
         reason=(
-            "Known limitation: noun-number correction may "
-            "alter intended quantity."
+            "Known limitation: noun-number correction may " "alter intended quantity."
         ),
         strict=False,
     )
     def test_preserve_ambiguous_noun_number(self, guard):
+        """Check preservation of ambiguous noun number."""
         result = guard.evaluate(
             "She is reading book.",
             "She is reading books.",
@@ -774,6 +781,7 @@ class TestCorrectionGuard:
         assert result["accepted"] is False
 
     def test_preserve_semantic_roles(self, guard):
+        """Check preservation of semantic roles."""
         result = guard.evaluate(
             "John likes Mary.",
             "Mary likes John.",
@@ -782,13 +790,11 @@ class TestCorrectionGuard:
         assert result["accepted"] is False
 
     @pytest.mark.xfail(
-        reason=(
-            "Negation counts do not guarantee "
-            "preservation of negation scope."
-        ),
+        reason=("Negation counts do not guarantee " "preservation of negation scope."),
         strict=False,
     )
     def test_preserve_negation_scope(self, guard):
+        """Check preservation of negation scope."""
         result = guard.evaluate(
             "John did not say Mary was ready.",
             "John did say Mary was not ready.",
@@ -803,6 +809,7 @@ class TestCorrectionGuard:
 
 
 class TestExplanations:
+    """Test explanations generated for classified edits."""
 
     @pytest.mark.parametrize(
         "incorrect, replacement, category, expected_action",
@@ -840,21 +847,27 @@ class TestExplanations:
         category,
         expected_action,
     ):
-        explanation = generate_explanation({
-            "incorrect": incorrect,
-            "replacement": replacement,
-            "category": category,
-        })
+        """Verify explanation operations."""
+        explanation = generate_explanation(
+            {
+                "incorrect": incorrect,
+                "replacement": replacement,
+                "category": category,
+            }
+        )
 
         assert explanation.startswith(expected_action)
         assert len(explanation) > len(expected_action)
 
     def test_unknown_category(self):
-        explanation = generate_explanation({
-            "incorrect": "word",
-            "replacement": "words",
-            "category": "Unrecognized category",
-        })
+        """Verify unknown category."""
+        explanation = generate_explanation(
+            {
+                "incorrect": "word",
+                "replacement": "words",
+                "category": "Unrecognized category",
+            }
+        )
 
         assert "grammatical adjustment" in explanation
 
@@ -865,15 +878,13 @@ class TestExplanations:
 
 
 class TestIntegratedPipeline:
+    """Test the integrated pipeline using deterministic model candidates."""
 
     def test_single_sentence(self, pipeline):
-        response = pipeline.correct_text(
-            "She go to college every day."
-        )
+        """Verify single sentence."""
+        response = pipeline.correct_text("She go to college every day.")
 
-        assert response["corrected_text"] == (
-            "She goes to college every day."
-        )
+        assert response["corrected_text"] == ("She goes to college every day.")
 
         assert response["summary"]["total_sentences"] == 1
         assert response["summary"]["corrected_sentences"] == 1
@@ -887,25 +898,22 @@ class TestIntegratedPipeline:
         assert result["guard"]["accepted"] is True
 
     def test_multiple_sentences(self, pipeline):
+        """Verify multiple sentences."""
         response = pipeline.correct_text(
-            "She go to college every day. "
-            "They was playing cricket."
+            "She go to college every day. " "They was playing cricket."
         )
 
         assert response["corrected_text"] == (
-            "She goes to college every day. "
-            "They were playing cricket."
+            "She goes to college every day. " "They were playing cricket."
         )
 
         assert response["summary"]["total_sentences"] == 2
         assert response["summary"]["corrected_sentences"] == 2
 
-        assert [
-            result["sentence_id"]
-            for result in response["results"]
-        ] == [1, 2]
+        assert [result["sentence_id"] for result in response["results"]] == [1, 2]
 
     def test_correct_control(self, pipeline):
+        """Verify correct control."""
         sentence = "The students completed their assignments."
 
         response = pipeline.correct_text(sentence)
@@ -919,53 +927,44 @@ class TestIntegratedPipeline:
         assert result["status"] == "no_correction_suggested"
 
     def test_rejected_correction(self, pipeline):
-        response = pipeline.correct_text(
-            "The cost is 500 rupees."
-        )
+        """Verify rejected correction."""
+        response = pipeline.correct_text("The cost is 500 rupees.")
 
         result = response["results"][0]
 
-        assert response["corrected_text"] == (
-            "The cost is 500 rupees."
-        )
+        assert response["corrected_text"] == ("The cost is 500 rupees.")
 
         assert result["status"] == "correction_rejected"
         assert result["guard"]["accepted"] is False
 
-        assert result["guard"]["proposed_correction"] == (
-            "The cost is 600 rupees."
-        )
+        assert result["guard"]["proposed_correction"] == ("The cost is 600 rupees.")
 
         assert response["summary"]["rejected_corrections"] == 1
         assert response["summary"]["total_errors"] == 0
 
     def test_mixed_guard_decisions(self, pipeline):
+        """Verify mixed guard decisions."""
         response = pipeline.correct_text(
-            "She go to college every day. "
-            "The cost is 500 rupees."
+            "She go to college every day. " "The cost is 500 rupees."
         )
 
         assert response["corrected_text"] == (
-            "She goes to college every day. "
-            "The cost is 500 rupees."
+            "She goes to college every day. " "The cost is 500 rupees."
         )
 
         assert response["summary"]["corrected_sentences"] == 1
         assert response["summary"]["rejected_corrections"] == 1
 
     def test_guard_disabled(self, mock_engine):
+        """Verify guard disabled."""
         unguarded = GrammarCorrectionPipeline(
             engine=mock_engine,
             enable_guard=False,
         )
 
-        response = unguarded.correct_text(
-            "The cost is 500 rupees."
-        )
+        response = unguarded.correct_text("The cost is 500 rupees.")
 
-        assert response["corrected_text"] == (
-            "The cost is 600 rupees."
-        )
+        assert response["corrected_text"] == ("The cost is 600 rupees.")
 
         result = response["results"][0]
 
@@ -973,20 +972,18 @@ class TestIntegratedPipeline:
         assert result["guard"]["reason"] == "guard_disabled"
 
     def test_whitespace_preservation(self, pipeline):
+        """Verify whitespace preservation."""
         original = "  She go to college every day.  "
 
         response = pipeline.correct_text(original)
 
         assert response["original_text"] == original
 
-        assert response["normalized_text"] == (
-            "She go to college every day."
-        )
+        assert response["normalized_text"] == ("She go to college every day.")
 
     def test_json_serialization(self, pipeline):
-        response = pipeline.correct_text(
-            "She go to college every day."
-        )
+        """Verify json serialization."""
+        response = pipeline.correct_text("She go to college every day.")
 
         serialized = json.dumps(
             response,
@@ -996,9 +993,8 @@ class TestIntegratedPipeline:
         assert json.loads(serialized) == response
 
     def test_response_contract(self, pipeline):
-        response = pipeline.correct_text(
-            "She go to college every day."
-        )
+        """Verify response contract."""
+        response = pipeline.correct_text("She go to college every day.")
 
         expected_keys = {
             "original_text",
@@ -1028,25 +1024,22 @@ class TestIntegratedPipeline:
             "guard",
         }
 
-        assert expected_result_keys <= (
-            response["results"][0].keys()
-        )
+        assert expected_result_keys <= (response["results"][0].keys())
 
     def test_sentence_relative_offsets(self, pipeline):
+        """Verify sentence relative offsets."""
         response = pipeline.correct_text(
-            "She go to college every day. "
-            "They was playing cricket."
+            "She go to college every day. " "They was playing cricket."
         )
 
-        assert response["offset_reference"] == (
-            "sentence_original"
-        )
+        assert response["offset_reference"] == ("sentence_original")
 
         for result in response["results"]:
             for error in result["errors"]:
-                assert result["original"][
-                    error["start"]:error["end"]
-                ] == error["incorrect"]
+                assert (
+                    result["original"][error["start"] : error["end"]]
+                    == error["incorrect"]
+                )
 
                 assert error["explanation"].strip()
 
@@ -1054,6 +1047,7 @@ class TestIntegratedPipeline:
         self,
         dictionary_path,
     ):
+        """Verify optional spelling integration."""
         engine = MockCorrectionEngine()
 
         spelling_pipeline = GrammarCorrectionPipeline(
@@ -1067,9 +1061,7 @@ class TestIntegratedPipeline:
 
         assert response["configuration"]["spelling_enabled"]
 
-        suggestions = response["results"][0][
-            "spelling_suggestions"
-        ]
+        suggestions = response["results"][0]["spelling_suggestions"]
 
         assert len(suggestions) == 1
         assert suggestions[0]["replacement"] == "receive"
@@ -1078,24 +1070,21 @@ class TestIntegratedPipeline:
         assert response["corrected_text"] == original
 
     def test_spelling_disabled_by_default(self, pipeline):
-        response = pipeline.correct_text(
-            "She go to college every day."
-        )
+        """Verify spelling disabled by default."""
+        response = pipeline.correct_text("She go to college every day.")
 
         assert not response["configuration"]["spelling_enabled"]
 
-        assert response["results"][0][
-            "spelling_suggestions"
-        ] == []
+        assert response["results"][0]["spelling_suggestions"] == []
 
     def test_one_model_call_per_sentence(
         self,
         pipeline,
         mock_engine,
     ):
+        """Verify one model call per sentence."""
         pipeline.correct_text(
-            "She go to college every day. "
-            "They was playing cricket."
+            "She go to college every day. " "They was playing cricket."
         )
 
         assert mock_engine.calls == [
@@ -1105,6 +1094,7 @@ class TestIntegratedPipeline:
 
     @pytest.mark.parametrize("value", ["", "   ", "\n\t"])
     def test_empty_input(self, pipeline, value):
+        """Verify empty input."""
         with pytest.raises(ValueError):
             pipeline.correct_text(value)
 
@@ -1113,35 +1103,36 @@ class TestIntegratedPipeline:
         [None, 123, [], {}, True],
     )
     def test_invalid_input(self, pipeline, value):
+        """Verify invalid input."""
         with pytest.raises(TypeError):
             pipeline.correct_text(value)
 
     def test_empty_candidate_guarded(self):
-        engine = MockCorrectionEngine({
-            "She go to college.": "",
-        })
+        """Verify empty candidate guarded."""
+        engine = MockCorrectionEngine(
+            {
+                "She go to college.": "",
+            }
+        )
 
         pipeline = GrammarCorrectionPipeline(
             engine=engine,
             enable_guard=True,
         )
 
-        response = pipeline.correct_text(
-            "She go to college."
-        )
+        response = pipeline.correct_text("She go to college.")
 
-        assert response["corrected_text"] == (
-            "She go to college."
-        )
+        assert response["corrected_text"] == ("She go to college.")
 
-        assert response["results"][0]["guard"]["reason"] == (
-            "empty_output"
-        )
+        assert response["results"][0]["guard"]["reason"] == ("empty_output")
 
     def test_empty_candidate_unguarded(self):
-        engine = MockCorrectionEngine({
-            "She go to college.": "",
-        })
+        """Verify empty candidate unguarded."""
+        engine = MockCorrectionEngine(
+            {
+                "She go to college.": "",
+            }
+        )
 
         pipeline = GrammarCorrectionPipeline(
             engine=engine,
@@ -1152,9 +1143,13 @@ class TestIntegratedPipeline:
             pipeline.correct_text("She go to college.")
 
     def test_model_exception_propagation(self):
+        """Verify model exception propagation."""
+
         class FailingEngine:
+            """Simulate a model inference failure."""
 
             def correct_sentence(self, sentence):
+                """Raise a simulated model inference failure."""
                 raise RuntimeError("Model inference failed.")
 
         pipeline = GrammarCorrectionPipeline(
@@ -1174,30 +1169,30 @@ class TestIntegratedPipeline:
 
 
 class TestPublicInterface:
+    """Test public correction delegation and pipeline caching."""
 
     def test_public_interface_delegation(
         self,
         monkeypatch,
         pipeline,
     ):
+        """Verify public interface delegation."""
         monkeypatch.setattr(
             grammar_pipeline,
             "get_pipeline",
             lambda: pipeline,
         )
 
-        response = correct_text(
-            "She go to college every day."
-        )
+        response = correct_text("She go to college every day.")
 
-        assert response["corrected_text"] == (
-            "She goes to college every day."
-        )
+        assert response["corrected_text"] == ("She goes to college every day.")
 
     def test_pipeline_cache(self, monkeypatch):
+        """Verify pipeline cache."""
         calls = []
 
-        def mock_factory(*args, **kwargs):
+        def mock_factory(*_args, **_kwargs):
+            """Record model construction and return a mock engine."""
             calls.append(1)
             return MockCorrectionEngine()
 
@@ -1224,6 +1219,7 @@ class TestPublicInterface:
         monkeypatch,
         pipeline,
     ):
+        """Verify public interface invalid input."""
         monkeypatch.setattr(
             grammar_pipeline,
             "get_pipeline",

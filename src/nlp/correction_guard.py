@@ -1,49 +1,50 @@
-
 """Meaning preservation and overcorrection safeguards."""
 
 import re
-
 from collections import Counter
 from difflib import SequenceMatcher
 
 from .error_classifier import get_annotator
 from .spell_checker import PROTECTED_TERMS
 
-
-NEGATION_TERMS = frozenset({
-    "not",
-    "n't",
-    "never",
-    "no",
-    "neither",
-    "nor",
-    "nothing",
-    "nobody",
-    "nowhere",
-    "none",
-})
-
-CONTENT_POS = frozenset({
-    "NOUN",
-    "PROPN",
-    "VERB",
-    "ADJ",
-    "ADV",
-})
-
-SAFE_INFLECTION_CATEGORIES = frozenset({
-    "R:VERB:SVA",
-    "R:VERB:TENSE",
-    "R:VERB:FORM",
-    "R:VERB:INFL",
-    "R:NOUN:NUM",
-    "R:NOUN:INFL",
-    "R:ADJ:FORM",
-})
-
-NUMBER_PATTERN = re.compile(
-    r"\d+(?:[.,:/-]\d+)*"
+NEGATION_TERMS = frozenset(
+    {
+        "not",
+        "n't",
+        "never",
+        "no",
+        "neither",
+        "nor",
+        "nothing",
+        "nobody",
+        "nowhere",
+        "none",
+    }
 )
+
+CONTENT_POS = frozenset(
+    {
+        "NOUN",
+        "PROPN",
+        "VERB",
+        "ADJ",
+        "ADV",
+    }
+)
+
+SAFE_INFLECTION_CATEGORIES = frozenset(
+    {
+        "R:VERB:SVA",
+        "R:VERB:TENSE",
+        "R:VERB:FORM",
+        "R:VERB:INFL",
+        "R:NOUN:NUM",
+        "R:NOUN:INFL",
+        "R:ADJ:FORM",
+    }
+)
+
+NUMBER_PATTERN = re.compile(r"\d+(?:[.,:/-]\d+)*")
 
 IDENTIFIER_PATTERN = re.compile(
     r"https?://[^\s]+"
@@ -68,9 +69,7 @@ class CorrectionGuard:
         max_edit_ratio: float = 0.45,
     ):
         if not 0 < max_edit_ratio <= 1:
-            raise ValueError(
-                "max_edit_ratio must be between 0 and 1."
-            )
+            raise ValueError("max_edit_ratio must be between 0 and 1.")
 
         self.max_edit_ratio = max_edit_ratio
 
@@ -104,8 +103,7 @@ class CorrectionGuard:
     def _identifiers(text):
         """Extract URLs, emails and alphanumeric identifiers."""
         return Counter(
-            value.rstrip(".,!?;")
-            for value in IDENTIFIER_PATTERN.findall(text)
+            value.rstrip(".,!?;") for value in IDENTIFIER_PATTERN.findall(text)
         )
 
     @staticmethod
@@ -125,11 +123,7 @@ class CorrectionGuard:
             for token in doc
             if (
                 token.pos_ == "PROPN"
-                or (
-                    token.is_alpha
-                    and token.text.isupper()
-                    and len(token.text) > 1
-                )
+                or (token.is_alpha and token.text.isupper() and len(token.text) > 1)
                 or token.lower_ in PROTECTED_TERMS
             )
         )
@@ -151,16 +145,10 @@ class CorrectionGuard:
     @staticmethod
     def _edit_statistics(original_doc, corrected_doc):
         """Measure token-level changes."""
-        original_tokens = [
-            token.lower_
-            for token in original_doc
-            if not token.is_space
-        ]
+        original_tokens = [token.lower_ for token in original_doc if not token.is_space]
 
         corrected_tokens = [
-            token.lower_
-            for token in corrected_doc
-            if not token.is_space
+            token.lower_ for token in corrected_doc if not token.is_space
         ]
 
         matcher = SequenceMatcher(
@@ -187,11 +175,7 @@ class CorrectionGuard:
     @staticmethod
     def _token_inventory(doc):
         """Return a case-insensitive token inventory."""
-        return Counter(
-            token.lower_
-            for token in doc
-            if not token.is_space
-        )
+        return Counter(token.lower_ for token in doc if not token.is_space)
 
     @staticmethod
     def _is_word_order_correction(
@@ -210,14 +194,10 @@ class CorrectionGuard:
     @staticmethod
     def _is_inflection_correction(edits):
         """Identify narrowly scoped grammatical form changes."""
-        return (
-            bool(edits)
-            and all(
-                edit.type in SAFE_INFLECTION_CATEGORIES
-                for edit in edits
-            )
+        return bool(edits) and all(
+            edit.type in SAFE_INFLECTION_CATEGORIES for edit in edits
         )
-    
+
     def evaluate(
         self,
         original: str,
@@ -246,9 +226,8 @@ class CorrectionGuard:
         if original == proposed:
             return decision(True, "unchanged", 0.0)
 
-        if (
-            OUTPUT_PREFIX_PATTERN.search(proposed)
-            and not OUTPUT_PREFIX_PATTERN.search(original)
+        if OUTPUT_PREFIX_PATTERN.search(proposed) and not OUTPUT_PREFIX_PATTERN.search(
+            original
         ):
             return decision(False, "unexpected_output_format")
 
@@ -270,17 +249,12 @@ class CorrectionGuard:
             tokenise=True,
         )
 
-        if (
-            self._negations(original_doc)
-            != self._negations(corrected_doc)
-        ):
+        if self._negations(original_doc) != self._negations(corrected_doc):
             return decision(False, "negation_changed")
 
         protected = self._protected_tokens(original_doc)
 
-        corrected_tokens = Counter(
-            token.text for token in corrected_doc
-        )
+        corrected_tokens = Counter(token.text for token in corrected_doc)
 
         if protected - corrected_tokens:
             return decision(False, "protected_token_changed")
@@ -301,9 +275,7 @@ class CorrectionGuard:
             edits,
         )
 
-        inflection_correction = self._is_inflection_correction(
-            edits
-        )
+        inflection_correction = self._is_inflection_correction(edits)
 
         # Allow recognized word-order corrections without
         # relaxing the global edit threshold.
@@ -321,8 +293,7 @@ class CorrectionGuard:
         # Use ERRANT as additional grammatical evidence
         # when contextual POS tagging or lemmatization differs.
         if (
-            self._content_words(original_doc)
-            != self._content_words(corrected_doc)
+            self._content_words(original_doc) != self._content_words(corrected_doc)
             and not inflection_correction
             and not word_order_correction
         ):
