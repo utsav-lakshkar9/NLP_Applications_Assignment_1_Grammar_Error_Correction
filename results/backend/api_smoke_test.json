@@ -1,0 +1,73 @@
+{
+    "configuration": {
+        "guard_enabled": true,
+        "spelling_enabled": false
+    },
+    "corrected_text": "She goes to college every day. He is a student.",
+    "model": "vennify/t5-base-grammar-correction",
+    "normalized_text": "She go to college every day. He is a student.",
+    "offset_reference": "sentence_original",
+    "original_text": "She go to college every day. He is a student.",
+    "results": [
+        {
+            "changed": true,
+            "corrected": "She goes to college every day.",
+            "error_categories": [
+                "Subject-verb agreement"
+            ],
+            "error_category": "Subject-verb agreement",
+            "error_count": 1,
+            "errors": [
+                {
+                    "category": "Subject-verb agreement",
+                    "edit_type": "Replacement",
+                    "end": 6,
+                    "errant_category": "R:VERB:SVA",
+                    "explanation": "Replace 'go' with 'goes'. The verb form should agree with the subject in person and number.",
+                    "incorrect": "go",
+                    "replacement": "goes",
+                    "start": 4
+                }
+            ],
+            "guard": {
+                "accepted": true,
+                "edit_ratio": 0.1429,
+                "enabled": true,
+                "proposed_correction": "She goes to college every day.",
+                "reason": "grammatical_inflection"
+            },
+            "has_error": true,
+            "original": "She go to college every day.",
+            "sentence_id": 1,
+            "spelling_suggestions": [],
+            "status": "corrected"
+        },
+        {
+            "changed": false,
+            "corrected": "He is a student.",
+            "error_categories": [],
+            "error_category": "No classified errors",
+            "error_count": 0,
+            "errors": [],
+            "guard": {
+                "accepted": true,
+                "edit_ratio": 0.0,
+                "enabled": true,
+                "proposed_correction": "He is a student.",
+                "reason": "unchanged"
+            },
+            "has_error": false,
+            "original": "He is a student.",
+            "sentence_id": 2,
+            "spelling_suggestions": [],
+            "status": "no_correction_suggested"
+        }
+    ],
+    "summary": {
+        "corrected_sentences": 1,
+        "rejected_corrections": 0,
+        "total_errors": 1,
+        "total_sentences": 2,
+        "unchanged_sentences": 1
+    }
+}
