@@ -1,0 +1,7 @@
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+.x.x................................                                     [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_ambiguous_noun_number - Known limitation: noun-number correction may alter intended quantity.
+XFAIL tests/test_nlp_engine.py::TestCorrectionGuard::test_preserve_negation_scope - Negation counts do not guarantee preservation of negation scope.
+178 passed, 2 xfailed in 2.73s

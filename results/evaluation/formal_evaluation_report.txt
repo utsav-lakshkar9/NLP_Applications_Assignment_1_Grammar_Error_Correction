@@ -1,0 +1,340 @@
+Dataset validation: PASS
+Evaluation sentences: 40
+Loading pretrained T5 model...
+Model: vennify/t5-base-grammar-correction
+Device: mps
+
+E001 | subject_verb_agreement
+Original: The quality of these products vary considerably.
+Reference: The quality of these products varies considerably.
+Basic: The quality of these products vary considerably.
+Guarded: The quality of these products vary considerably.
+Guard: unchanged
+
+E002 | subject_verb_agreement
+Original: The employees in the finance department works remotely.
+Reference: The employees in the finance department work remotely.
+Basic: The employees in the finance department work remotely.
+Guarded: The employees in the finance department work remotely.
+Guard: grammatical_inflection
+
+E003 | subject_verb_agreement
+Original: Every participant receive a certificate.
+Reference: Every participant receives a certificate.
+Basic: Every participant receives a certificate.
+Guarded: Every participant receives a certificate.
+Guard: grammatical_inflection
+
+E004 | subject_verb_agreement
+Original: The keys to the storage room belongs to Anita.
+Reference: The keys to the storage room belong to Anita.
+Basic: The keys to the storage room belong to Anita.
+Guarded: The keys to the storage room belong to Anita.
+Guard: grammatical_inflection
+
+E005 | verb_tense_aspect
+Original: We visit the museum yesterday.
+Reference: We visited the museum yesterday.
+Basic: We visited the museum yesterday.
+Guarded: We visited the museum yesterday.
+Guard: grammatical_inflection
+
+E006 | verb_tense_aspect
+Original: She has wrote three research papers.
+Reference: She has written three research papers.
+Basic: She has written three research papers.
+Guarded: She has written three research papers.
+Guard: grammatical_inflection
+
+E007 | verb_tense_aspect
+Original: They are prepare for the conference.
+Reference: They are preparing for the conference.
+Basic: They prepare for the conference.
+Guarded: They prepare for the conference.
+Guard: passed_safeguards
+
+E008 | verb_tense_aspect
+Original: He did not attended the meeting.
+Reference: He did not attend the meeting.
+Basic: He did not attend the meeting.
+Guarded: He did not attend the meeting.
+Guard: grammatical_inflection
+
+E009 | articles_determiners
+Original: Ravi is an software engineer.
+Reference: Ravi is a software engineer.
+Basic: Ravi is an engineer.
+Guarded: Ravi is an software engineer.
+Guard: lexical_content_changed
+
+E010 | articles_determiners
+Original: She carried a umbrella to work.
+Reference: She carried an umbrella to work.
+Basic: She carried an umbrella to work.
+Guarded: She carried an umbrella to work.
+Guard: passed_safeguards
+
+E011 | articles_determiners
+Original: He adopted puppy from the shelter.
+Reference: He adopted a puppy from the shelter.
+Basic: He adopted a puppy from the shelter.
+Guarded: He adopted a puppy from the shelter.
+Guard: passed_safeguards
+
+E012 | articles_determiners
+Original: We waited for an hour and an half.
+Reference: We waited for an hour and a half.
+Basic: We waited for an hour and a half.
+Guarded: We waited for an hour and a half.
+Guard: passed_safeguards
+
+E013 | prepositions
+Original: She is responsible of maintaining the database.
+Reference: She is responsible for maintaining the database.
+Basic: She is responsible for maintaining the database.
+Guarded: She is responsible for maintaining the database.
+Guard: passed_safeguards
+
+E014 | prepositions
+Original: The workshop begins in Monday.
+Reference: The workshop begins on Monday.
+Basic: The workshop begins on Monday.
+Guarded: The workshop begins on Monday.
+Guard: passed_safeguards
+
+E015 | prepositions
+Original: He apologized for arriving at the office on 9 AM.
+Reference: He apologized for arriving at the office at 9 AM.
+Basic: He apologized for arriving at the office on 9 AM.
+Guarded: He apologized for arriving at the office on 9 AM.
+Guard: unchanged
+
+E016 | prepositions
+Original: The outcome depends of the available resources.
+Reference: The outcome depends on the available resources.
+Basic: The outcome depends of the available resources.
+Guarded: The outcome depends of the available resources.
+Guard: unchanged
+
+E017 | pronouns
+Original: Her is leading the project.
+Reference: She is leading the project.
+Basic: Her is leading the project.
+Guarded: Her is leading the project.
+Guard: unchanged
+
+E018 | pronouns
+Original: The manager invited we to the discussion.
+Reference: The manager invited us to the discussion.
+Basic: The manager invited us to the discussion.
+Guarded: The manager invited us to the discussion.
+Guard: passed_safeguards
+
+E019 | pronouns
+Original: The teacher gave they additional time.
+Reference: The teacher gave them additional time.
+Basic: The teacher gave them additional time.
+Guarded: The teacher gave them additional time.
+Guard: passed_safeguards
+
+E020 | pronouns
+Original: I spoke to she after the presentation.
+Reference: I spoke to her after the presentation.
+Basic: I spoke to her after the presentation.
+Guarded: I spoke to her after the presentation.
+Guard: passed_safeguards
+
+E021 | word_order
+Original: The engineer explained how does the system work.
+Reference: The engineer explained how the system works.
+Basic: The engineer explained how the system works.
+Guarded: The engineer explained how the system works.
+Guard: passed_safeguards
+
+E022 | word_order
+Original: I do not know where is the nearest station.
+Reference: I do not know where the nearest station is.
+Basic: I do not know where is the nearest station.
+Guarded: I do not know where is the nearest station.
+Guard: unchanged
+
+E023 | word_order
+Original: She bought a beautiful dress blue.
+Reference: She bought a beautiful blue dress.
+Basic: She bought a beautiful dress blue.
+Guarded: She bought a beautiful dress blue.
+Guard: unchanged
+
+E024 | word_order
+Original: Can you tell me what is your name?
+Reference: Can you tell me what your name is?
+Basic: Can you tell me what is your name?
+Guarded: Can you tell me what is your name?
+Guard: unchanged
+
+E025 | noun_number
+Original: The laboratory purchased five new microscope.
+Reference: The laboratory purchased five new microscopes.
+Basic: The laboratory purchased five new microscopes.
+Guarded: The laboratory purchased five new microscopes.
+Guard: grammatical_inflection
+
+E026 | noun_number
+Original: Several child were playing outside.
+Reference: Several children were playing outside.
+Basic: Several children were playing outside.
+Guarded: Several children were playing outside.
+Guard: grammatical_inflection
+
+E027 | noun_number
+Original: The company hired two analyst last month.
+Reference: The company hired two analysts last month.
+Basic: The company hired two analysts last month.
+Guarded: The company hired two analysts last month.
+Guard: grammatical_inflection
+
+E028 | noun_number
+Original: Both document contain confidential information.
+Reference: Both documents contain confidential information.
+Basic: Both documents contain confidential information.
+Guarded: Both documents contain confidential information.
+Guard: grammatical_inflection
+
+C001 | correct_control
+Original: The news is encouraging.
+Reference: The news is encouraging.
+Basic: The news is encouraging.
+Guarded: The news is encouraging.
+Guard: unchanged
+
+C002 | correct_control
+Original: The scissors are on the desk.
+Reference: The scissors are on the desk.
+Basic: The scissors are on the desk.
+Guarded: The scissors are on the desk.
+Guard: unchanged
+
+C003 | correct_control
+Original: She has lived in Pune since 2021.
+Reference: She has lived in Pune since 2021.
+Basic: She has lived in Pune since 2021.
+Guarded: She has lived in Pune since 2021.
+Guard: unchanged
+
+C004 | correct_control
+Original: He is an honest researcher.
+Reference: He is an honest researcher.
+Basic: He is an honest researcher.
+Guarded: He is an honest researcher.
+Guard: unchanged
+
+C005 | correct_control
+Original: The team has completed its analysis.
+Reference: The team has completed its analysis.
+Basic: The team has completed its analysis.
+Guarded: The team has completed its analysis.
+Guard: unchanged
+
+C006 | correct_control
+Original: If I were you, I would reconsider the decision.
+Reference: If I were you, I would reconsider the decision.
+Basic: If I were you, I would reconsider the decision.
+Guarded: If I were you, I would reconsider the decision.
+Guard: unchanged
+
+C007 | correct_control
+Original: Neither of the two proposals is acceptable.
+Reference: Neither of the two proposals is acceptable.
+Basic: Neither of the two proposals is acceptable.
+Guarded: Neither of the two proposals is acceptable.
+Guard: unchanged
+
+C008 | correct_control
+Original: The invoice for INR 7500 has not been paid.
+Reference: The invoice for INR 7500 has not been paid.
+Basic: The invoice for INR 7500 has not been paid.
+Guarded: The invoice for INR 7500 has not been paid.
+Guard: unchanged
+
+C009 | correct_control
+Original: The organisation published its annual report.
+Reference: The organisation published its annual report.
+Basic: The organisation published its annual report.
+Guarded: The organisation published its annual report.
+Guard: unchanged
+
+C010 | correct_control
+Original: They discussed the findings during the meeting.
+Reference: They discussed the findings during the meeting.
+Basic: They discussed the findings during the meeting.
+Guarded: They discussed the findings during the meeting.
+Guard: unchanged
+
+C011 | correct_control
+Original: The API returns JSON when the request is valid.
+Reference: The API returns JSON when the request is valid.
+Basic: The API returns JSON when the request is valid.
+Guarded: The API returns JSON when the request is valid.
+Guard: unchanged
+
+C012 | correct_control
+Original: What she said was not entirely incorrect.
+Reference: What she said was not entirely incorrect.
+Basic: What she said was not entirely incorrect.
+Guarded: What she said was not entirely incorrect.
+Guard: unchanged
+
+========== FORMAL EVALUATION SUMMARY ==========
+
+Configuration: BASIC
+tp: 20
+fp: 2
+fn: 10
+precision: 0.909091
+recall: 0.666667
+f0_5: 0.847458
+exact_match_accuracy: 0.775
+correction_success_rate: 0.678571
+overcorrection_rate: 0.0
+missed_corrections: 7
+non_exact_corrections: 2
+all_responses_valid: True
+
+Configuration: GUARDED
+tp: 20
+fp: 1
+fn: 10
+precision: 0.952381
+recall: 0.666667
+f0_5: 0.877193
+exact_match_accuracy: 0.775
+correction_success_rate: 0.678571
+overcorrection_rate: 0.0
+missed_corrections: 8
+non_exact_corrections: 1
+all_responses_valid: True
+
+Guard analysis:
+{
+    "total_candidates": 40,
+    "accepted": 39,
+    "rejected": 1,
+    "rejection_rate": 0.025,
+    "output_changes": 1,
+    "improved_cases": 0,
+    "degraded_cases": 0,
+    "reference_correct_candidates_rejected": 0,
+    "overcorrections_prevented": 0,
+    "decision_distribution": {
+        "unchanged": 19,
+        "grammatical_inflection": 10,
+        "passed_safeguards": 10,
+        "lexical_content_changed": 1
+    },
+    "impact_distribution": {
+        "Unchanged": 39,
+        "Changed without exact-match improvement": 1
+    }
+}
+
+Results saved to: /Users/utsavlakshkar/Documents/GitHub/NLP_Applications_Assignment_1_Grammar_Error_Correction/results/evaluation

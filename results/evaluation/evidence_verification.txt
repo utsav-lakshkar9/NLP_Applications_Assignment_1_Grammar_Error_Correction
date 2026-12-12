@@ -1,0 +1,54 @@
+========== FORMAL EVALUATION VERIFICATION ==========
+[PASS] Frozen dataset fingerprint
+[PASS] Summary dataset fingerprint
+[PASS] Dataset record count
+[PASS] CSV record count
+[PASS] Detailed response count
+[PASS] Configuration count
+[PASS] Consistent sentence IDs
+[PASS] Frozen references preserved
+[PASS] Correct control count
+[PASS] Incorrect sentence count
+[PASS] Reference edit count
+
+========== BASIC T5 ==========
+[PASS] basic: TP/FP/FN consistency
+[PASS] basic: reference edit accounting
+[PASS] basic: predicted edit accounting
+[PASS] basic: precision/recall/F0.5 consistency
+[PASS] basic: exact-match accuracy
+[PASS] basic: correction success rate
+[PASS] basic: overcorrection rate
+[PASS] basic: CSV and JSON predictions agree
+[PASS] basic: all responses valid
+[PASS] basic: comparison table consistency
+
+========== GUARDED T5 ==========
+[PASS] guarded: TP/FP/FN consistency
+[PASS] guarded: reference edit accounting
+[PASS] guarded: predicted edit accounting
+[PASS] guarded: precision/recall/F0.5 consistency
+[PASS] guarded: exact-match accuracy
+[PASS] guarded: correction success rate
+[PASS] guarded: overcorrection rate
+[PASS] guarded: CSV and JSON predictions agree
+[PASS] guarded: all responses valid
+[PASS] guarded: comparison table consistency
+
+========== GUARD ANALYSIS ==========
+[PASS] Guard rejection count
+[PASS] Guard rejection case
+[PASS] Rejected correction preserves original
+[PASS] Guard summary consistency
+[PASS] No reference-correct candidates rejected
+
+========== DOCUMENTATION ==========
+[PASS] All eight evaluation evidence files present
+[PASS] Historical overcorrection documented
+[PASS] Key formal metrics documented
+
+========== VERIFICATION SUMMARY ==========
+Total checks: 39
+Passed: 39
+Failed: 0
+Overall status: PASS

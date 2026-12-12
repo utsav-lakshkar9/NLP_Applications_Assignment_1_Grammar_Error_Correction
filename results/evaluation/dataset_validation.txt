@@ -1,0 +1,10 @@
+========== FORMAL DATASET VALIDATION ==========
+Total sentences: 40
+Unique IDs: 40
+Unique inputs: 40
+Development files checked: 52
+Exact input overlaps: 0
+E019 input: The teacher gave they additional time.
+E019 reference: The teacher gave them additional time.
+Dataset SHA256: 22563d46ce2cd82ff99e67a7d9f557953154c5627ae917b122b2a23ff33a46ec
+Overlap validation: PASS

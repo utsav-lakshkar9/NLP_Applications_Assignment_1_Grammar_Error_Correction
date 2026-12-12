@@ -1,0 +1,243 @@
+
+[
+    {
+        "id": "E001",
+        "category": "subject_verb_agreement",
+        "original": "The quality of these products vary considerably.",
+        "reference": "The quality of these products varies considerably."
+    },
+    {
+        "id": "E002",
+        "category": "subject_verb_agreement",
+        "original": "The employees in the finance department works remotely.",
+        "reference": "The employees in the finance department work remotely."
+    },
+    {
+        "id": "E003",
+        "category": "subject_verb_agreement",
+        "original": "Every participant receive a certificate.",
+        "reference": "Every participant receives a certificate."
+    },
+    {
+        "id": "E004",
+        "category": "subject_verb_agreement",
+        "original": "The keys to the storage room belongs to Anita.",
+        "reference": "The keys to the storage room belong to Anita."
+    },
+    {
+        "id": "E005",
+        "category": "verb_tense_aspect",
+        "original": "We visit the museum yesterday.",
+        "reference": "We visited the museum yesterday."
+    },
+    {
+        "id": "E006",
+        "category": "verb_tense_aspect",
+        "original": "She has wrote three research papers.",
+        "reference": "She has written three research papers."
+    },
+    {
+        "id": "E007",
+        "category": "verb_tense_aspect",
+        "original": "They are prepare for the conference.",
+        "reference": "They are preparing for the conference."
+    },
+    {
+        "id": "E008",
+        "category": "verb_tense_aspect",
+        "original": "He did not attended the meeting.",
+        "reference": "He did not attend the meeting."
+    },
+    {
+        "id": "E009",
+        "category": "articles_determiners",
+        "original": "Ravi is an software engineer.",
+        "reference": "Ravi is a software engineer."
+    },
+    {
+        "id": "E010",
+        "category": "articles_determiners",
+        "original": "She carried a umbrella to work.",
+        "reference": "She carried an umbrella to work."
+    },
+    {
+        "id": "E011",
+        "category": "articles_determiners",
+        "original": "He adopted puppy from the shelter.",
+        "reference": "He adopted a puppy from the shelter."
+    },
+    {
+        "id": "E012",
+        "category": "articles_determiners",
+        "original": "We waited for an hour and an half.",
+        "reference": "We waited for an hour and a half."
+    },
+    {
+        "id": "E013",
+        "category": "prepositions",
+        "original": "She is responsible of maintaining the database.",
+        "reference": "She is responsible for maintaining the database."
+    },
+    {
+        "id": "E014",
+        "category": "prepositions",
+        "original": "The workshop begins in Monday.",
+        "reference": "The workshop begins on Monday."
+    },
+    {
+        "id": "E015",
+        "category": "prepositions",
+        "original": "He apologized for arriving at the office on 9 AM.",
+        "reference": "He apologized for arriving at the office at 9 AM."
+    },
+    {
+        "id": "E016",
+        "category": "prepositions",
+        "original": "The outcome depends of the available resources.",
+        "reference": "The outcome depends on the available resources."
+    },
+    {
+        "id": "E017",
+        "category": "pronouns",
+        "original": "Her is leading the project.",
+        "reference": "She is leading the project."
+    },
+    {
+        "id": "E018",
+        "category": "pronouns",
+        "original": "The manager invited we to the discussion.",
+        "reference": "The manager invited us to the discussion."
+    },
+    {
+        "id": "E019",
+        "category": "pronouns",
+        "original": "The teacher gave they additional time.",
+        "reference": "The teacher gave them additional time."
+    },
+    {
+        "id": "E020",
+        "category": "pronouns",
+        "original": "I spoke to she after the presentation.",
+        "reference": "I spoke to her after the presentation."
+    },
+    {
+        "id": "E021",
+        "category": "word_order",
+        "original": "The engineer explained how does the system work.",
+        "reference": "The engineer explained how the system works."
+    },
+    {
+        "id": "E022",
+        "category": "word_order",
+        "original": "I do not know where is the nearest station.",
+        "reference": "I do not know where the nearest station is."
+    },
+    {
+        "id": "E023",
+        "category": "word_order",
+        "original": "She bought a beautiful dress blue.",
+        "reference": "She bought a beautiful blue dress."
+    },
+    {
+        "id": "E024",
+        "category": "word_order",
+        "original": "Can you tell me what is your name?",
+        "reference": "Can you tell me what your name is?"
+    },
+    {
+        "id": "E025",
+        "category": "noun_number",
+        "original": "The laboratory purchased five new microscope.",
+        "reference": "The laboratory purchased five new microscopes."
+    },
+    {
+        "id": "E026",
+        "category": "noun_number",
+        "original": "Several child were playing outside.",
+        "reference": "Several children were playing outside."
+    },
+    {
+        "id": "E027",
+        "category": "noun_number",
+        "original": "The company hired two analyst last month.",
+        "reference": "The company hired two analysts last month."
+    },
+    {
+        "id": "E028",
+        "category": "noun_number",
+        "original": "Both document contain confidential information.",
+        "reference": "Both documents contain confidential information."
+    },
+    {
+        "id": "C001",
+        "category": "correct_control",
+        "original": "The news is encouraging.",
+        "reference": "The news is encouraging."
+    },
+    {
+        "id": "C002",
+        "category": "correct_control",
+        "original": "The scissors are on the desk.",
+        "reference": "The scissors are on the desk."
+    },
+    {
+        "id": "C003",
+        "category": "correct_control",
+        "original": "She has lived in Pune since 2021.",
+        "reference": "She has lived in Pune since 2021."
+    },
+    {
+        "id": "C004",
+        "category": "correct_control",
+        "original": "He is an honest researcher.",
+        "reference": "He is an honest researcher."
+    },
+    {
+        "id": "C005",
+        "category": "correct_control",
+        "original": "The team has completed its analysis.",
+        "reference": "The team has completed its analysis."
+    },
+    {
+        "id": "C006",
+        "category": "correct_control",
+        "original": "If I were you, I would reconsider the decision.",
+        "reference": "If I were you, I would reconsider the decision."
+    },
+    {
+        "id": "C007",
+        "category": "correct_control",
+        "original": "Neither of the two proposals is acceptable.",
+        "reference": "Neither of the two proposals is acceptable."
+    },
+    {
+        "id": "C008",
+        "category": "correct_control",
+        "original": "The invoice for INR 7500 has not been paid.",
+        "reference": "The invoice for INR 7500 has not been paid."
+    },
+    {
+        "id": "C009",
+        "category": "correct_control",
+        "original": "The organisation published its annual report.",
+        "reference": "The organisation published its annual report."
+    },
+    {
+        "id": "C010",
+        "category": "correct_control",
+        "original": "They discussed the findings during the meeting.",
+        "reference": "They discussed the findings during the meeting."
+    },
+    {
+        "id": "C011",
+        "category": "correct_control",
+        "original": "The API returns JSON when the request is valid.",
+        "reference": "The API returns JSON when the request is valid."
+    },
+    {
+        "id": "C012",
+        "category": "correct_control",
+        "original": "What she said was not entirely incorrect.",
+        "reference": "What she said was not entirely incorrect."
+    }
+]
