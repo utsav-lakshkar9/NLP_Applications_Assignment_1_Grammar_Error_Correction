@@ -2,7 +2,7 @@
 
 **Course:** AIMLCZG519 — NLP Applications  
 **Group:** 160  
-**Status:** Dataset and NLP implementation complete; documentation prepared. Final linting, team integration and submission verification remain pending.
+**Status:** Dataset, NLP engine and Flask backend complete and tested. Frontend implementation, formal evaluation and final documentation pending.
 
 ## 1. Objective
 
@@ -12,23 +12,27 @@ Target error categories include subject–verb agreement, verb tense/aspect, art
 
 ## 2. Team responsibilities
 
-| Member | Workstream |
-|---|---|
-| Utsav Lakshkar | Dataset preparation, NLP correction engine, error classification and correction safeguards |
-| Akesh | Flask backend and API integration |
-| Sandya | HTML/CSS/JavaScript frontend |
-| Aparna | Formal evaluation and failure analysis |
+The workstream allocation was revised based on team availability.
 
-These are assigned workstreams, not a claim that every member's deliverables are complete.
+| Member | Current responsibility |
+|---|---|
+| Utsav Lakshkar | Dataset, NLP engine, Flask backend, frontend, formal evaluation, analytical answers and application verification |
+| Sandya | Technical report preparation and documentation |
+| Akesh | Originally assigned Flask backend |
+| Aparna | Originally assigned formal evaluation |
+
+The remaining implementation is being developed directly on the main branch.
+Actual contributions are reflected in the repository history and final report.
 
 ## 3. Repository structure
 
-NLP workstream layout (other team components are managed separately):
+Current application repository layout:
 
 ```text
 .
 ├── README.md
 ├── requirements.txt
+├── app.py                       # Flask application
 ├── docs/analytical_answers_q3_q4.md
 ├── notebooks/
 │   ├── 01_dataset_analysis.ipynb
@@ -44,6 +48,9 @@ NLP workstream layout (other team components are managed separately):
 │   ├── correction_guard.py
 │   └── grammar_pipeline.py
 ├── results/nlp/                 # Recorded CSV, JSON, XML and text reports
+├── results/backend/             # API verification evidence
+├── results/linting/             # NLP code quality evidence
+├── tests/test_app.py             # Flask API tests
 ├── tests/test_nlp_engine.py
 └── wi+locness/                   # Dataset documentation and licences
 ```
@@ -54,7 +61,7 @@ Raw and processed dataset files, virtual environments and webinar reference mate
 
 Development environment: Apple M4 MacBook Air, 16 GB RAM, macOS 26.7.3 (ARM64), Python 3.11.18. T5 inference was executed using PyTorch MPS.
 
-Core dependencies: PyTorch 2.15.0, Transformers 4.57.6, ERRANT 3.0.2, spaCy, English spaCy model, pandas, matplotlib, requests and Jupyter tooling.
+Core dependencies: Flask 3.1.3, PyTorch 2.15.0, Transformers 4.57.6, ERRANT 3.0.2, spaCy, English spaCy model, pandas, matplotlib, requests and Jupyter tooling.
 
 From the repository root, using [uv](https://docs.astral.sh/uv/):
 
@@ -322,11 +329,39 @@ jupyter nbconvert --to notebook --execute --inplace \
 
 Preserve original experimental artifacts before rerunning experiment scripts.
 
-## 10. Integration and handover guide
+## 10. Application integration and execution guide
 
-### Backend — Akesh
+### Backend — Flask application (Task 2A)
 
-The implemented public interface is:
+The Flask backend is implemented in [app.py](app.py) using Flask 3.1.3.
+It exposes the existing NLP pipeline through a REST API without duplicating
+the NLP processing logic.
+
+#### Run the application
+
+From the repository root:
+
+```bash
+source .venv311/bin/activate
+python app.py
+```
+
+The application runs at `http://127.0.0.1:5000`.
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/` | GET | Render the web interface (frontend pending) |
+| `/correct` | POST | Accept input text and return grammatical corrections as JSON |
+
+Example request:
+
+```bash
+curl -s -X POST http://127.0.0.1:5000/correct \
+  -H "Content-Type: application/json" \
+  -d '{"text":"She go to college every day."}'
+```
+
+The backend validates incoming requests before invoking the public NLP interface:
 
 ```python
 from src.nlp import correct_text
@@ -334,15 +369,71 @@ from src.nlp import correct_text
 response = correct_text("She go to college every day.")
 ```
 
-The default pipeline is cached per process and uses guarded T5. The Flask owner should validate HTTP requests, invoke this function and serialize the returned dictionary using jsonify. The required endpoint is POST /correct with JSON such as:
+The default pipeline uses guarded T5, cached model initialization and
+synchronized access. First use may require model download and initialization.
 
-```json
-{"text": "She go to college every day."}
+| HTTP status | Meaning |
+|---|---|
+| 200 | Successful grammar correction response |
+| 400 | Invalid JSON, invalid text or NLP input validation failure |
+| 405 | Unsupported HTTP method |
+| 415 | Unsupported request content type |
+| 500 | Unexpected processing failure |
+
+Unexpected processing failures are logged on the server and returned as safe
+JSON error responses without exposing internal tracebacks.
+
+#### Backend verification
+
+| Verification | Result |
+|---|---|
+| Automated Flask API tests | 14/14 passed |
+| Combined NLP and API regression tests | 175 passed, 2 expected failures |
+| Unexpected regression failures | 0 |
+| Actual T5 inference through Flask | Successful |
+| Multi-sentence processing | Successful |
+| Correct sentence preservation | Successful |
+| Empty input handling | HTTP 400 verified |
+
+API unit tests mock the NLP engine to isolate HTTP request handling.
+Actual model inference was verified separately through the running Flask server.
+
+The multi-sentence smoke test corrected "She go to college every day."
+to "She goes to college every day." while preserving "He is a student."
+
+The response contained two sentences, one correction, one unchanged sentence,
+one classified error and zero rejected corrections.
+
+#### Backend code quality
+
+| Tool | Result |
+|---|---|
+| Black | Both Python files compliant |
+| isort | No import-order violations |
+| Flake8 | Zero violations |
+| Pylint | 8.75/10 improved to 9.72/10 |
+
+Seven pytest fixture-related warnings were resolved without warning
+suppressions. The two remaining Pylint warnings concern early validation
+returns and broad exception handling at the API boundary.
+
+#### Backend evidence
+
+- [API test results](results/backend/api_test_results.txt)
+- [Combined regression results](results/backend/combined_regression_results.txt)
+- [Actual API smoke-test response](results/backend/api_smoke_test.json)
+- [Invalid input response](results/backend/api_invalid_input.txt)
+
+Reproduce the automated tests:
+
+```bash
+python -m pytest tests/test_app.py tests/test_nlp_engine.py -q
 ```
 
-Non-string input raises TypeError; empty or whitespace-only input raises ValueError. Model initialization or inference failures may propagate. The API layer owns HTTP error handling. First use may require model download and initialization.
+The API smoke test is development verification, not a substitute for the
+formal unseen evaluation required by Task 4.
 
-### Frontend — Sandya
+### Frontend — Implementation pending (Task 3)
 
 The top-level response includes original_text, normalized_text, corrected_text, model, configuration, offset_reference, summary and results. Each sentence result contains:
 
@@ -361,7 +452,7 @@ Each edit includes incorrect, replacement, start, end, category, errant_category
 
 Status values: corrected, no_correction_suggested, correction_rejected, unclassified_change. A false has_error flag does not prove grammatical correctness. Rejected candidates must not be displayed as accepted corrections.
 
-### Evaluation — Aparna
+### Formal evaluation — Implementation pending (Task 4)
 
 ```python
 from src.nlp.correction_engine import GrammarCorrectionEngine
@@ -372,7 +463,7 @@ basic = GrammarCorrectionPipeline(engine=engine, enable_guard=False)
 guarded = GrammarCorrectionPipeline(engine=engine, enable_guard=True)
 ```
 
-Use the same model and decoding configuration; reuse identical candidates where practical for controlled comparison. The formal evaluation requires at least 30 unseen sentences including correct controls, precision, recall, F0.5 and GLEU or exact match, at least three failure cases and overcorrection analysis. Existing development experiments are not a substitute. Team integration and formal evaluation status must be confirmed by their owners.
+Use the same model and decoding configuration; reuse identical candidates where practical for controlled comparison. The formal evaluation requires at least 30 unseen sentences including correct controls, precision, recall, F0.5 and GLEU or exact match, at least three failure cases and overcorrection analysis. Existing development experiments are not a substitute.
 
 ## 11. Limitations and analytical answers
 
@@ -401,7 +492,14 @@ Mandatory analytical answers: [Q3 — Transformer correction and contextual embe
 - [x] Executed NLP engine notebook
 - [x] Analytical answers Q3/Q4 and NLP integration documentation
 - [x] Final NLP formatting, linting and repository verification
-- [ ] Coordinated branch handover, Flask/frontend integration and formal unseen evaluation
+- [x] NLP implementation synchronized with main branch
+- [x] Flask backend and REST API implementation
+- [x] Automated API testing and actual inference verification
+- [x] Backend formatting, linting and dependency updates
+- [ ] HTML/CSS/JavaScript frontend implementation
+- [ ] Formal unseen evaluation and failure analysis
+- [ ] End-to-end application verification
+- [ ] Analytical answers Q1, Q2 and Q5
 - [ ] Consolidated technical report, screenshots and final submission
 
 ## 13. References
