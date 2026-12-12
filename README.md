@@ -2,7 +2,7 @@
 
 **Course:** AIMLCZG519 — NLP Applications  
 **Group:** 160  
-**Status:** Dataset, NLP engine and Flask backend complete and tested. Frontend implementation, formal evaluation and final documentation pending.
+**Status:** Dataset, NLP engine, Flask backend and frontend complete and tested. Formal evaluation and final documentation pending.
 
 ## 1. Objective
 
@@ -33,6 +33,9 @@ Current application repository layout:
 ├── README.md
 ├── requirements.txt
 ├── app.py                       # Flask application
+├── templates/index.html         # Web interface
+├── static/style.css             # Responsive styling
+├── static/script.js             # API integration and rendering
 ├── docs/analytical_answers_q3_q4.md
 ├── notebooks/
 │   ├── 01_dataset_analysis.ipynb
@@ -49,8 +52,9 @@ Current application repository layout:
 │   └── grammar_pipeline.py
 ├── results/nlp/                 # Recorded CSV, JSON, XML and text reports
 ├── results/backend/             # API verification evidence
+├── results/frontend/            # Frontend verification evidence
 ├── results/linting/             # NLP code quality evidence
-├── tests/test_app.py             # Flask API tests
+├── tests/test_app.py             # Flask API and frontend delivery tests
 ├── tests/test_nlp_engine.py
 └── wi+locness/                   # Dataset documentation and licences
 ```
@@ -350,7 +354,7 @@ The application runs at `http://127.0.0.1:5000`.
 
 | Endpoint | Method | Purpose |
 |---|---|---|
-| `/` | GET | Render the web interface (frontend pending) |
+| `/` | GET | Render the grammar correction web interface |
 | `/correct` | POST | Accept input text and return grammatical corrections as JSON |
 
 Example request:
@@ -433,7 +437,62 @@ python -m pytest tests/test_app.py tests/test_nlp_engine.py -q
 The API smoke test is development verification, not a substitute for the
 formal unseen evaluation required by Task 4.
 
-### Frontend — Implementation pending (Task 3)
+### Frontend — HTML/CSS/JavaScript implementation (Task 3)
+
+The responsive frontend uses native HTML, CSS and JavaScript without additional frontend dependencies.
+
+| File | Purpose |
+|---|---|
+| [templates/index.html](templates/index.html) | Input form and result containers |
+| [static/style.css](static/style.css) | Responsive styling and correction highlights |
+| [static/script.js](static/script.js) | API integration, validation and dynamic rendering |
+
+#### Functionality
+
+- English sentence and paragraph input, Check Grammar and Clear buttons.
+- Asynchronous JSON POST requests to `/correct` and dynamic results without page reloads.
+- Summary statistics, sentence-level original and corrected text, error categories and explanations.
+- Red highlighting of incorrect text, green highlighting of accepted replacements, and insertion/deletion handling.
+- Loading indicators, duplicate-submission prevention, empty input validation, invalid response and network error handling.
+- Responsive desktop and mobile layouts and safe text rendering using DOM APIs.
+
+#### Running the application
+
+Activate `.venv311`, execute `python app.py`, and open http://127.0.0.1:5000/ in a browser.
+
+Example input: She go to college every day. He is a student.
+
+Expected output: She goes to college every day. He is a student.
+
+#### Frontend verification
+
+| Verification | Result |
+|---|---|
+| HTML, CSS and JavaScript delivery | 3/3 HTTP 200 |
+| Flask and frontend automated tests | 17 passed |
+| Combined NLP and application regression | 178 passed, 2 expected failures |
+| Manual browser verification | 10/10 passed |
+| Mobile responsiveness | Verified at 390 x 748 pixels |
+| Black, isort and Flake8 (tests/test_app.py) | Passed |
+| Pylint (tests/test_app.py) | 10.00/10 |
+
+Automated frontend tests verify resource delivery; JavaScript execution and user interaction were verified manually. Network failure handling and recovery were verified using Chrome Developer Tools offline simulation.
+
+#### Verification evidence
+
+- [Static resource delivery](results/frontend/static_delivery_results.txt)
+- [Frontend automated tests](results/frontend/frontend_test_results.txt)
+- [Combined regression results](results/frontend/combined_regression_results.txt)
+- [Manual browser verification](results/frontend/browser_verification.md)
+
+#### Limitations
+
+- Correction quality depends on the underlying NLP model.
+- An unchanged sentence does not guarantee grammatical correctness.
+- When classified edits cannot reconstruct the exact corrected text, highlighting may cover a broader changed region.
+- Actual server shutdown recovery was not independently verified under controlled conditions.
+
+#### API response contract
 
 The top-level response includes original_text, normalized_text, corrected_text, model, configuration, offset_reference, summary and results. Each sentence result contains:
 
@@ -496,7 +555,7 @@ Mandatory analytical answers: [Q3 — Transformer correction and contextual embe
 - [x] Flask backend and REST API implementation
 - [x] Automated API testing and actual inference verification
 - [x] Backend formatting, linting and dependency updates
-- [ ] HTML/CSS/JavaScript frontend implementation
+- [x] HTML/CSS/JavaScript frontend implementation
 - [ ] Formal unseen evaluation and failure analysis
 - [ ] End-to-end application verification
 - [ ] Analytical answers Q1, Q2 and Q5
