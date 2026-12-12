@@ -2,7 +2,7 @@
 
 **Course:** AIMLCZG519 — NLP Applications  
 **Group:** 160  
-**Status:** Dataset, NLP engine, Flask backend and frontend complete and tested. Formal evaluation and final documentation pending.
+**Status:** Dataset, NLP engine, Flask backend, frontend and formal evaluation complete and tested. Final end-to-end verification and documentation pending.
 
 ## 1. Objective
 
@@ -40,6 +40,7 @@ Current application repository layout:
 ├── notebooks/
 │   ├── 01_dataset_analysis.ipynb
 │   └── 02_nlp_engine.ipynb
+├── evaluation/test_sentences.json # Frozen formal evaluation dataset
 ├── scripts/                     # Dataset, experiments, testing and consolidation
 ├── src/nlp/
 │   ├── __init__.py
@@ -52,6 +53,7 @@ Current application repository layout:
 │   └── grammar_pipeline.py
 ├── results/nlp/                 # Recorded CSV, JSON, XML and text reports
 ├── results/backend/             # API verification evidence
+├── results/evaluation/          # Formal evaluation evidence
 ├── results/frontend/            # Frontend verification evidence
 ├── results/linting/             # NLP code quality evidence
 ├── tests/test_app.py             # Flask API and frontend delivery tests
@@ -511,18 +513,87 @@ Each edit includes incorrect, replacement, start, end, category, errant_category
 
 Status values: corrected, no_correction_suggested, correction_rejected, unclassified_change. A false has_error flag does not prove grammatical correctness. Rejected candidates must not be displayed as accepted corrections.
 
-### Formal evaluation — Implementation pending (Task 4)
+### Formal evaluation — Completed (Task 4)
 
-```python
-from src.nlp.correction_engine import GrammarCorrectionEngine
-from src.nlp.grammar_pipeline import GrammarCorrectionPipeline
+The frozen evaluation dataset contains 40 newly authored sentences: 28 erroneous sentences across seven grammatical categories (four each) and 12 correct controls. The development overlap check scanned 52 files and found no exact input overlaps; absence from the pretrained model's training corpus cannot be established.
 
-engine = GrammarCorrectionEngine()
-basic = GrammarCorrectionPipeline(engine=engine, enable_guard=False)
-guarded = GrammarCorrectionPipeline(engine=engine, enable_guard=True)
+Both configurations share the same 40 actual T5-generated candidates (80 configuration-level evaluations), with the guard disabled or enabled. Spelling is disabled. Metrics use micro-averaged ERRANT-style token-span and replacement matching against a single reference.
+
+| Metric | Basic T5 | Guarded T5 |
+|---|---:|---:|
+| True positives | 20 | 20 |
+| False positives | 2 | 1 |
+| False negatives | 10 | 10 |
+| Precision | 90.91% | 95.24% |
+| Recall | 66.67% | 66.67% |
+| F0.5 | 84.75% | 87.72% |
+| Exact-match accuracy | 77.50% | 77.50% |
+| Correction success rate | 67.86% | 67.86% |
+| Overcorrection rate | 0.00% | 0.00% |
+| Correct controls preserved | 12/12 | 12/12 |
+
+The guard improved precision by 4.33 percentage points and F0.5 by 2.97 percentage points, with unchanged recall and exact-match accuracy.
+
+#### Category-level exact-match accuracy
+
+| Category | Basic T5 | Guarded T5 |
+|---|---:|---:|
+| Subject-verb agreement | 75% | 75% |
+| Verb tense/aspect | 75% | 75% |
+| Articles/determiners | 75% | 75% |
+| Prepositions | 50% | 50% |
+| Pronouns | 75% | 75% |
+| Word order | 25% | 25% |
+| Noun number | 100% | 100% |
+| Correct controls | 100% | 100% |
+
+Category scores are descriptive given the small sample sizes.
+
+#### Guard effectiveness and failure analysis
+
+The guard accepted 39 candidates and rejected one (E009, lexical_content_changed), preserving occupational information that basic T5 removed. The original article error remained. False-positive edits fell from two to one, with no reference-correct candidates rejected.
+
+Both configurations preserved all 12 correct controls, so this experiment does not demonstrate a reduction in correct-control overcorrection. Nine sentences failed exact match in each configuration. Failure analysis covers missed errors, aspect changes, lexical meaning loss and word order limitations. A historical TinyLlama overcorrection example is reported separately, not included in formal T5 metrics.
+
+#### Reproduce the formal evaluation
+
+From the repository root, with the configured Python environment active:
+
+```bash
+python -m scripts.run_formal_evaluation
 ```
 
-Use the same model and decoding configuration; reuse identical candidates where practical for controlled comparison. The formal evaluation requires at least 30 unseen sentences including correct controls, precision, recall, F0.5 and GLEU or exact match, at least three failure cases and overcorrection analysis. Existing development experiments are not a substitute.
+The runner verifies the frozen dataset fingerprint and refuses to overwrite existing structured formal results. Archive existing generated results before rerunning.
+
+#### Evaluation verification and code quality
+
+| Verification | Result |
+|---|---|
+| Dataset validation | PASS |
+| Evidence consistency | 39/39 checks passed |
+| Black and isort | PASS |
+| Flake8 | Zero violations |
+| Pylint (formal evaluation runner) | 9.88/10 |
+| Combined regression tests | 178 passed, 2 xfailed (2.73 s) |
+| Unexpected failures | 0 |
+| Python compilation | PASS |
+
+The two expected failures concern ambiguous noun number and negation scope. Remaining Pylint findings concern implicit string concatenation and local-variable count.
+
+#### Formal evaluation evidence
+
+- [Frozen evaluation dataset](evaluation/test_sentences.json)
+- [Evaluation runner](scripts/run_formal_evaluation.py)
+- [Consolidated evaluation report](results/evaluation/formal_evaluation_summary.md)
+- [Failure and overcorrection analysis](results/evaluation/failure_analysis.md)
+- [Configuration comparison](results/evaluation/configuration_comparison.csv)
+- [Sentence-level results](results/evaluation/formal_evaluation_results.csv)
+- [Detailed pipeline responses](results/evaluation/formal_evaluation_responses.json)
+- [Machine-readable summary](results/evaluation/formal_evaluation_summary.json)
+- [Execution report](results/evaluation/formal_evaluation_report.txt)
+- [Dataset validation](results/evaluation/dataset_validation.txt)
+- [Evidence verification](results/evaluation/evidence_verification.txt)
+- [Combined regression results](results/evaluation/combined_regression_results.txt)
 
 ## 11. Limitations and analytical answers
 
@@ -556,7 +627,7 @@ Mandatory analytical answers: [Q3 — Transformer correction and contextual embe
 - [x] Automated API testing and actual inference verification
 - [x] Backend formatting, linting and dependency updates
 - [x] HTML/CSS/JavaScript frontend implementation
-- [ ] Formal unseen evaluation and failure analysis
+- [x] Formal unseen evaluation and failure analysis
 - [ ] End-to-end application verification
 - [ ] Analytical answers Q1, Q2 and Q5
 - [ ] Consolidated technical report, screenshots and final submission
