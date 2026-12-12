@@ -1,0 +1,52 @@
+# Application demonstration — screenshot guide
+
+**Course:** AIMLCZG519 — NLP Applications | **Group:** 160  
+**Local demonstration:** 12 December 2026
+
+This guide is intended for Sandya's technical report preparation. All 11 local PNG files were visually reviewed at commit `68d6bab`. They cover ten demonstration scenarios. The screenshots show actual application outputs, not mockups.
+
+## Screenshot index and suggested report captions
+
+| Figure | Screenshot | Suggested caption and observed result |
+|---|---|---|
+| 1 | [01 — Initial interface](local/01_initial_interface.png) | Grammar Correction Assistant with text input, Check Grammar and Clear controls. |
+| 2 | [02 — Multiple sentences](local/02_multiple_sentence_correction.png) | End-to-end correction of two sentences: go → goes and was → were; both classified as subject–verb agreement, with highlights and explanations. |
+| 3a | [03a — Multiple categories, input](local/03_multiple_error_categories_a.png) | Four-sentence input and summary showing four corrected sentences, four classified errors and no rejected corrections. |
+| 3b | [03b — Multiple categories, details](local/03_multiple_error_categories_b.png) | Four grammatical categories demonstrated: subject–verb agreement (have → has), articles/determiners (a → an), prepositions (in → on), and noun number (child → children). |
+| 4 | [04 — Context-dependent correction](local/04_context_dependent_correction.png) | The list of items are → is; the items on the list is → are. Both corrections depend on the grammatical subject rather than the nearest noun. |
+| 5 | [05 — Correct controls](local/05_correct_sentence_preservation.png) | All three grammatically correct sentences preserved; zero corrections, zero classified errors and zero rejections. |
+| 6 | [06 — Guard rejection](local/06_guard_rejected_correction.png) | The guard rejects a proposed correction and preserves “Ravi is an software engineer.” The article error remains unresolved. |
+| 7 | [07 — Empty input](local/07_empty_input_validation.png) | Client-side validation displays “Please enter some text to check.” |
+| 8 | [08 — Connection error](local/08_backend_connection_error.png) | Application displays a user-friendly connection failure message. The screenshot demonstrates the displayed error, not the underlying cause. |
+| 9 | [09 — Responsive interface](local/09_responsive_mobile_interface.png) | Mobile-width layout with wrapped heading, input, buttons and two-column result summary. Detailed correction output is below the captured viewport. |
+| 10 | [10 — Flask REST API](local/10_flask_api_response.png) | POST /correct returns JSON with original and corrected sentence, ERRANT R:VERB:SVA, offsets 4–6, explanation and accepted guard decision. The beginning of the response is not fully visible. |
+
+## Report placement
+
+- **Frontend and integration:** Figures 1, 2, 3b and 9.
+- **NLP implementation and advanced context requirement:** Figures 3b and 4.
+- **Meaning preservation and limitations:** Figures 5 and 6.
+- **Error handling:** Figures 7 and 8.
+- **Flask API implementation:** Figure 10.
+
+Use Figure 3a alongside 3b if the input needs to be shown explicitly; otherwise 3b is sufficient for the classification demonstration. Avoid duplicating figures across report sections; cross-reference them instead. Keep all original images in the repository and ensure captions and text remain readable in the exported report.
+
+## Interpretation and supporting evidence
+
+These demonstrations are qualitative examples, not an additional independent evaluation dataset. Some examples are reused from development or formal evaluation. Do not combine their counts with the formal metrics.
+
+The guard rejection in Figure 6 reproduces the observed E009 outcome. The formal evaluation records the basic T5 candidate “Ravi is an engineer.” and rejection reason `lexical_content_changed`. The screenshot itself shows the rejection and preserved original, not the rejected candidate. The UI's zero classified errors means no accepted classified edits, not proof of grammatical correctness.
+
+- [Formal evaluation summary](../evaluation/formal_evaluation_summary.md)
+- [Failure and overcorrection analysis](../evaluation/failure_analysis.md)
+- [Full backend smoke-test JSON](../backend/api_smoke_test.json)
+- [Browser verification](../frontend/browser_verification.md)
+- [Project README](../../README.md)
+
+## Verification status
+
+All ten planned local scenarios are represented and all 11 screenshots were accepted for report use. No mandatory retakes identified. This is a visual review of captured evidence, not a fresh execution of the application.
+
+## Supplementary Prayogshala demonstration
+
+Pending. Cloud execution is supplementary; the assignment document requires application screenshots but does not explicitly require Prayogshala execution or video recording. Add cloud evidence here after actual execution and verification.
