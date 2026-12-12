@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/utsavlakshkar/Documents/GitHub/NLP_Applications_Assignment_1_Grammar_Error_Correction/.venv311/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/utsavlakshkar/Documents/GitHub/NLP_Applications_Assignment_1_Grammar_Error_Correction
+plugins: cov-7.1.0, platformdirs-4.14.9, anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_app.py::test_valid_request[She go to college every day.] PASSED [  5%]
+tests/test_app.py::test_valid_request[She go to college. He is a student.] PASSED [ 11%]
+tests/test_app.py::test_invalid_input[payload0] PASSED                   [ 17%]
+tests/test_app.py::test_invalid_input[payload1] PASSED                   [ 23%]
+tests/test_app.py::test_invalid_input[payload2] PASSED                   [ 29%]
+tests/test_app.py::test_invalid_input[payload3] PASSED                   [ 35%]
+tests/test_app.py::test_invalid_input[payload4] PASSED                   [ 41%]
+tests/test_app.py::test_invalid_input[payload5] PASSED                   [ 47%]
+tests/test_app.py::test_invalid_input[payload6] PASSED                   [ 52%]
+tests/test_app.py::test_malformed_json PASSED                            [ 58%]
+tests/test_app.py::test_invalid_content_type PASSED                      [ 64%]
+tests/test_app.py::test_nlp_validation_error PASSED                      [ 70%]
+tests/test_app.py::test_nlp_processing_failure PASSED                    [ 76%]
+tests/test_app.py::test_unsupported_method PASSED                        [ 82%]
+tests/test_app.py::test_index_page PASSED                                [ 88%]
+tests/test_app.py::test_stylesheet_delivery PASSED                       [ 94%]
+tests/test_app.py::test_javascript_delivery PASSED                       [100%]
+
+============================== 17 passed in 0.07s ==============================

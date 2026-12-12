@@ -1,0 +1,3 @@
+/: 200
+/static/style.css: 200
+/static/script.js: 200

@@ -124,3 +124,36 @@ def test_unsupported_method(client):
     response = client.get("/correct")
 
     assert response.status_code == 405
+
+
+def test_index_page(client):
+    """Verify that the grammar correction interface is rendered."""
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert b"Grammar Correction Assistant" in response.data
+    assert b"Check Grammar" in response.data
+    assert b'id="input-text"' in response.data
+    assert b'id="clear-button"' in response.data
+
+
+def test_stylesheet_delivery(client):
+    """Verify that the frontend stylesheet is served."""
+    response = client.get("/static/style.css")
+
+    assert response.status_code == 200
+    assert response.mimetype == "text/css"
+    assert b".highlight-error" in response.data
+    assert b".highlight-correction" in response.data
+
+
+def test_javascript_delivery(client):
+    """Verify that the frontend JavaScript is served."""
+    response = client.get("/static/script.js")
+
+    assert response.status_code == 200
+    assert response.mimetype in (
+        "text/javascript",
+        "application/javascript",
+    )
+    assert b'fetch("/correct"' in response.data

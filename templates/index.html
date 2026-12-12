@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Correction Assistant | Group 160</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Grammar Correction Assistant</h1>
+            <p>NLP Applications — Assignment 1 | Group 160</p>
+            <p class="subtitle">
+                Identify, classify and correct grammatical errors.
+            </p>
+        </header>
+
+        <section class="panel" aria-labelledby="input-heading">
+            <h2 id="input-heading">Enter your text</h2>
+
+            <form id="grammar-form" novalidate>
+                <label for="input-text">
+                    English sentences or paragraphs
+                </label>
+
+                <textarea
+                    id="input-text"
+                    name="text"
+                    rows="6"
+                    placeholder="Example: She go to college every day."
+                    required
+                ></textarea>
+
+                <div class="actions">
+                    <button id="check-button" type="submit">
+                        Check Grammar
+                    </button>
+
+                    <button id="clear-button"
+                            type="button"
+                            class="secondary-button">
+                        Clear
+                    </button>
+                </div>
+            </form>
+
+            <p id="loading-message" role="status" hidden>
+                Checking grammar. Please wait...
+            </p>
+
+            <p id="error-message" role="alert" hidden></p>
+        </section>
+
+        <section id="output-section"
+                 aria-labelledby="output-heading"
+                 aria-live="polite"
+                 hidden>
+
+            <h2 id="output-heading">Grammar check results</h2>
+
+            <div id="summary" class="summary-grid"></div>
+
+            <div class="panel">
+                <h3>Corrected text</h3>
+                <p id="corrected-text"></p>
+            </div>
+
+            <div id="sentence-results"></div>
+        </section>
+
+        <footer>
+            <p>
+                Pretrained T5 | ERRANT classification |
+                Overcorrection safeguards
+            </p>
+            <p>
+                AI-generated corrections may contain errors.
+                Review suggestions before accepting them.
+            </p>
+        </footer>
+    </main>
+</body>
+</html>
