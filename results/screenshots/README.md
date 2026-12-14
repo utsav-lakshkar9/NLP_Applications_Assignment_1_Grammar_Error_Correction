@@ -47,6 +47,20 @@ The guard rejection in Figure 6 reproduces the observed E009 outcome. The formal
 
 All ten planned local scenarios are represented and all 11 screenshots were accepted for report use. No mandatory retakes identified. This is a visual review of captured evidence, not a fresh execution of the application.
 
-## Supplementary Prayogshala demonstration
+## Supplementary Prayogshala demonstration — 14 December 2026
 
-Pending. Cloud execution is supplementary; the assignment document requires application screenshots but does not explicitly require Prayogshala execution or video recording. Add cloud evidence here after actual execution and verification.
+The BITS NLP Applications VM ran the same application on Linux x86_64, using the existing Conda ml_env (Python 3.10.19, PyTorch 2.9.0+cu128, Transformers 4.57.6, spaCy 3.8.21, ERRANT 3.0.2, Flask 3.1.3, en_core_web_sm 3.8.0). CUDA was unavailable; CPU execution succeeded. The VM had 16 logical CPUs and 30 GiB RAM. No application source changes were needed. Firefox was used inside the VM.
+
+| Evidence | Observed result |
+|---|---|
+| [11 — VM environment](prayogshala/11_vm_environment.png) | Linux, system resources, base Python 3.13.9 and unavailable NVIDIA driver. |
+| [12 — Runtime environment](prayogshala/12_python_environment.png) | Activated Python 3.10.19 environment, runtime packages and ERRANT initialization verified. |
+| [13 — CPU inference](prayogshala/13_cpu_model_inference.png) | Four correct edits and one unchanged control; processing times 1.006, 0.280, 0.188, 0.212 and 0.179 seconds. |
+| [14a — Initial interface](prayogshala/14a_vm_initial_interface.png) | Flask application loaded in Firefox at localhost. |
+| [14b — Correction summary](prayogshala/14b_vm_correction_summary.png) | Five sentences, four corrected, one unchanged, four errors, zero rejected. |
+| [14c — Classification](prayogshala/14c_vm_error_classification.png) | Four categories with highlights and explanations. |
+| [14d — Correct control](prayogshala/14d_vm_correct_sentence_preservation.png) | Correct sentence preserved. |
+| [15a — REST API](prayogshala/15a_flask_api_response.png) | GET / HTTP 200 and POST /correct JSON showing T5, SVA classification and offsets 4–6. |
+| [15b — Guard and summary](prayogshala/15b_flask_api_guard_and_summary.png) | Guard accepted grammatical_inflection, edit ratio 0.1429, one corrected sentence and one error. |
+
+All nine captures were visually reviewed. These are supplementary demonstrations, not additional unseen evaluation or a controlled performance benchmark. The assignment does not explicitly require cloud execution or a video. For the report, use 12, 13, 14b and 15a/15b as supplementary evidence if space permits. Crop the outer remote-session browser toolbar before distributing images; do not expose session URLs or tokens.
