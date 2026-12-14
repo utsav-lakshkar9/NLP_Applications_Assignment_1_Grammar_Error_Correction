@@ -2,7 +2,7 @@
 
 **Course:** AIMLCZG519 — NLP Applications  
 **Group:** 160  
-**Status:** Dataset, NLP engine, Flask backend, frontend and formal evaluation complete and tested. Local and BITS VM end-to-end demonstrations complete; all five analytical answers documented. Screenshot sanitization and consolidated technical report/submission remain.
+**Status:** Dataset, NLP engine, Flask backend, frontend and formal evaluation complete and tested. Local and BITS VM end-to-end demonstrations complete; all five analytical answers documented. Cropped VM screenshot replacements uploaded; consolidated technical report and submission remain.
 
 ## 1. Objective
 
@@ -614,7 +614,7 @@ Mandatory analytical answers: [Q1, Q2 and Q5 — Flask workflow, fetch/JSON and 
 
 See the [screenshot guide](results/screenshots/README.md) for figure captions and supporting evidence. Local execution and the supplementary BITS VM demonstration on 14 December 2026 were visually verified. The VM used Linux x86_64, Python 3.10.19, PyTorch 2.9.0 and CPU execution (CUDA unavailable). All five demonstration examples matched expected outputs; Firefox displayed four corrections and one unchanged control, and the Flask API returned the expected structured correction. These examples are not part of the formal unseen evaluation. No source changes were required. The VM package setup was verified for this demonstration only; the Mac-specific dependency freeze is not a universal Linux lockfile.
 
-For report preparation, use the screenshot guide, both analytical answer documents, the formal evaluation summary and failure analysis. Do not distribute screenshots with remote session tokens. The report and final submission remain separate deliverables.
+For report preparation, use the screenshot guide, both analytical answer documents, the formal evaluation summary and failure analysis. The nine VM screenshots were replaced with cropped versions; historical Git commits may still contain the original session URLs. The report and final submission remain separate deliverables.
 
 ## 12. Current status and remaining work
 
@@ -638,7 +638,7 @@ For report preparation, use the screenshot guide, both analytical answer documen
 - [x] End-to-end application verification (local and BITS VM)
 - [x] Analytical answers Q1, Q2 and Q5
 - [x] Screenshot capture and documentation (11 local, 9 BITS VM)
-- [ ] Replace VM screenshots with sanitized crops before distribution
+- [x] Replace VM screenshots with cropped versions (all nine replacement blobs verified)
 - [ ] Consolidated technical report and final submission
 
 ## 13. References
