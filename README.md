@@ -638,7 +638,7 @@ For report preparation, use the screenshot guide, both analytical answer documen
 - [x] End-to-end application verification (local and BITS VM)
 - [x] Analytical answers Q1, Q2 and Q5
 - [x] Screenshot capture and documentation (11 local, 9 BITS VM)
-- [x] Replace VM screenshots with cropped versions (all nine replacement blobs verified)
+- [x] Replace VM screenshots with sanitized crops before distribution
 - [ ] Consolidated technical report and final submission
 
 ## 13. References
