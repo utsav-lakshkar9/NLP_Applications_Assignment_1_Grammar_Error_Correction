@@ -2,7 +2,7 @@
 
 **Course:** AIMLCZG519 — NLP Applications  
 **Group:** 160  
-**Status:** Dataset, NLP engine, Flask backend, frontend and formal evaluation complete and tested. Final end-to-end verification and documentation pending.
+**Status:** Dataset, NLP engine, Flask backend, frontend and formal evaluation complete and tested. Local and BITS VM end-to-end demonstrations complete; all five analytical answers documented. Screenshot sanitization and consolidated technical report/submission remain.
 
 ## 1. Objective
 
@@ -36,6 +36,7 @@ Current application repository layout:
 ├── templates/index.html         # Web interface
 ├── static/style.css             # Responsive styling
 ├── static/script.js             # API integration and rendering
+├── docs/analytical_answers_q1_q2_q5.md
 ├── docs/analytical_answers_q3_q4.md
 ├── notebooks/
 │   ├── 01_dataset_analysis.ipynb
@@ -607,7 +608,13 @@ The two expected failures concern ambiguous noun number and negation scope. Rema
 - Mock-based regression tests do not exercise actual model generation.
 - Cross-platform dependency installation and dataset redistribution permissions for retained notebook examples remain to be reviewed.
 
-Mandatory analytical answers: [Q3 — Transformer correction and contextual embeddings; Q4 — distinguishing valid and erroneous sentences](docs/analytical_answers_q3_q4.md).
+Mandatory analytical answers: [Q1, Q2 and Q5 — Flask workflow, fetch/JSON and experimental limitations](docs/analytical_answers_q1_q2_q5.md); [Q3 — Transformer correction and contextual embeddings; Q4 — distinguishing valid and erroneous sentences](docs/analytical_answers_q3_q4.md).
+
+### Application demonstration and report handover
+
+See the [screenshot guide](results/screenshots/README.md) for figure captions and supporting evidence. Local execution and the supplementary BITS VM demonstration on 14 December 2026 were visually verified. The VM used Linux x86_64, Python 3.10.19, PyTorch 2.9.0 and CPU execution (CUDA unavailable). All five demonstration examples matched expected outputs; Firefox displayed four corrections and one unchanged control, and the Flask API returned the expected structured correction. These examples are not part of the formal unseen evaluation. No source changes were required. The VM package setup was verified for this demonstration only; the Mac-specific dependency freeze is not a universal Linux lockfile.
+
+For report preparation, use the screenshot guide, both analytical answer documents, the formal evaluation summary and failure analysis. Do not distribute screenshots with remote session tokens. The report and final submission remain separate deliverables.
 
 ## 12. Current status and remaining work
 
@@ -628,9 +635,11 @@ Mandatory analytical answers: [Q3 — Transformer correction and contextual embe
 - [x] Backend formatting, linting and dependency updates
 - [x] HTML/CSS/JavaScript frontend implementation
 - [x] Formal unseen evaluation and failure analysis
-- [ ] End-to-end application verification
-- [ ] Analytical answers Q1, Q2 and Q5
-- [ ] Consolidated technical report, screenshots and final submission
+- [x] End-to-end application verification (local and BITS VM)
+- [x] Analytical answers Q1, Q2 and Q5
+- [x] Screenshot capture and documentation (11 local, 9 BITS VM)
+- [ ] Replace VM screenshots with sanitized crops before distribution
+- [ ] Consolidated technical report and final submission
 
 ## 13. References
 
